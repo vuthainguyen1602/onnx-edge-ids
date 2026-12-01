@@ -9,12 +9,13 @@
 Outputs (skipped when present, so the script can be re-run after an interruption):
   <dir>/logit_{test,probe}_jetson_ort_cuda.npy           clean model, ORT CUDA default
   <dir>/logit_{test,probe}_jetson_ort_cuda_notf32.npy    clean model, ORT CUDA use_tf32=0
+  <dir>/logit_{test,probe}_jetson_ort_cuda[_notf32]_r<k>.npy  repeats k>0 (--ort-repeats)
   <dir>/faults/logit_{test,probe}_<fault>__trt_<mode>.npy
   <dir>/faults/logit_{test,probe}_<fault>__ort_cuda.npy
   <dir>/gpu_meta.json   versions, provider options accepted, op placement per session
 
 usage (on the board, with a Python that has tensorrt and onnxruntime-gpu):
-  python3 run_jetson_gpu.py <root> [--trt-modes fp32,tf32] [--skip-ort] [--skip-trt]
+  python3 run_jetson_gpu.py <root> [--trt-modes fp32,tf32] [--ort-repeats N] [--skip-ort] [--skip-trt]
 """
 import argparse
 import json
@@ -68,21 +69,25 @@ def placement(s):
     return {f"{op}@{prov}": n for (op, prov), n in Counter(seen.values()).items()}
 
 
-def run_ort(d, xs, meta):
+def run_ort(d, xs, meta, repeats=1):
+    """repeat 0 writes logit_<split>_<variant>.npy, repeat k>0 writes ..._<variant>_r<k>.npy,
+    each from a fresh session so kernel selection is redone."""
     out = meta.setdefault("ort", {})
-    for name, opts in ORT_VARIANTS.items():
-        if all((d / f"logit_{s}_{name}.npy").exists() for s in xs):
-            continue
-        s, ok = ort_session(d / "model.onnx", opts)
-        out[name] = {"options": opts, "accepted": ok}
-        if s is None:
-            continue
-        t = time.perf_counter()
-        for split, x in xs.items():
-            np.save(d / f"logit_{split}_{name}.npy", ort_run(s, x))
-        out[name]["placement"] = placement(s)
-        out[name]["seconds"] = round(time.perf_counter() - t, 2)
-        print(f"{d.name} {name} {out[name]['seconds']}s {out[name]['placement']}", flush=True)
+    for variant, opts in ORT_VARIANTS.items():
+        for k in range(repeats):
+            name = variant if k == 0 else f"{variant}_r{k}"
+            if all((d / f"logit_{s}_{name}.npy").exists() for s in xs):
+                continue
+            s, ok = ort_session(d / "model.onnx", opts)
+            out[name] = {"options": opts, "accepted": ok}
+            if s is None:
+                break
+            t = time.perf_counter()
+            for split, x in xs.items():
+                np.save(d / f"logit_{split}_{name}.npy", ort_run(s, x))
+            out[name]["placement"] = placement(s)
+            out[name]["seconds"] = round(time.perf_counter() - t, 2)
+            print(f"{d.name} {name} {out[name]['seconds']}s {out[name]['placement']}", flush=True)
     for f in sorted((d / "faults").glob("*.onnx")):
         tag = f"{f.stem}__ort_cuda"
         if all((d / "faults" / f"logit_{s}_{tag}.npy").exists() for s in xs):
@@ -119,6 +124,7 @@ def main():
     ap.add_argument("--trt-modes", default="fp32,tf32")
     ap.add_argument("--skip-ort", action="store_true")
     ap.add_argument("--skip-trt", action="store_true")
+    ap.add_argument("--ort-repeats", type=int, default=1, help="fresh-session ORT CUDA runs per variant")
     a = ap.parse_args()
     modes = [m for m in a.trt_modes.split(",") if m]
     for d in sorted(p for p in a.root.iterdir() if (p / "model.onnx").exists()):
@@ -128,7 +134,7 @@ def main():
         if not a.skip_ort:
             import onnxruntime as ort
             meta["onnxruntime"] = ort.__version__
-            run_ort(d, xs, meta)
+            run_ort(d, xs, meta, a.ort_repeats)
         if not a.skip_trt:
             run_trt(d, xs, modes, meta)
         mp.write_text(json.dumps(meta, indent=1))

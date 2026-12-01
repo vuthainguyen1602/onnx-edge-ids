@@ -18,7 +18,7 @@ import numpy as np
 ROOT = Path(__file__).resolve().parents[2] / "results" / "nn"
 TAU, REL = 1e-4, 1e-4
 ROWS, PAIRS = [100, 1000, 5000], [1, 5, 10, 50]
-CLEAN_FP32 = {"mac_ort_cpu", "mac_ort_coreml", "jetson_ort_cpu", "jetson_trt_fp32"}
+CLEAN_FP32 = {"mac_ort_cpu", "mac_ort_coreml", "jetson_ort_cpu", "jetson_trt_fp32", "jetson_ort_cuda_notf32"}
 
 
 def p_detect(bad, budget):

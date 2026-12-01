@@ -36,11 +36,22 @@ def stats(z, ref):
 
 
 def main():
-    runtime_rows, fault_rows, placements = [], [], {}
+    runtime_rows, fault_rows, repeat_rows, placements = [], [], [], {}
     for d in sorted(p for p in ROOT.iterdir() if (p / "meta.json").exists()):
         meta = json.loads((d / "meta.json").read_text())
         ref, pref = np.load(d / "ref_test.npy"), np.load(d / "ref_probe.npy")
         pair = np.load(d / "probe_meta.npz")["pair"]; npairs = int(pair.max()) + 1
+        for name in ORT_NAMES:
+            r0 = d / f"logit_test_{name}.npy"
+            for k in range(1, 10):
+                rk = d / f"logit_test_{name}_r{k}.npy"
+                if not (r0.exists() and rk.exists()):
+                    continue
+                a, b = np.load(r0), np.load(rk)
+                pa, pb = np.load(d / f"logit_probe_{name}.npy"), np.load(d / f"logit_probe_{name}_r{k}.npy")
+                repeat_rows.append({"model": d.name, "runtime": name, "repeat": k,
+                                    "identical": bool(np.array_equal(a, b) and np.array_equal(pa, pb)),
+                                    "max_abs": float(max(np.abs(a - b).max(), np.abs(pa - pb).max()))})
         gm = d / "gpu_meta.json"
         if gm.exists():
             placements[d.name] = json.loads(gm.read_text())
@@ -86,6 +97,17 @@ def main():
     else:
         lines.append("No ORT CUDA outputs found yet.")
 
+    lines += ["", "### Run-to-run repeatability (fresh session per repeat, vs repeat 0)", ""]
+    if repeat_rows:
+        lines += ["| runtime | (model, repeat) pairs | bit-identical | max abs diff |", "|---|---|---|---|"]
+        by = defaultdict(list)
+        for r in repeat_rows:
+            by[r["runtime"]].append(r)
+        for name, rs in by.items():
+            lines.append(f"| {name} | {len(rs)} | {sum(r['identical'] for r in rs)} | {max(r['max_abs'] for r in rs):.2e} |")
+    else:
+        lines.append("No ORT CUDA repeats found (run with --ort-repeats 3).")
+
     lines += ["", "## B. Faults by backend (mean detection probability over models)", ""]
     if fault_rows:
         keys = ["label@1000", "logit@100", "logit@1000", "probe_logit@10", "probe_logit@50"]
@@ -110,7 +132,7 @@ def main():
         lines.append("No GPU fault outputs found yet.")
 
     (ROOT / "gpu_summary.md").write_text("\n".join(lines) + "\n")
-    (ROOT / "gpu_summary.json").write_text(json.dumps({"runtime": runtime_rows, "faults": fault_rows}, indent=1))
+    (ROOT / "gpu_summary.json").write_text(json.dumps({"runtime": runtime_rows, "repeats": repeat_rows, "faults": fault_rows}, indent=1))
     print("\n".join(lines))
 
 

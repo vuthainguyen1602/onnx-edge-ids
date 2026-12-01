@@ -10,6 +10,7 @@ for every model; sensitivity.py sweeps them):
 Detection = exact probability that a random draw of the budget contains a failing unit.
 """
 import json
+import re
 from collections import defaultdict
 from pathlib import Path
 
@@ -51,7 +52,7 @@ def subjects(d):
         name = p.stem[len("logit_test_"):]
         q = d / f"logit_probe_{name}.npy"
         if q.exists():
-            base = name.rsplit("_r", 1)[0] if name.startswith("jetson_trt_") else name
+            base = re.sub(r"_r\d+$", "", name) if name.startswith("jetson_") else name
             yield name, base, "runtime", np.load(p).astype(np.float64), np.load(q).astype(np.float64)
     meta = json.loads((d / "meta.json").read_text())
     for fname, fm in meta["faults"].items():

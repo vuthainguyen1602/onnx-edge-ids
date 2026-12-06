@@ -265,6 +265,21 @@ PYTHONPATH=research/code .lpvenv/bin/python research/code/experiments/exp49_loca
 # extended probes for equality, categorical and missing-value splits (edgeids/probes_ext.py); --fixed-python is exp47's .e3venv
 PYTHONPATH=research/code .lpvenv/bin/python research/code/experiments/exp50_split_modes.py --cicids-train $TRAIN --cicids-test $DATA \
     --unsw $UNSW --fixed-python .e3venv/bin/python
+# margins as the comparison, contiguous 2,000-row replay windows and probe saturation on the thirteen models (exp51):
+# stage the models, probes and framework outputs on the Mac, run the runtimes on Jetson #2, analyse on the Mac.
+# On the board: a venv with onnxruntime==1.23.2 (the board release) for cpu123 and --numpy, and one with a CUDA
+# build of onnxruntime 1.24 for cuda124 (op placement from ORT's profiler goes to cuda124_placement.json)
+EXP51=results/exp51
+python research/code/experiments/exp51_prepare.py --out $EXP51 --cicids-train $TRAIN --cicids-test $DATA \
+    --unsw $UNSW --ton $TON/train_test_network.csv
+rsync -a $EXP51/ <jetson2>:exp51/ && rsync -a --exclude results --exclude results_jetson research/code/ <jetson2>:exp51_code/
+#   on the board (needs numpy and onnxruntime only; reruns skip finished outputs):
+#   /path/to/ort1.23.2/bin/python ~/exp51_code/experiments/exp51_board.py ~/exp51 --numpy
+#   /path/to/ort1.23.2/bin/python ~/exp51_code/experiments/exp51_board.py ~/exp51 --ort cpu123
+#   /path/to/ort1.24-cuda/bin/python ~/exp51_code/experiments/exp51_board.py ~/exp51 --ort cuda124 \
+#       --providers CUDAExecutionProvider,CPUExecutionProvider
+rsync -a <jetson2>:exp51/ $EXP51/
+python research/code/experiments/exp51_analyze.py $EXP51
 # cross-architecture ties: write probe sets, run both runtimes on each machine, compare.
 # the two tie-prone models are the CICIDS2017 RF of seed 4 (exp5 --seed 4 --models sklearn_rf) and the UNSW-NB15 RF of seed 2
 python research/code/experiments/exp27_make_probe_sets.py --out $EXP27 --cicids $DATA --unsw $UNSW \
@@ -407,6 +422,7 @@ Paths are relative to `research/code/`.
 | Routing, output and label levels of the guarantee on single-node faults (`tab:levels`) | `results/exp48_guarantee_levels.json` |
 | Ranked localization of complex faults, probes vs Leafparity (`tab:locrank`) | `results/exp49_localization_ranks.json` |
 | Extended probes on equality, categorical and missing-value splits (`tab:splitmodes`) | `results/exp50_split_modes.json` |
+| Margins vs probabilities as the comparison (relative tolerance), contiguous 2,000-row replay windows vs uniform draws, share of probes where the logistic output saturates (RQ1 *Sampling and tolerance*, RQ2 *Against testing baselines*, RQ3) | `results/exp51_margin_contiguous_saturation.json` |
 | Backend cost (`tab:engines`) | `results_jetson/exp8_summary.json`, `results_jetson/exp8_summary_zeromq_kafkareplay.json`, `results_jetson/exp6_gate_node.json`, `results_jetson/exp6_gate_node_zeromq_kafkareplay.json` |
 | Cold start (`tab:coldstart`) | `results_jetson/exp8_summary.json` (ONNX Runtime and per-tree rows, pooled), `results_jetson/exp8_cold_start_j2_head.json` (lockstep row) |
 | End-to-end latency (`tab:e2e`) | `results_jetson/exp7_e2e.json`, `results_jetson/exp7_e2e_zeromq_kafkareplay.json` |

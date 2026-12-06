@@ -36,7 +36,6 @@ def main():
         lines.append(f"| {arm} {ARMS[arm]} | {mode} | {len(groups)} | {len(allr)} | {multi_out} | {multi_eng} | "
                      f"{nf_builds} | {nf_models} | {np.median(fl):.0f} / {max(fl)} | "
                      f"{all(r['rerun_identical'] for r in allr)} |")
-    # per-model detail for baseline fp16 / tf32
     lines += ["", "## Baseline per model: distinct outputs across builds (flips:count)", ""]
     for mode in ("fp16", "tf32", "int8"):
         lines.append(f"### {mode}")

@@ -15,8 +15,6 @@ sys.path.insert(0, str(REPO / "research" / "code"))
 LADDER = [1e-6, 1e-5, 1e-4, 1e-3, 1e-2, 1e-1]
 
 
-# ---------------------------------------------------------------- data
-
 def load_dataset(name, seed=0, train_rows=400_000):
     """float32 x_train, y_train, x_test, y_test, feature names. Same cleaning as serving."""
     from edgeids.datasets import binary_labels, choose_features, matrix, read_table
@@ -49,8 +47,6 @@ def load_dataset(name, seed=0, train_rows=400_000):
         xtr, ytr = xtr[idx], ytr[idx]
     return xtr, ytr, xte, yte, list(feats)
 
-
-# ---------------------------------------------------------------- model
 
 class Net(nn.Module):
     """Scaler folded in; optional fault hooks that export as plain ONNX ops."""
@@ -131,8 +127,6 @@ def _double(net):
     return copy.deepcopy(net).double()
 
 
-# ---------------------------------------------------------------- probes
-
 @torch.no_grad()
 def make_probes(net, n_pairs=2000, seed=1):
     """Data-free boundary probes from the model alone (scaler + weights)."""
@@ -162,8 +156,6 @@ def make_probes(net, n_pairs=2000, seed=1):
     x32 = np.concatenate(xs).astype(np.float32)
     return x32, np.concatenate(tgt), np.concatenate(pair), {"pairs": int(k), "neg": int(len(neg)), "pos": int(len(pos))}
 
-
-# ---------------------------------------------------------------- faults
 
 @torch.no_grad()
 def make_faults(net, xte, feats):

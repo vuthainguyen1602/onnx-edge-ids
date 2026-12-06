@@ -9,7 +9,6 @@ Run:  python experiments/nn/sensitivity.py
 import json
 import re
 from collections import defaultdict
-from pathlib import Path
 
 import numpy as np
 
@@ -38,7 +37,6 @@ def per_pair(mask, pair, npairs):
 def collect():
     subs = []
     for d in sorted(p for p in ROOT.iterdir() if (p / "meta.json").exists()):
-        meta = json.loads((d / "meta.json").read_text())
         ref, y = np.load(d / "ref_test.npy"), np.load(d / "y_test.npy")
         pref = np.load(d / "ref_probe.npy")
         pair = np.load(d / "probe_meta.npz")["pair"]

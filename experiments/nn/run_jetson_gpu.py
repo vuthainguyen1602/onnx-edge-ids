@@ -31,8 +31,6 @@ BATCH = 4096
 ORT_VARIANTS = {"jetson_ort_cuda": {}, "jetson_ort_cuda_notf32": {"use_tf32": 0}}
 
 
-# ---------------------------------------------------------------- ONNX Runtime CUDA
-
 def ort_session(path, cuda_opts):
     import onnxruntime as ort
     so = ort.SessionOptions()
@@ -98,8 +96,6 @@ def run_ort(d, xs, meta, repeats=1):
         meta.setdefault("fault_ort_cuda_placement", {})[f.stem] = placement(s)
         print(f"{d.name} {tag}", flush=True)
 
-
-# ---------------------------------------------------------------- TensorRT on fault models
 
 def run_trt(d, xs, modes, meta):
     import tensorrt as trt

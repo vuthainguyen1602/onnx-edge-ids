@@ -120,7 +120,6 @@ def main():
             lines.append(f"| {f} | {b} | {len(rs)} | {int(np.median([r['flips'] for r in rs]))} | "
                          f"{sum(r['nonfinite'] for r in rs)} | "
                          + " | ".join(f"{np.mean([r['gates'][k] for r in rs]):.2f}" for k in keys) + " |")
-        # does the verdict of a gate change with the backend?
         flips = defaultdict(dict)
         for r in fault_rows:
             flips[(r["model"], r["fault"])][r["backend"]] = r["gates"]["logit@1000"] >= 0.5

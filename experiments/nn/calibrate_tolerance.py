@@ -103,7 +103,6 @@ def gates(m, z, zp, ref, pref, rel_t, rel_p, rows=None, pairs=None):
 
 def main():
     models = [load_model(d) for d in sorted(p for p in ROOT.iterdir() if (p / "meta.json").exists())]
-    # clean max relative delta per (precision, backend, model), test and probe
     cmax = {}
     for m in models:
         for key, reps in m["clean"].items():

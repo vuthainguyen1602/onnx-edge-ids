@@ -236,6 +236,10 @@ python research/code/experiments/exp52_reach_and_crossing.py
 python research/code/experiments/exp54_tie_band_tradeoff.py
 # gate cost on larger synthetic random forests: 1,000 trees, depth 25, 1,000 features (~45 min, ~3 GB RAM; no data)
 python research/code/experiments/exp55_gate_scaling.py
+# the same forests against a faulty float64 traversal and a float32 control, on 200,000 sampled crossing-pair probes each (~30 min; no data)
+python research/code/experiments/exp56_scaling_float64.py
+# structure check: cost and false alarms on the thirteen correct artifacts (~1 min; needs the exp5 and exp10 models)
+python research/code/experiments/exp57_structure_check.py
 # Hummingbird on a CUDA GPU (Jetson Orin, JetPack 6.2 with cuda-libraries-12-6 installed): venv with NVIDIA's JetPack 6.1
 # PyTorch wheel (torch-2.5.0a0+872d972e41.nv24.08), numpy<2, hummingbird-ml, onnxruntime==1.23.2; cusparseLt 0.6.2.3 from
 # NVIDIA's redistributable archive on LD_LIBRARY_PATH (~25 min on the board)
@@ -318,6 +322,14 @@ Notes:
 - `exp5b` creates one virtualenv per release under `$TMPDIR/exp5b_ort_venvs` (`--venv-dir`) and installs `onnxruntime==<version>` into each, so it needs network access and a Python for which wheels of every listed release exist (the paper's run used Python 3.12; trim `--versions` if a release has no wheel for yours). The committed result was taken on this same export (`exp5` with the default seed and 600,000 training rows), so a re-run with the defaults reproduces the count exactly; a different training sample reproduces the relabelling pattern (0 flips on agreeing releases, hundreds of thousands on 1.26.0 and 1.27.0), not the count.
 - `exp10` uses the whole UNSW-NB15 training and test files (both are under the `--train-rows`/`--test-rows` caps), so with the versions above a re-run reproduces the committed counts. In five full runs one count moved once: LightGBM's framework-vs-ORT flips on the on-threshold probes read 89 instead of 90 (261 instead of 262 in total); the trained model and every other count were identical. A run replaces the whole entry for `--name`, so run a `--models` subset with its own `--out` or it drops the other models from the committed file.
 - `exp1` timings are noisy on a busy machine. Close other work and, on laptops, keep the machine on mains power.
+
+### Other runtimes: the full results
+
+The paper summarizes these in one sentence (RQ2, *Other runtimes*). Every graph was also served by Treelite 4.8, both interpreted (GTIL, `exp22`) and compiled to C (TL2cgen, `exp35`), and by Hummingbird 0.4.12, which compiles trees into PyTorch tensor programs (`exp39`, CPU and the Apple GPU through MPS; `exp42`, the Jetson's GPU through CUDA).
+
+- In float32, Treelite passes the gate and replay on all thirteen models. Hummingbird does too on the seven graphs without base values, with every implementation and on the Apple GPU (confidence deviation at most 8.3e-7). In float64 the probes fail both runtimes on all thirteen models.
+- On the six HistGradientBoosting and XGBoost graphs, Hummingbird drops the base values. Replay (75 to 4,213 flipped labels) and both probe sets fail it.
+- On the Jetson's GPU through CUDA, every implementation also passes (deviation at most 6.9e-7), apart from 16 exact score ties on the ToN-IoT forest. Switching the matrix products to TF32 or bf16 changed no output.
 
 ### The ONNX Runtime 1.26.0 / 1.27.0 regression
 
@@ -447,6 +459,8 @@ Paths are relative to `research/code/`.
 | ONNX Runtime 1.26.0/1.27.0 regression without a dataset (synthetic forest, skl2onnx export) | `results/exp53_ort_regression_minimal.json` |
 | Tie-band trade-off: float64 label flips a band would excuse, per model and probe set | `results/exp54_tie_band_tradeoff.json` |
 | Gate cost and reach on synthetic forests up to millions of split nodes | `results/exp55_gate_scaling.json` |
+| The float64 fault still caught on those forests | `results/exp56_scaling_float64.json` |
+| Structure check cost and false alarms | `results/exp57_structure_check.json` |
 | Leafparity vs the data-free probes on the same converter faults, incl. multi-node faults | `results/exp43_converter_faults_leafparity.json` |
 | Fault benchmark: class, provenance, Theorem 1 coverage and outcomes of every fault | `results/exp44_fault_benchmark.json` |
 | Temporal evaluation on CSE-CIC-IDS2018, day by day: parity vs detection | `results/exp45_temporal_drift.json` |

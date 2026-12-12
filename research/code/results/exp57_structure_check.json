@@ -1,0 +1,97 @@
+{
+ "models": [
+  {
+   "dataset": "CICIDS2017",
+   "model": "deployed_rf",
+   "nodes": 191682,
+   "seconds_median": 1.108,
+   "mismatches": []
+  },
+  {
+   "dataset": "CICIDS2017",
+   "model": "sklearn_rf",
+   "nodes": 256830,
+   "seconds_median": 1.509,
+   "mismatches": []
+  },
+  {
+   "dataset": "CICIDS2017",
+   "model": "sklearn_hgb",
+   "nodes": 12200,
+   "seconds_median": 0.029,
+   "mismatches": []
+  },
+  {
+   "dataset": "CICIDS2017",
+   "model": "lightgbm",
+   "nodes": 12200,
+   "seconds_median": 0.03,
+   "mismatches": []
+  },
+  {
+   "dataset": "CICIDS2017",
+   "model": "xgboost_hist",
+   "nodes": 18340,
+   "seconds_median": 0.042,
+   "mismatches": []
+  },
+  {
+   "dataset": "UNSW-NB15",
+   "model": "sklearn_rf",
+   "nodes": 484374,
+   "seconds_median": 2.827,
+   "mismatches": []
+  },
+  {
+   "dataset": "UNSW-NB15",
+   "model": "sklearn_hgb",
+   "nodes": 12200,
+   "seconds_median": 0.037,
+   "mismatches": []
+  },
+  {
+   "dataset": "UNSW-NB15",
+   "model": "lightgbm",
+   "nodes": 12200,
+   "seconds_median": 0.037,
+   "mismatches": []
+  },
+  {
+   "dataset": "UNSW-NB15",
+   "model": "xgboost_hist",
+   "nodes": 36144,
+   "seconds_median": 0.093,
+   "mismatches": []
+  },
+  {
+   "dataset": "ToN-IoT",
+   "model": "sklearn_rf",
+   "nodes": 152238,
+   "seconds_median": 0.647,
+   "mismatches": []
+  },
+  {
+   "dataset": "ToN-IoT",
+   "model": "sklearn_hgb",
+   "nodes": 11163,
+   "seconds_median": 0.026,
+   "mismatches": []
+  },
+  {
+   "dataset": "ToN-IoT",
+   "model": "lightgbm",
+   "nodes": 12200,
+   "seconds_median": 0.031,
+   "mismatches": []
+  },
+  {
+   "dataset": "ToN-IoT",
+   "model": "xgboost_hist",
+   "nodes": 14070,
+   "seconds_median": 0.035,
+   "mismatches": []
+  }
+ ],
+ "false_alarms": 0,
+ "max_seconds": 2.827
+}

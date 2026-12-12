@@ -1,0 +1,96 @@
+{
+ "onnxruntime": "1.30.0",
+ "numpy": "2.5.3",
+ "tolerance": 1e-05,
+ "sample": 200000,
+ "configs": [
+  {
+   "config": "baseline",
+   "trees": 200,
+   "max_depth": 15,
+   "features": 29,
+   "internal_nodes": 599622,
+   "probes": 1199244,
+   "sampled": 200000,
+   "float64": {
+    "label_flips": 91,
+    "confidence_deviations": 37265,
+    "max_deviation": 0.024689779384061694,
+    "fails_gate": true
+   },
+   "float32": {
+    "label_flips": 0,
+    "confidence_deviations": 0,
+    "max_deviation": 7.748603820800781e-07,
+    "fails_gate": false
+   },
+   "float64_seconds": 17.1
+  },
+  {
+   "config": "5x trees",
+   "trees": 1000,
+   "max_depth": 15,
+   "features": 29,
+   "internal_nodes": 3010379,
+   "probes": 6020758,
+   "sampled": 200000,
+   "float64": {
+    "label_flips": 15,
+    "confidence_deviations": 37037,
+    "max_deviation": 0.014097280392888933,
+    "fails_gate": true
+   },
+   "float32": {
+    "label_flips": 0,
+    "confidence_deviations": 0,
+    "max_deviation": 5.125999450683594e-06,
+    "fails_gate": false
+   },
+   "float64_seconds": 126.9
+  },
+  {
+   "config": "depth 25",
+   "trees": 200,
+   "max_depth": 25,
+   "features": 29,
+   "internal_nodes": 1366822,
+   "probes": 2733644,
+   "sampled": 200000,
+   "float64": {
+    "label_flips": 25,
+    "confidence_deviations": 34044,
+    "max_deviation": 0.020000010496005416,
+    "fails_gate": true
+   },
+   "float32": {
+    "label_flips": 0,
+    "confidence_deviations": 0,
+    "max_deviation": 8.344650268554688e-07,
+    "fails_gate": false
+   },
+   "float64_seconds": 39.6
+  },
+  {
+   "config": "1,000 features",
+   "trees": 100,
+   "max_depth": 15,
+   "features": 1000,
+   "internal_nodes": 24004,
+   "probes": 48008,
+   "sampled": 48008,
+   "float64": {
+    "label_flips": 0,
+    "confidence_deviations": 11427,
+    "max_deviation": 0.018095217179507017,
+    "fails_gate": true
+   },
+   "float32": {
+    "label_flips": 0,
+    "confidence_deviations": 0,
+    "max_deviation": 4.172325134277344e-07,
+    "fails_gate": false
+   },
+   "float64_seconds": 3.5
+  }
+ ]
+}

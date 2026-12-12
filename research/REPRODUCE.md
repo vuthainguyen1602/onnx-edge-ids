@@ -232,6 +232,10 @@ for py in /path/to/ort1.26.0/bin/python /path/to/ort1.27.0/bin/python venv/bin/p
 done
 # crossing-pair edge cases as the shipped gate reports them: unreached nodes, nodes without a float32 crossing (seconds; no data)
 python research/code/experiments/exp52_reach_and_crossing.py
+# tie band: how many genuine float64 label flips a band of width eps would excuse, eps = 0 to 1e-2 (~3 min; needs the exp5 and exp10 models, no dataset)
+python research/code/experiments/exp54_tie_band_tradeoff.py
+# gate cost on larger synthetic random forests: 1,000 trees, depth 25, 1,000 features (~45 min, ~3 GB RAM; no data)
+python research/code/experiments/exp55_gate_scaling.py
 # Hummingbird on a CUDA GPU (Jetson Orin, JetPack 6.2 with cuda-libraries-12-6 installed): venv with NVIDIA's JetPack 6.1
 # PyTorch wheel (torch-2.5.0a0+872d972e41.nv24.08), numpy<2, hummingbird-ml, onnxruntime==1.23.2; cusparseLt 0.6.2.3 from
 # NVIDIA's redistributable archive on LD_LIBRARY_PATH (~25 min on the board)
@@ -441,6 +445,8 @@ Paths are relative to `research/code/`.
 | Hummingbird on the Jetson's CUDA GPU at float32, TF32 and bf16 matmul precision | `results/exp42_hummingbird_cuda.json` |
 | Crossing-pair edge cases on the 13 models: unreached nodes (57) and nodes without a float32 crossing (0 of 611,629) | `results/exp52_reach_and_crossing.json` |
 | ONNX Runtime 1.26.0/1.27.0 regression without a dataset (synthetic forest, skl2onnx export) | `results/exp53_ort_regression_minimal.json` |
+| Tie-band trade-off: float64 label flips a band would excuse, per model and probe set | `results/exp54_tie_band_tradeoff.json` |
+| Gate cost and reach on synthetic forests up to millions of split nodes | `results/exp55_gate_scaling.json` |
 | Leafparity vs the data-free probes on the same converter faults, incl. multi-node faults | `results/exp43_converter_faults_leafparity.json` |
 | Fault benchmark: class, provenance, Theorem 1 coverage and outcomes of every fault | `results/exp44_fault_benchmark.json` |
 | Temporal evaluation on CSE-CIC-IDS2018, day by day: parity vs detection | `results/exp45_temporal_drift.json` |

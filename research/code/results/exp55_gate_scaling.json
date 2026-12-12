@@ -1,0 +1,100 @@
+{
+ "machine": "Apple M3, 16 GB",
+ "onnxruntime": "1.30.0",
+ "numpy": "2.5.3",
+ "scikit_learn": "1.9.1",
+ "configs": [
+  {
+   "config": "baseline",
+   "trees": 200,
+   "max_depth": 15,
+   "features": 29,
+   "training_rows": 200000,
+   "internal_nodes": 599622,
+   "probes": 1199244,
+   "probe_matrix_mb": 132.7,
+   "onnx_mb": 46.5,
+   "seconds": {
+    "train": 54.5,
+    "write_onnx": 1.5,
+    "build": 18.2,
+    "onnxruntime": 8.4,
+    "numpy_engine": 90.7,
+    "gate_total": 117.3
+   },
+   "unreached_nodes": 0,
+   "no_crossing_nodes": 0,
+   "label_flips": 0,
+   "max_confidence_delta": 4.76837158203125e-07
+  },
+  {
+   "config": "5x trees",
+   "trees": 1000,
+   "max_depth": 15,
+   "features": 29,
+   "training_rows": 200000,
+   "internal_nodes": 3010379,
+   "probes": 6020758,
+   "probe_matrix_mb": 666.1,
+   "onnx_mb": 239.4,
+   "seconds": {
+    "train": 318.0,
+    "write_onnx": 10.5,
+    "build": 91.8,
+    "onnxruntime": 156.2,
+    "numpy_engine": 1883.1,
+    "gate_total": 2131.1
+   },
+   "unreached_nodes": 0,
+   "no_crossing_nodes": 0,
+   "label_flips": 0,
+   "max_confidence_delta": 1.2516975402832031e-06
+  },
+  {
+   "config": "depth 25",
+   "trees": 200,
+   "max_depth": 25,
+   "features": 29,
+   "training_rows": 100000,
+   "internal_nodes": 1366822,
+   "probes": 2733644,
+   "probe_matrix_mb": 302.4,
+   "onnx_mb": 106.1,
+   "seconds": {
+    "train": 31.1,
+    "write_onnx": 3.2,
+    "build": 30.4,
+    "onnxruntime": 17.0,
+    "numpy_engine": 263.2,
+    "gate_total": 310.6
+   },
+   "unreached_nodes": 0,
+   "no_crossing_nodes": 0,
+   "label_flips": 0,
+   "max_confidence_delta": 5.364418029785156e-07
+  },
+  {
+   "config": "1,000 features",
+   "trees": 100,
+   "max_depth": 15,
+   "features": 1000,
+   "training_rows": 20000,
+   "internal_nodes": 24004,
+   "probes": 48008,
+   "probe_matrix_mb": 183.1,
+   "onnx_mb": 1.8,
+   "seconds": {
+    "train": 11.4,
+    "write_onnx": 0.1,
+    "build": 0.6,
+    "onnxruntime": 0.1,
+    "numpy_engine": 1.4,
+    "gate_total": 2.1
+   },
+   "unreached_nodes": 0,
+   "no_crossing_nodes": 0,
+   "label_flips": 0,
+   "max_confidence_delta": 2.384185791015625e-07
+  }
+ ]
+}

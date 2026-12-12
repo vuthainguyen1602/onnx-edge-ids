@@ -1,0 +1,2950 @@
+{
+ "tolerance": 1e-05,
+ "bands": [
+  0.0,
+  1e-08,
+  1e-07,
+  3e-07,
+  1e-06,
+  1e-05,
+  0.0001,
+  0.001,
+  0.01
+ ],
+ "summary": {
+  "0": {
+   "float64_flips_excused": 0,
+   "float64_flips_total": 15075,
+   "float64_candidates_failing": 26,
+   "float64_candidates_failing_on_labels_alone": 24,
+   "float32_false_alarms": 0,
+   "candidates": 26
+  },
+  "1e-08": {
+   "float64_flips_excused": 0,
+   "float64_flips_total": 15075,
+   "float64_candidates_failing": 26,
+   "float64_candidates_failing_on_labels_alone": 24,
+   "float32_false_alarms": 0,
+   "candidates": 26
+  },
+  "1e-07": {
+   "float64_flips_excused": 0,
+   "float64_flips_total": 15075,
+   "float64_candidates_failing": 26,
+   "float64_candidates_failing_on_labels_alone": 24,
+   "float32_false_alarms": 0,
+   "candidates": 26
+  },
+  "3e-07": {
+   "float64_flips_excused": 0,
+   "float64_flips_total": 15075,
+   "float64_candidates_failing": 26,
+   "float64_candidates_failing_on_labels_alone": 24,
+   "float32_false_alarms": 0,
+   "candidates": 26
+  },
+  "1e-06": {
+   "float64_flips_excused": 0,
+   "float64_flips_total": 15075,
+   "float64_candidates_failing": 26,
+   "float64_candidates_failing_on_labels_alone": 24,
+   "float32_false_alarms": 0,
+   "candidates": 26
+  },
+  "1e-05": {
+   "float64_flips_excused": 3,
+   "float64_flips_total": 15075,
+   "float64_candidates_failing": 26,
+   "float64_candidates_failing_on_labels_alone": 24,
+   "float32_false_alarms": 0,
+   "candidates": 26
+  },
+  "0.0001": {
+   "float64_flips_excused": 5,
+   "float64_flips_total": 15075,
+   "float64_candidates_failing": 26,
+   "float64_candidates_failing_on_labels_alone": 24,
+   "float32_false_alarms": 0,
+   "candidates": 26
+  },
+  "0.001": {
+   "float64_flips_excused": 34,
+   "float64_flips_total": 15075,
+   "float64_candidates_failing": 26,
+   "float64_candidates_failing_on_labels_alone": 24,
+   "float32_false_alarms": 0,
+   "candidates": 26
+  },
+  "0.01": {
+   "float64_flips_excused": 2620,
+   "float64_flips_total": 15075,
+   "float64_candidates_failing": 26,
+   "float64_candidates_failing_on_labels_alone": 24,
+   "float32_false_alarms": 0,
+   "candidates": 26
+  }
+ },
+ "models": [
+  {
+   "dataset": "CICIDS2017",
+   "model": "deployed_rf",
+   "probe_set": "three",
+   "probes": 287223,
+   "float32": {
+    "label_flips": 0,
+    "confidence_deviations": 0,
+    "closest_flip_to_half": null,
+    "by_band": {
+     "0": {
+      "excused": 0,
+      "unexcused_flips": 0,
+      "fails_gate": false
+     },
+     "1e-08": {
+      "excused": 0,
+      "unexcused_flips": 0,
+      "fails_gate": false
+     },
+     "1e-07": {
+      "excused": 0,
+      "unexcused_flips": 0,
+      "fails_gate": false
+     },
+     "3e-07": {
+      "excused": 0,
+      "unexcused_flips": 0,
+      "fails_gate": false
+     },
+     "1e-06": {
+      "excused": 0,
+      "unexcused_flips": 0,
+      "fails_gate": false
+     },
+     "1e-05": {
+      "excused": 0,
+      "unexcused_flips": 0,
+      "fails_gate": false
+     },
+     "0.0001": {
+      "excused": 0,
+      "unexcused_flips": 0,
+      "fails_gate": false
+     },
+     "0.001": {
+      "excused": 0,
+      "unexcused_flips": 0,
+      "fails_gate": false
+     },
+     "0.01": {
+      "excused": 0,
+      "unexcused_flips": 0,
+      "fails_gate": false
+     }
+    }
+   },
+   "float64": {
+    "label_flips": 0,
+    "confidence_deviations": 98734,
+    "closest_flip_to_half": null,
+    "by_band": {
+     "0": {
+      "excused": 0,
+      "unexcused_flips": 0,
+      "fails_gate": true
+     },
+     "1e-08": {
+      "excused": 0,
+      "unexcused_flips": 0,
+      "fails_gate": true
+     },
+     "1e-07": {
+      "excused": 0,
+      "unexcused_flips": 0,
+      "fails_gate": true
+     },
+     "3e-07": {
+      "excused": 0,
+      "unexcused_flips": 0,
+      "fails_gate": true
+     },
+     "1e-06": {
+      "excused": 0,
+      "unexcused_flips": 0,
+      "fails_gate": true
+     },
+     "1e-05": {
+      "excused": 0,
+      "unexcused_flips": 0,
+      "fails_gate": true
+     },
+     "0.0001": {
+      "excused": 0,
+      "unexcused_flips": 0,
+      "fails_gate": true
+     },
+     "0.001": {
+      "excused": 0,
+      "unexcused_flips": 0,
+      "fails_gate": true
+     },
+     "0.01": {
+      "excused": 0,
+      "unexcused_flips": 0,
+      "fails_gate": true
+     }
+    }
+   }
+  },
+  {
+   "dataset": "CICIDS2017",
+   "model": "deployed_rf",
+   "probe_set": "crossing",
+   "probes": 191482,
+   "float32": {
+    "label_flips": 0,
+    "confidence_deviations": 0,
+    "closest_flip_to_half": null,
+    "by_band": {
+     "0": {
+      "excused": 0,
+      "unexcused_flips": 0,
+      "fails_gate": false
+     },
+     "1e-08": {
+      "excused": 0,
+      "unexcused_flips": 0,
+      "fails_gate": false
+     },
+     "1e-07": {
+      "excused": 0,
+      "unexcused_flips": 0,
+      "fails_gate": false
+     },
+     "3e-07": {
+      "excused": 0,
+      "unexcused_flips": 0,
+      "fails_gate": false
+     },
+     "1e-06": {
+      "excused": 0,
+      "unexcused_flips": 0,
+      "fails_gate": false
+     },
+     "1e-05": {
+      "excused": 0,
+      "unexcused_flips": 0,
+      "fails_gate": false
+     },
+     "0.0001": {
+      "excused": 0,
+      "unexcused_flips": 0,
+      "fails_gate": false
+     },
+     "0.001": {
+      "excused": 0,
+      "unexcused_flips": 0,
+      "fails_gate": false
+     },
+     "0.01": {
+      "excused": 0,
+      "unexcused_flips": 0,
+      "fails_gate": false
+     }
+    }
+   },
+   "float64": {
+    "label_flips": 0,
+    "confidence_deviations": 65740,
+    "closest_flip_to_half": null,
+    "by_band": {
+     "0": {
+      "excused": 0,
+      "unexcused_flips": 0,
+      "fails_gate": true
+     },
+     "1e-08": {
+      "excused": 0,
+      "unexcused_flips": 0,
+      "fails_gate": true
+     },
+     "1e-07": {
+      "excused": 0,
+      "unexcused_flips": 0,
+      "fails_gate": true
+     },
+     "3e-07": {
+      "excused": 0,
+      "unexcused_flips": 0,
+      "fails_gate": true
+     },
+     "1e-06": {
+      "excused": 0,
+      "unexcused_flips": 0,
+      "fails_gate": true
+     },
+     "1e-05": {
+      "excused": 0,
+      "unexcused_flips": 0,
+      "fails_gate": true
+     },
+     "0.0001": {
+      "excused": 0,
+      "unexcused_flips": 0,
+      "fails_gate": true
+     },
+     "0.001": {
+      "excused": 0,
+      "unexcused_flips": 0,
+      "fails_gate": true
+     },
+     "0.01": {
+      "excused": 0,
+      "unexcused_flips": 0,
+      "fails_gate": true
+     }
+    }
+   }
+  },
+  {
+   "dataset": "CICIDS2017",
+   "model": "sklearn_rf",
+   "probe_set": "three",
+   "probes": 384945,
+   "float32": {
+    "label_flips": 0,
+    "confidence_deviations": 0,
+    "closest_flip_to_half": null,
+    "by_band": {
+     "0": {
+      "excused": 0,
+      "unexcused_flips": 0,
+      "fails_gate": false
+     },
+     "1e-08": {
+      "excused": 0,
+      "unexcused_flips": 0,
+      "fails_gate": false
+     },
+     "1e-07": {
+      "excused": 0,
+      "unexcused_flips": 0,
+      "fails_gate": false
+     },
+     "3e-07": {
+      "excused": 0,
+      "unexcused_flips": 0,
+      "fails_gate": false
+     },
+     "1e-06": {
+      "excused": 0,
+      "unexcused_flips": 0,
+      "fails_gate": false
+     },
+     "1e-05": {
+      "excused": 0,
+      "unexcused_flips": 0,
+      "fails_gate": false
+     },
+     "0.0001": {
+      "excused": 0,
+      "unexcused_flips": 0,
+      "fails_gate": false
+     },
+     "0.001": {
+      "excused": 0,
+      "unexcused_flips": 0,
+      "fails_gate": false
+     },
+     "0.01": {
+      "excused": 0,
+      "unexcused_flips": 0,
+      "fails_gate": false
+     }
+    }
+   },
+   "float64": {
+    "label_flips": 2,
+    "confidence_deviations": 103568,
+    "closest_flip_to_half": 0.024090897291898727,
+    "by_band": {
+     "0": {
+      "excused": 0,
+      "unexcused_flips": 2,
+      "fails_gate": true
+     },
+     "1e-08": {
+      "excused": 0,
+      "unexcused_flips": 2,
+      "fails_gate": true
+     },
+     "1e-07": {
+      "excused": 0,
+      "unexcused_flips": 2,
+      "fails_gate": true
+     },
+     "3e-07": {
+      "excused": 0,
+      "unexcused_flips": 2,
+      "fails_gate": true
+     },
+     "1e-06": {
+      "excused": 0,
+      "unexcused_flips": 2,
+      "fails_gate": true
+     },
+     "1e-05": {
+      "excused": 0,
+      "unexcused_flips": 2,
+      "fails_gate": true
+     },
+     "0.0001": {
+      "excused": 0,
+      "unexcused_flips": 2,
+      "fails_gate": true
+     },
+     "0.001": {
+      "excused": 0,
+      "unexcused_flips": 2,
+      "fails_gate": true
+     },
+     "0.01": {
+      "excused": 0,
+      "unexcused_flips": 2,
+      "fails_gate": true
+     }
+    }
+   }
+  },
+  {
+   "dataset": "CICIDS2017",
+   "model": "sklearn_rf",
+   "probe_set": "crossing",
+   "probes": 256630,
+   "float32": {
+    "label_flips": 0,
+    "confidence_deviations": 0,
+    "closest_flip_to_half": null,
+    "by_band": {
+     "0": {
+      "excused": 0,
+      "unexcused_flips": 0,
+      "fails_gate": false
+     },
+     "1e-08": {
+      "excused": 0,
+      "unexcused_flips": 0,
+      "fails_gate": false
+     },
+     "1e-07": {
+      "excused": 0,
+      "unexcused_flips": 0,
+      "fails_gate": false
+     },
+     "3e-07": {
+      "excused": 0,
+      "unexcused_flips": 0,
+      "fails_gate": false
+     },
+     "1e-06": {
+      "excused": 0,
+      "unexcused_flips": 0,
+      "fails_gate": false
+     },
+     "1e-05": {
+      "excused": 0,
+      "unexcused_flips": 0,
+      "fails_gate": false
+     },
+     "0.0001": {
+      "excused": 0,
+      "unexcused_flips": 0,
+      "fails_gate": false
+     },
+     "0.001": {
+      "excused": 0,
+      "unexcused_flips": 0,
+      "fails_gate": false
+     },
+     "0.01": {
+      "excused": 0,
+      "unexcused_flips": 0,
+      "fails_gate": false
+     }
+    }
+   },
+   "float64": {
+    "label_flips": 2,
+    "confidence_deviations": 74101,
+    "closest_flip_to_half": 0.024090897291898727,
+    "by_band": {
+     "0": {
+      "excused": 0,
+      "unexcused_flips": 2,
+      "fails_gate": true
+     },
+     "1e-08": {
+      "excused": 0,
+      "unexcused_flips": 2,
+      "fails_gate": true
+     },
+     "1e-07": {
+      "excused": 0,
+      "unexcused_flips": 2,
+      "fails_gate": true
+     },
+     "3e-07": {
+      "excused": 0,
+      "unexcused_flips": 2,
+      "fails_gate": true
+     },
+     "1e-06": {
+      "excused": 0,
+      "unexcused_flips": 2,
+      "fails_gate": true
+     },
+     "1e-05": {
+      "excused": 0,
+      "unexcused_flips": 2,
+      "fails_gate": true
+     },
+     "0.0001": {
+      "excused": 0,
+      "unexcused_flips": 2,
+      "fails_gate": true
+     },
+     "0.001": {
+      "excused": 0,
+      "unexcused_flips": 2,
+      "fails_gate": true
+     },
+     "0.01": {
+      "excused": 0,
+      "unexcused_flips": 2,
+      "fails_gate": true
+     }
+    }
+   }
+  },
+  {
+   "dataset": "CICIDS2017",
+   "model": "sklearn_hgb",
+   "probe_set": "three",
+   "probes": 18000,
+   "float32": {
+    "label_flips": 0,
+    "confidence_deviations": 0,
+    "closest_flip_to_half": null,
+    "by_band": {
+     "0": {
+      "excused": 0,
+      "unexcused_flips": 0,
+      "fails_gate": false
+     },
+     "1e-08": {
+      "excused": 0,
+      "unexcused_flips": 0,
+      "fails_gate": false
+     },
+     "1e-07": {
+      "excused": 0,
+      "unexcused_flips": 0,
+      "fails_gate": false
+     },
+     "3e-07": {
+      "excused": 0,
+      "unexcused_flips": 0,
+      "fails_gate": false
+     },
+     "1e-06": {
+      "excused": 0,
+      "unexcused_flips": 0,
+      "fails_gate": false
+     },
+     "1e-05": {
+      "excused": 0,
+      "unexcused_flips": 0,
+      "fails_gate": false
+     },
+     "0.0001": {
+      "excused": 0,
+      "unexcused_flips": 0,
+      "fails_gate": false
+     },
+     "0.001": {
+      "excused": 0,
+      "unexcused_flips": 0,
+      "fails_gate": false
+     },
+     "0.01": {
+      "excused": 0,
+      "unexcused_flips": 0,
+      "fails_gate": false
+     }
+    }
+   },
+   "float64": {
+    "label_flips": 26,
+    "confidence_deviations": 3360,
+    "closest_flip_to_half": 0.017548561096191406,
+    "by_band": {
+     "0": {
+      "excused": 0,
+      "unexcused_flips": 26,
+      "fails_gate": true
+     },
+     "1e-08": {
+      "excused": 0,
+      "unexcused_flips": 26,
+      "fails_gate": true
+     },
+     "1e-07": {
+      "excused": 0,
+      "unexcused_flips": 26,
+      "fails_gate": true
+     },
+     "3e-07": {
+      "excused": 0,
+      "unexcused_flips": 26,
+      "fails_gate": true
+     },
+     "1e-06": {
+      "excused": 0,
+      "unexcused_flips": 26,
+      "fails_gate": true
+     },
+     "1e-05": {
+      "excused": 0,
+      "unexcused_flips": 26,
+      "fails_gate": true
+     },
+     "0.0001": {
+      "excused": 0,
+      "unexcused_flips": 26,
+      "fails_gate": true
+     },
+     "0.001": {
+      "excused": 0,
+      "unexcused_flips": 26,
+      "fails_gate": true
+     },
+     "0.01": {
+      "excused": 0,
+      "unexcused_flips": 26,
+      "fails_gate": true
+     }
+    }
+   }
+  },
+  {
+   "dataset": "CICIDS2017",
+   "model": "sklearn_hgb",
+   "probe_set": "crossing",
+   "probes": 12000,
+   "float32": {
+    "label_flips": 0,
+    "confidence_deviations": 0,
+    "closest_flip_to_half": null,
+    "by_band": {
+     "0": {
+      "excused": 0,
+      "unexcused_flips": 0,
+      "fails_gate": false
+     },
+     "1e-08": {
+      "excused": 0,
+      "unexcused_flips": 0,
+      "fails_gate": false
+     },
+     "1e-07": {
+      "excused": 0,
+      "unexcused_flips": 0,
+      "fails_gate": false
+     },
+     "3e-07": {
+      "excused": 0,
+      "unexcused_flips": 0,
+      "fails_gate": false
+     },
+     "1e-06": {
+      "excused": 0,
+      "unexcused_flips": 0,
+      "fails_gate": false
+     },
+     "1e-05": {
+      "excused": 0,
+      "unexcused_flips": 0,
+      "fails_gate": false
+     },
+     "0.0001": {
+      "excused": 0,
+      "unexcused_flips": 0,
+      "fails_gate": false
+     },
+     "0.001": {
+      "excused": 0,
+      "unexcused_flips": 0,
+      "fails_gate": false
+     },
+     "0.01": {
+      "excused": 0,
+      "unexcused_flips": 0,
+      "fails_gate": false
+     }
+    }
+   },
+   "float64": {
+    "label_flips": 18,
+    "confidence_deviations": 2455,
+    "closest_flip_to_half": 0.017548561096191406,
+    "by_band": {
+     "0": {
+      "excused": 0,
+      "unexcused_flips": 18,
+      "fails_gate": true
+     },
+     "1e-08": {
+      "excused": 0,
+      "unexcused_flips": 18,
+      "fails_gate": true
+     },
+     "1e-07": {
+      "excused": 0,
+      "unexcused_flips": 18,
+      "fails_gate": true
+     },
+     "3e-07": {
+      "excused": 0,
+      "unexcused_flips": 18,
+      "fails_gate": true
+     },
+     "1e-06": {
+      "excused": 0,
+      "unexcused_flips": 18,
+      "fails_gate": true
+     },
+     "1e-05": {
+      "excused": 0,
+      "unexcused_flips": 18,
+      "fails_gate": true
+     },
+     "0.0001": {
+      "excused": 0,
+      "unexcused_flips": 18,
+      "fails_gate": true
+     },
+     "0.001": {
+      "excused": 0,
+      "unexcused_flips": 18,
+      "fails_gate": true
+     },
+     "0.01": {
+      "excused": 0,
+      "unexcused_flips": 18,
+      "fails_gate": true
+     }
+    }
+   }
+  },
+  {
+   "dataset": "CICIDS2017",
+   "model": "lightgbm",
+   "probe_set": "three",
+   "probes": 18000,
+   "float32": {
+    "label_flips": 0,
+    "confidence_deviations": 0,
+    "closest_flip_to_half": null,
+    "by_band": {
+     "0": {
+      "excused": 0,
+      "unexcused_flips": 0,
+      "fails_gate": false
+     },
+     "1e-08": {
+      "excused": 0,
+      "unexcused_flips": 0,
+      "fails_gate": false
+     },
+     "1e-07": {
+      "excused": 0,
+      "unexcused_flips": 0,
+      "fails_gate": false
+     },
+     "3e-07": {
+      "excused": 0,
+      "unexcused_flips": 0,
+      "fails_gate": false
+     },
+     "1e-06": {
+      "excused": 0,
+      "unexcused_flips": 0,
+      "fails_gate": false
+     },
+     "1e-05": {
+      "excused": 0,
+      "unexcused_flips": 0,
+      "fails_gate": false
+     },
+     "0.0001": {
+      "excused": 0,
+      "unexcused_flips": 0,
+      "fails_gate": false
+     },
+     "0.001": {
+      "excused": 0,
+      "unexcused_flips": 0,
+      "fails_gate": false
+     },
+     "0.01": {
+      "excused": 0,
+      "unexcused_flips": 0,
+      "fails_gate": false
+     }
+    }
+   },
+   "float64": {
+    "label_flips": 11,
+    "confidence_deviations": 2510,
+    "closest_flip_to_half": 0.08590615256331025,
+    "by_band": {
+     "0": {
+      "excused": 0,
+      "unexcused_flips": 11,
+      "fails_gate": true
+     },
+     "1e-08": {
+      "excused": 0,
+      "unexcused_flips": 11,
+      "fails_gate": true
+     },
+     "1e-07": {
+      "excused": 0,
+      "unexcused_flips": 11,
+      "fails_gate": true
+     },
+     "3e-07": {
+      "excused": 0,
+      "unexcused_flips": 11,
+      "fails_gate": true
+     },
+     "1e-06": {
+      "excused": 0,
+      "unexcused_flips": 11,
+      "fails_gate": true
+     },
+     "1e-05": {
+      "excused": 0,
+      "unexcused_flips": 11,
+      "fails_gate": true
+     },
+     "0.0001": {
+      "excused": 0,
+      "unexcused_flips": 11,
+      "fails_gate": true
+     },
+     "0.001": {
+      "excused": 0,
+      "unexcused_flips": 11,
+      "fails_gate": true
+     },
+     "0.01": {
+      "excused": 0,
+      "unexcused_flips": 11,
+      "fails_gate": true
+     }
+    }
+   }
+  },
+  {
+   "dataset": "CICIDS2017",
+   "model": "lightgbm",
+   "probe_set": "crossing",
+   "probes": 12000,
+   "float32": {
+    "label_flips": 0,
+    "confidence_deviations": 0,
+    "closest_flip_to_half": null,
+    "by_band": {
+     "0": {
+      "excused": 0,
+      "unexcused_flips": 0,
+      "fails_gate": false
+     },
+     "1e-08": {
+      "excused": 0,
+      "unexcused_flips": 0,
+      "fails_gate": false
+     },
+     "1e-07": {
+      "excused": 0,
+      "unexcused_flips": 0,
+      "fails_gate": false
+     },
+     "3e-07": {
+      "excused": 0,
+      "unexcused_flips": 0,
+      "fails_gate": false
+     },
+     "1e-06": {
+      "excused": 0,
+      "unexcused_flips": 0,
+      "fails_gate": false
+     },
+     "1e-05": {
+      "excused": 0,
+      "unexcused_flips": 0,
+      "fails_gate": false
+     },
+     "0.0001": {
+      "excused": 0,
+      "unexcused_flips": 0,
+      "fails_gate": false
+     },
+     "0.001": {
+      "excused": 0,
+      "unexcused_flips": 0,
+      "fails_gate": false
+     },
+     "0.01": {
+      "excused": 0,
+      "unexcused_flips": 0,
+      "fails_gate": false
+     }
+    }
+   },
+   "float64": {
+    "label_flips": 11,
+    "confidence_deviations": 1833,
+    "closest_flip_to_half": 0.08590615256331025,
+    "by_band": {
+     "0": {
+      "excused": 0,
+      "unexcused_flips": 11,
+      "fails_gate": true
+     },
+     "1e-08": {
+      "excused": 0,
+      "unexcused_flips": 11,
+      "fails_gate": true
+     },
+     "1e-07": {
+      "excused": 0,
+      "unexcused_flips": 11,
+      "fails_gate": true
+     },
+     "3e-07": {
+      "excused": 0,
+      "unexcused_flips": 11,
+      "fails_gate": true
+     },
+     "1e-06": {
+      "excused": 0,
+      "unexcused_flips": 11,
+      "fails_gate": true
+     },
+     "1e-05": {
+      "excused": 0,
+      "unexcused_flips": 11,
+      "fails_gate": true
+     },
+     "0.0001": {
+      "excused": 0,
+      "unexcused_flips": 11,
+      "fails_gate": true
+     },
+     "0.001": {
+      "excused": 0,
+      "unexcused_flips": 11,
+      "fails_gate": true
+     },
+     "0.01": {
+      "excused": 0,
+      "unexcused_flips": 11,
+      "fails_gate": true
+     }
+    }
+   }
+  },
+  {
+   "dataset": "CICIDS2017",
+   "model": "xgboost_hist",
+   "probe_set": "three",
+   "probes": 27210,
+   "float32": {
+    "label_flips": 0,
+    "confidence_deviations": 0,
+    "closest_flip_to_half": null,
+    "by_band": {
+     "0": {
+      "excused": 0,
+      "unexcused_flips": 0,
+      "fails_gate": false
+     },
+     "1e-08": {
+      "excused": 0,
+      "unexcused_flips": 0,
+      "fails_gate": false
+     },
+     "1e-07": {
+      "excused": 0,
+      "unexcused_flips": 0,
+      "fails_gate": false
+     },
+     "3e-07": {
+      "excused": 0,
+      "unexcused_flips": 0,
+      "fails_gate": false
+     },
+     "1e-06": {
+      "excused": 0,
+      "unexcused_flips": 0,
+      "fails_gate": false
+     },
+     "1e-05": {
+      "excused": 0,
+      "unexcused_flips": 0,
+      "fails_gate": false
+     },
+     "0.0001": {
+      "excused": 0,
+      "unexcused_flips": 0,
+      "fails_gate": false
+     },
+     "0.001": {
+      "excused": 0,
+      "unexcused_flips": 0,
+      "fails_gate": false
+     },
+     "0.01": {
+      "excused": 0,
+      "unexcused_flips": 0,
+      "fails_gate": false
+     }
+    }
+   },
+   "float64": {
+    "label_flips": 8,
+    "confidence_deviations": 2060,
+    "closest_flip_to_half": 0.12133145332336426,
+    "by_band": {
+     "0": {
+      "excused": 0,
+      "unexcused_flips": 8,
+      "fails_gate": true
+     },
+     "1e-08": {
+      "excused": 0,
+      "unexcused_flips": 8,
+      "fails_gate": true
+     },
+     "1e-07": {
+      "excused": 0,
+      "unexcused_flips": 8,
+      "fails_gate": true
+     },
+     "3e-07": {
+      "excused": 0,
+      "unexcused_flips": 8,
+      "fails_gate": true
+     },
+     "1e-06": {
+      "excused": 0,
+      "unexcused_flips": 8,
+      "fails_gate": true
+     },
+     "1e-05": {
+      "excused": 0,
+      "unexcused_flips": 8,
+      "fails_gate": true
+     },
+     "0.0001": {
+      "excused": 0,
+      "unexcused_flips": 8,
+      "fails_gate": true
+     },
+     "0.001": {
+      "excused": 0,
+      "unexcused_flips": 8,
+      "fails_gate": true
+     },
+     "0.01": {
+      "excused": 0,
+      "unexcused_flips": 8,
+      "fails_gate": true
+     }
+    }
+   }
+  },
+  {
+   "dataset": "CICIDS2017",
+   "model": "xgboost_hist",
+   "probe_set": "crossing",
+   "probes": 18140,
+   "float32": {
+    "label_flips": 0,
+    "confidence_deviations": 0,
+    "closest_flip_to_half": null,
+    "by_band": {
+     "0": {
+      "excused": 0,
+      "unexcused_flips": 0,
+      "fails_gate": false
+     },
+     "1e-08": {
+      "excused": 0,
+      "unexcused_flips": 0,
+      "fails_gate": false
+     },
+     "1e-07": {
+      "excused": 0,
+      "unexcused_flips": 0,
+      "fails_gate": false
+     },
+     "3e-07": {
+      "excused": 0,
+      "unexcused_flips": 0,
+      "fails_gate": false
+     },
+     "1e-06": {
+      "excused": 0,
+      "unexcused_flips": 0,
+      "fails_gate": false
+     },
+     "1e-05": {
+      "excused": 0,
+      "unexcused_flips": 0,
+      "fails_gate": false
+     },
+     "0.0001": {
+      "excused": 0,
+      "unexcused_flips": 0,
+      "fails_gate": false
+     },
+     "0.001": {
+      "excused": 0,
+      "unexcused_flips": 0,
+      "fails_gate": false
+     },
+     "0.01": {
+      "excused": 0,
+      "unexcused_flips": 0,
+      "fails_gate": false
+     }
+    }
+   },
+   "float64": {
+    "label_flips": 8,
+    "confidence_deviations": 1486,
+    "closest_flip_to_half": 0.12133145332336426,
+    "by_band": {
+     "0": {
+      "excused": 0,
+      "unexcused_flips": 8,
+      "fails_gate": true
+     },
+     "1e-08": {
+      "excused": 0,
+      "unexcused_flips": 8,
+      "fails_gate": true
+     },
+     "1e-07": {
+      "excused": 0,
+      "unexcused_flips": 8,
+      "fails_gate": true
+     },
+     "3e-07": {
+      "excused": 0,
+      "unexcused_flips": 8,
+      "fails_gate": true
+     },
+     "1e-06": {
+      "excused": 0,
+      "unexcused_flips": 8,
+      "fails_gate": true
+     },
+     "1e-05": {
+      "excused": 0,
+      "unexcused_flips": 8,
+      "fails_gate": true
+     },
+     "0.0001": {
+      "excused": 0,
+      "unexcused_flips": 8,
+      "fails_gate": true
+     },
+     "0.001": {
+      "excused": 0,
+      "unexcused_flips": 8,
+      "fails_gate": true
+     },
+     "0.01": {
+      "excused": 0,
+      "unexcused_flips": 8,
+      "fails_gate": true
+     }
+    }
+   }
+  },
+  {
+   "dataset": "UNSW-NB15",
+   "model": "sklearn_rf",
+   "probe_set": "three",
+   "probes": 726261,
+   "float32": {
+    "label_flips": 0,
+    "confidence_deviations": 0,
+    "closest_flip_to_half": null,
+    "by_band": {
+     "0": {
+      "excused": 0,
+      "unexcused_flips": 0,
+      "fails_gate": false
+     },
+     "1e-08": {
+      "excused": 0,
+      "unexcused_flips": 0,
+      "fails_gate": false
+     },
+     "1e-07": {
+      "excused": 0,
+      "unexcused_flips": 0,
+      "fails_gate": false
+     },
+     "3e-07": {
+      "excused": 0,
+      "unexcused_flips": 0,
+      "fails_gate": false
+     },
+     "1e-06": {
+      "excused": 0,
+      "unexcused_flips": 0,
+      "fails_gate": false
+     },
+     "1e-05": {
+      "excused": 0,
+      "unexcused_flips": 0,
+      "fails_gate": false
+     },
+     "0.0001": {
+      "excused": 0,
+      "unexcused_flips": 0,
+      "fails_gate": false
+     },
+     "0.001": {
+      "excused": 0,
+      "unexcused_flips": 0,
+      "fails_gate": false
+     },
+     "0.01": {
+      "excused": 0,
+      "unexcused_flips": 0,
+      "fails_gate": false
+     }
+    }
+   },
+   "float64": {
+    "label_flips": 1149,
+    "confidence_deviations": 178480,
+    "closest_flip_to_half": 0.00019419193267822266,
+    "by_band": {
+     "0": {
+      "excused": 0,
+      "unexcused_flips": 1149,
+      "fails_gate": true
+     },
+     "1e-08": {
+      "excused": 0,
+      "unexcused_flips": 1149,
+      "fails_gate": true
+     },
+     "1e-07": {
+      "excused": 0,
+      "unexcused_flips": 1149,
+      "fails_gate": true
+     },
+     "3e-07": {
+      "excused": 0,
+      "unexcused_flips": 1149,
+      "fails_gate": true
+     },
+     "1e-06": {
+      "excused": 0,
+      "unexcused_flips": 1149,
+      "fails_gate": true
+     },
+     "1e-05": {
+      "excused": 0,
+      "unexcused_flips": 1149,
+      "fails_gate": true
+     },
+     "0.0001": {
+      "excused": 0,
+      "unexcused_flips": 1149,
+      "fails_gate": true
+     },
+     "0.001": {
+      "excused": 11,
+      "unexcused_flips": 1138,
+      "fails_gate": true
+     },
+     "0.01": {
+      "excused": 567,
+      "unexcused_flips": 582,
+      "fails_gate": true
+     }
+    }
+   }
+  },
+  {
+   "dataset": "UNSW-NB15",
+   "model": "sklearn_rf",
+   "probe_set": "crossing",
+   "probes": 484174,
+   "float32": {
+    "label_flips": 0,
+    "confidence_deviations": 0,
+    "closest_flip_to_half": null,
+    "by_band": {
+     "0": {
+      "excused": 0,
+      "unexcused_flips": 0,
+      "fails_gate": false
+     },
+     "1e-08": {
+      "excused": 0,
+      "unexcused_flips": 0,
+      "fails_gate": false
+     },
+     "1e-07": {
+      "excused": 0,
+      "unexcused_flips": 0,
+      "fails_gate": false
+     },
+     "3e-07": {
+      "excused": 0,
+      "unexcused_flips": 0,
+      "fails_gate": false
+     },
+     "1e-06": {
+      "excused": 0,
+      "unexcused_flips": 0,
+      "fails_gate": false
+     },
+     "1e-05": {
+      "excused": 0,
+      "unexcused_flips": 0,
+      "fails_gate": false
+     },
+     "0.0001": {
+      "excused": 0,
+      "unexcused_flips": 0,
+      "fails_gate": false
+     },
+     "0.001": {
+      "excused": 0,
+      "unexcused_flips": 0,
+      "fails_gate": false
+     },
+     "0.01": {
+      "excused": 0,
+      "unexcused_flips": 0,
+      "fails_gate": false
+     }
+    }
+   },
+   "float64": {
+    "label_flips": 865,
+    "confidence_deviations": 136583,
+    "closest_flip_to_half": 0.00019419193267822266,
+    "by_band": {
+     "0": {
+      "excused": 0,
+      "unexcused_flips": 865,
+      "fails_gate": true
+     },
+     "1e-08": {
+      "excused": 0,
+      "unexcused_flips": 865,
+      "fails_gate": true
+     },
+     "1e-07": {
+      "excused": 0,
+      "unexcused_flips": 865,
+      "fails_gate": true
+     },
+     "3e-07": {
+      "excused": 0,
+      "unexcused_flips": 865,
+      "fails_gate": true
+     },
+     "1e-06": {
+      "excused": 0,
+      "unexcused_flips": 865,
+      "fails_gate": true
+     },
+     "1e-05": {
+      "excused": 0,
+      "unexcused_flips": 865,
+      "fails_gate": true
+     },
+     "0.0001": {
+      "excused": 0,
+      "unexcused_flips": 865,
+      "fails_gate": true
+     },
+     "0.001": {
+      "excused": 8,
+      "unexcused_flips": 857,
+      "fails_gate": true
+     },
+     "0.01": {
+      "excused": 442,
+      "unexcused_flips": 423,
+      "fails_gate": true
+     }
+    }
+   }
+  },
+  {
+   "dataset": "UNSW-NB15",
+   "model": "sklearn_hgb",
+   "probe_set": "three",
+   "probes": 18000,
+   "float32": {
+    "label_flips": 0,
+    "confidence_deviations": 0,
+    "closest_flip_to_half": null,
+    "by_band": {
+     "0": {
+      "excused": 0,
+      "unexcused_flips": 0,
+      "fails_gate": false
+     },
+     "1e-08": {
+      "excused": 0,
+      "unexcused_flips": 0,
+      "fails_gate": false
+     },
+     "1e-07": {
+      "excused": 0,
+      "unexcused_flips": 0,
+      "fails_gate": false
+     },
+     "3e-07": {
+      "excused": 0,
+      "unexcused_flips": 0,
+      "fails_gate": false
+     },
+     "1e-06": {
+      "excused": 0,
+      "unexcused_flips": 0,
+      "fails_gate": false
+     },
+     "1e-05": {
+      "excused": 0,
+      "unexcused_flips": 0,
+      "fails_gate": false
+     },
+     "0.0001": {
+      "excused": 0,
+      "unexcused_flips": 0,
+      "fails_gate": false
+     },
+     "0.001": {
+      "excused": 0,
+      "unexcused_flips": 0,
+      "fails_gate": false
+     },
+     "0.01": {
+      "excused": 0,
+      "unexcused_flips": 0,
+      "fails_gate": false
+     }
+    }
+   },
+   "float64": {
+    "label_flips": 608,
+    "confidence_deviations": 4629,
+    "closest_flip_to_half": 0.0018815425980631684,
+    "by_band": {
+     "0": {
+      "excused": 0,
+      "unexcused_flips": 608,
+      "fails_gate": true
+     },
+     "1e-08": {
+      "excused": 0,
+      "unexcused_flips": 608,
+      "fails_gate": true
+     },
+     "1e-07": {
+      "excused": 0,
+      "unexcused_flips": 608,
+      "fails_gate": true
+     },
+     "3e-07": {
+      "excused": 0,
+      "unexcused_flips": 608,
+      "fails_gate": true
+     },
+     "1e-06": {
+      "excused": 0,
+      "unexcused_flips": 608,
+      "fails_gate": true
+     },
+     "1e-05": {
+      "excused": 0,
+      "unexcused_flips": 608,
+      "fails_gate": true
+     },
+     "0.0001": {
+      "excused": 0,
+      "unexcused_flips": 608,
+      "fails_gate": true
+     },
+     "0.001": {
+      "excused": 0,
+      "unexcused_flips": 608,
+      "fails_gate": true
+     },
+     "0.01": {
+      "excused": 3,
+      "unexcused_flips": 605,
+      "fails_gate": true
+     }
+    }
+   }
+  },
+  {
+   "dataset": "UNSW-NB15",
+   "model": "sklearn_hgb",
+   "probe_set": "crossing",
+   "probes": 12000,
+   "float32": {
+    "label_flips": 0,
+    "confidence_deviations": 0,
+    "closest_flip_to_half": null,
+    "by_band": {
+     "0": {
+      "excused": 0,
+      "unexcused_flips": 0,
+      "fails_gate": false
+     },
+     "1e-08": {
+      "excused": 0,
+      "unexcused_flips": 0,
+      "fails_gate": false
+     },
+     "1e-07": {
+      "excused": 0,
+      "unexcused_flips": 0,
+      "fails_gate": false
+     },
+     "3e-07": {
+      "excused": 0,
+      "unexcused_flips": 0,
+      "fails_gate": false
+     },
+     "1e-06": {
+      "excused": 0,
+      "unexcused_flips": 0,
+      "fails_gate": false
+     },
+     "1e-05": {
+      "excused": 0,
+      "unexcused_flips": 0,
+      "fails_gate": false
+     },
+     "0.0001": {
+      "excused": 0,
+      "unexcused_flips": 0,
+      "fails_gate": false
+     },
+     "0.001": {
+      "excused": 0,
+      "unexcused_flips": 0,
+      "fails_gate": false
+     },
+     "0.01": {
+      "excused": 0,
+      "unexcused_flips": 0,
+      "fails_gate": false
+     }
+    }
+   },
+   "float64": {
+    "label_flips": 501,
+    "confidence_deviations": 3609,
+    "closest_flip_to_half": 0.0018815425980631684,
+    "by_band": {
+     "0": {
+      "excused": 0,
+      "unexcused_flips": 501,
+      "fails_gate": true
+     },
+     "1e-08": {
+      "excused": 0,
+      "unexcused_flips": 501,
+      "fails_gate": true
+     },
+     "1e-07": {
+      "excused": 0,
+      "unexcused_flips": 501,
+      "fails_gate": true
+     },
+     "3e-07": {
+      "excused": 0,
+      "unexcused_flips": 501,
+      "fails_gate": true
+     },
+     "1e-06": {
+      "excused": 0,
+      "unexcused_flips": 501,
+      "fails_gate": true
+     },
+     "1e-05": {
+      "excused": 0,
+      "unexcused_flips": 501,
+      "fails_gate": true
+     },
+     "0.0001": {
+      "excused": 0,
+      "unexcused_flips": 501,
+      "fails_gate": true
+     },
+     "0.001": {
+      "excused": 0,
+      "unexcused_flips": 501,
+      "fails_gate": true
+     },
+     "0.01": {
+      "excused": 3,
+      "unexcused_flips": 498,
+      "fails_gate": true
+     }
+    }
+   }
+  },
+  {
+   "dataset": "UNSW-NB15",
+   "model": "lightgbm",
+   "probe_set": "three",
+   "probes": 18000,
+   "float32": {
+    "label_flips": 0,
+    "confidence_deviations": 0,
+    "closest_flip_to_half": null,
+    "by_band": {
+     "0": {
+      "excused": 0,
+      "unexcused_flips": 0,
+      "fails_gate": false
+     },
+     "1e-08": {
+      "excused": 0,
+      "unexcused_flips": 0,
+      "fails_gate": false
+     },
+     "1e-07": {
+      "excused": 0,
+      "unexcused_flips": 0,
+      "fails_gate": false
+     },
+     "3e-07": {
+      "excused": 0,
+      "unexcused_flips": 0,
+      "fails_gate": false
+     },
+     "1e-06": {
+      "excused": 0,
+      "unexcused_flips": 0,
+      "fails_gate": false
+     },
+     "1e-05": {
+      "excused": 0,
+      "unexcused_flips": 0,
+      "fails_gate": false
+     },
+     "0.0001": {
+      "excused": 0,
+      "unexcused_flips": 0,
+      "fails_gate": false
+     },
+     "0.001": {
+      "excused": 0,
+      "unexcused_flips": 0,
+      "fails_gate": false
+     },
+     "0.01": {
+      "excused": 0,
+      "unexcused_flips": 0,
+      "fails_gate": false
+     }
+    }
+   },
+   "float64": {
+    "label_flips": 295,
+    "confidence_deviations": 4475,
+    "closest_flip_to_half": 0.016488862855432718,
+    "by_band": {
+     "0": {
+      "excused": 0,
+      "unexcused_flips": 295,
+      "fails_gate": true
+     },
+     "1e-08": {
+      "excused": 0,
+      "unexcused_flips": 295,
+      "fails_gate": true
+     },
+     "1e-07": {
+      "excused": 0,
+      "unexcused_flips": 295,
+      "fails_gate": true
+     },
+     "3e-07": {
+      "excused": 0,
+      "unexcused_flips": 295,
+      "fails_gate": true
+     },
+     "1e-06": {
+      "excused": 0,
+      "unexcused_flips": 295,
+      "fails_gate": true
+     },
+     "1e-05": {
+      "excused": 0,
+      "unexcused_flips": 295,
+      "fails_gate": true
+     },
+     "0.0001": {
+      "excused": 0,
+      "unexcused_flips": 295,
+      "fails_gate": true
+     },
+     "0.001": {
+      "excused": 0,
+      "unexcused_flips": 295,
+      "fails_gate": true
+     },
+     "0.01": {
+      "excused": 0,
+      "unexcused_flips": 295,
+      "fails_gate": true
+     }
+    }
+   }
+  },
+  {
+   "dataset": "UNSW-NB15",
+   "model": "lightgbm",
+   "probe_set": "crossing",
+   "probes": 12000,
+   "float32": {
+    "label_flips": 0,
+    "confidence_deviations": 0,
+    "closest_flip_to_half": null,
+    "by_band": {
+     "0": {
+      "excused": 0,
+      "unexcused_flips": 0,
+      "fails_gate": false
+     },
+     "1e-08": {
+      "excused": 0,
+      "unexcused_flips": 0,
+      "fails_gate": false
+     },
+     "1e-07": {
+      "excused": 0,
+      "unexcused_flips": 0,
+      "fails_gate": false
+     },
+     "3e-07": {
+      "excused": 0,
+      "unexcused_flips": 0,
+      "fails_gate": false
+     },
+     "1e-06": {
+      "excused": 0,
+      "unexcused_flips": 0,
+      "fails_gate": false
+     },
+     "1e-05": {
+      "excused": 0,
+      "unexcused_flips": 0,
+      "fails_gate": false
+     },
+     "0.0001": {
+      "excused": 0,
+      "unexcused_flips": 0,
+      "fails_gate": false
+     },
+     "0.001": {
+      "excused": 0,
+      "unexcused_flips": 0,
+      "fails_gate": false
+     },
+     "0.01": {
+      "excused": 0,
+      "unexcused_flips": 0,
+      "fails_gate": false
+     }
+    }
+   },
+   "float64": {
+    "label_flips": 267,
+    "confidence_deviations": 3515,
+    "closest_flip_to_half": 0.016488862855432718,
+    "by_band": {
+     "0": {
+      "excused": 0,
+      "unexcused_flips": 267,
+      "fails_gate": true
+     },
+     "1e-08": {
+      "excused": 0,
+      "unexcused_flips": 267,
+      "fails_gate": true
+     },
+     "1e-07": {
+      "excused": 0,
+      "unexcused_flips": 267,
+      "fails_gate": true
+     },
+     "3e-07": {
+      "excused": 0,
+      "unexcused_flips": 267,
+      "fails_gate": true
+     },
+     "1e-06": {
+      "excused": 0,
+      "unexcused_flips": 267,
+      "fails_gate": true
+     },
+     "1e-05": {
+      "excused": 0,
+      "unexcused_flips": 267,
+      "fails_gate": true
+     },
+     "0.0001": {
+      "excused": 0,
+      "unexcused_flips": 267,
+      "fails_gate": true
+     },
+     "0.001": {
+      "excused": 0,
+      "unexcused_flips": 267,
+      "fails_gate": true
+     },
+     "0.01": {
+      "excused": 0,
+      "unexcused_flips": 267,
+      "fails_gate": true
+     }
+    }
+   }
+  },
+  {
+   "dataset": "UNSW-NB15",
+   "model": "xgboost_hist",
+   "probe_set": "three",
+   "probes": 53916,
+   "float32": {
+    "label_flips": 0,
+    "confidence_deviations": 0,
+    "closest_flip_to_half": null,
+    "by_band": {
+     "0": {
+      "excused": 0,
+      "unexcused_flips": 0,
+      "fails_gate": false
+     },
+     "1e-08": {
+      "excused": 0,
+      "unexcused_flips": 0,
+      "fails_gate": false
+     },
+     "1e-07": {
+      "excused": 0,
+      "unexcused_flips": 0,
+      "fails_gate": false
+     },
+     "3e-07": {
+      "excused": 0,
+      "unexcused_flips": 0,
+      "fails_gate": false
+     },
+     "1e-06": {
+      "excused": 0,
+      "unexcused_flips": 0,
+      "fails_gate": false
+     },
+     "1e-05": {
+      "excused": 0,
+      "unexcused_flips": 0,
+      "fails_gate": false
+     },
+     "0.0001": {
+      "excused": 0,
+      "unexcused_flips": 0,
+      "fails_gate": false
+     },
+     "0.001": {
+      "excused": 0,
+      "unexcused_flips": 0,
+      "fails_gate": false
+     },
+     "0.01": {
+      "excused": 0,
+      "unexcused_flips": 0,
+      "fails_gate": false
+     }
+    }
+   },
+   "float64": {
+    "label_flips": 227,
+    "confidence_deviations": 11789,
+    "closest_flip_to_half": 0.010219454777692039,
+    "by_band": {
+     "0": {
+      "excused": 0,
+      "unexcused_flips": 227,
+      "fails_gate": true
+     },
+     "1e-08": {
+      "excused": 0,
+      "unexcused_flips": 227,
+      "fails_gate": true
+     },
+     "1e-07": {
+      "excused": 0,
+      "unexcused_flips": 227,
+      "fails_gate": true
+     },
+     "3e-07": {
+      "excused": 0,
+      "unexcused_flips": 227,
+      "fails_gate": true
+     },
+     "1e-06": {
+      "excused": 0,
+      "unexcused_flips": 227,
+      "fails_gate": true
+     },
+     "1e-05": {
+      "excused": 0,
+      "unexcused_flips": 227,
+      "fails_gate": true
+     },
+     "0.0001": {
+      "excused": 0,
+      "unexcused_flips": 227,
+      "fails_gate": true
+     },
+     "0.001": {
+      "excused": 0,
+      "unexcused_flips": 227,
+      "fails_gate": true
+     },
+     "0.01": {
+      "excused": 0,
+      "unexcused_flips": 227,
+      "fails_gate": true
+     }
+    }
+   }
+  },
+  {
+   "dataset": "UNSW-NB15",
+   "model": "xgboost_hist",
+   "probe_set": "crossing",
+   "probes": 35944,
+   "float32": {
+    "label_flips": 0,
+    "confidence_deviations": 0,
+    "closest_flip_to_half": null,
+    "by_band": {
+     "0": {
+      "excused": 0,
+      "unexcused_flips": 0,
+      "fails_gate": false
+     },
+     "1e-08": {
+      "excused": 0,
+      "unexcused_flips": 0,
+      "fails_gate": false
+     },
+     "1e-07": {
+      "excused": 0,
+      "unexcused_flips": 0,
+      "fails_gate": false
+     },
+     "3e-07": {
+      "excused": 0,
+      "unexcused_flips": 0,
+      "fails_gate": false
+     },
+     "1e-06": {
+      "excused": 0,
+      "unexcused_flips": 0,
+      "fails_gate": false
+     },
+     "1e-05": {
+      "excused": 0,
+      "unexcused_flips": 0,
+      "fails_gate": false
+     },
+     "0.0001": {
+      "excused": 0,
+      "unexcused_flips": 0,
+      "fails_gate": false
+     },
+     "0.001": {
+      "excused": 0,
+      "unexcused_flips": 0,
+      "fails_gate": false
+     },
+     "0.01": {
+      "excused": 0,
+      "unexcused_flips": 0,
+      "fails_gate": false
+     }
+    }
+   },
+   "float64": {
+    "label_flips": 158,
+    "confidence_deviations": 9152,
+    "closest_flip_to_half": 0.010219454777692039,
+    "by_band": {
+     "0": {
+      "excused": 0,
+      "unexcused_flips": 158,
+      "fails_gate": true
+     },
+     "1e-08": {
+      "excused": 0,
+      "unexcused_flips": 158,
+      "fails_gate": true
+     },
+     "1e-07": {
+      "excused": 0,
+      "unexcused_flips": 158,
+      "fails_gate": true
+     },
+     "3e-07": {
+      "excused": 0,
+      "unexcused_flips": 158,
+      "fails_gate": true
+     },
+     "1e-06": {
+      "excused": 0,
+      "unexcused_flips": 158,
+      "fails_gate": true
+     },
+     "1e-05": {
+      "excused": 0,
+      "unexcused_flips": 158,
+      "fails_gate": true
+     },
+     "0.0001": {
+      "excused": 0,
+      "unexcused_flips": 158,
+      "fails_gate": true
+     },
+     "0.001": {
+      "excused": 0,
+      "unexcused_flips": 158,
+      "fails_gate": true
+     },
+     "0.01": {
+      "excused": 0,
+      "unexcused_flips": 158,
+      "fails_gate": true
+     }
+    }
+   }
+  },
+  {
+   "dataset": "ToN-IoT",
+   "model": "sklearn_rf",
+   "probe_set": "three",
+   "probes": 228057,
+   "float32": {
+    "label_flips": 0,
+    "confidence_deviations": 0,
+    "closest_flip_to_half": null,
+    "by_band": {
+     "0": {
+      "excused": 0,
+      "unexcused_flips": 0,
+      "fails_gate": false
+     },
+     "1e-08": {
+      "excused": 0,
+      "unexcused_flips": 0,
+      "fails_gate": false
+     },
+     "1e-07": {
+      "excused": 0,
+      "unexcused_flips": 0,
+      "fails_gate": false
+     },
+     "3e-07": {
+      "excused": 0,
+      "unexcused_flips": 0,
+      "fails_gate": false
+     },
+     "1e-06": {
+      "excused": 0,
+      "unexcused_flips": 0,
+      "fails_gate": false
+     },
+     "1e-05": {
+      "excused": 0,
+      "unexcused_flips": 0,
+      "fails_gate": false
+     },
+     "0.0001": {
+      "excused": 0,
+      "unexcused_flips": 0,
+      "fails_gate": false
+     },
+     "0.001": {
+      "excused": 0,
+      "unexcused_flips": 0,
+      "fails_gate": false
+     },
+     "0.01": {
+      "excused": 0,
+      "unexcused_flips": 0,
+      "fails_gate": false
+     }
+    }
+   },
+   "float64": {
+    "label_flips": 4802,
+    "confidence_deviations": 71285,
+    "closest_flip_to_half": 1.2516975402832031e-06,
+    "by_band": {
+     "0": {
+      "excused": 0,
+      "unexcused_flips": 4802,
+      "fails_gate": true
+     },
+     "1e-08": {
+      "excused": 0,
+      "unexcused_flips": 4802,
+      "fails_gate": true
+     },
+     "1e-07": {
+      "excused": 0,
+      "unexcused_flips": 4802,
+      "fails_gate": true
+     },
+     "3e-07": {
+      "excused": 0,
+      "unexcused_flips": 4802,
+      "fails_gate": true
+     },
+     "1e-06": {
+      "excused": 0,
+      "unexcused_flips": 4802,
+      "fails_gate": true
+     },
+     "1e-05": {
+      "excused": 2,
+      "unexcused_flips": 4800,
+      "fails_gate": true
+     },
+     "0.0001": {
+      "excused": 3,
+      "unexcused_flips": 4799,
+      "fails_gate": true
+     },
+     "0.001": {
+      "excused": 9,
+      "unexcused_flips": 4793,
+      "fails_gate": true
+     },
+     "0.01": {
+      "excused": 929,
+      "unexcused_flips": 3873,
+      "fails_gate": true
+     }
+    }
+   }
+  },
+  {
+   "dataset": "ToN-IoT",
+   "model": "sklearn_rf",
+   "probe_set": "crossing",
+   "probes": 152038,
+   "float32": {
+    "label_flips": 0,
+    "confidence_deviations": 0,
+    "closest_flip_to_half": null,
+    "by_band": {
+     "0": {
+      "excused": 0,
+      "unexcused_flips": 0,
+      "fails_gate": false
+     },
+     "1e-08": {
+      "excused": 0,
+      "unexcused_flips": 0,
+      "fails_gate": false
+     },
+     "1e-07": {
+      "excused": 0,
+      "unexcused_flips": 0,
+      "fails_gate": false
+     },
+     "3e-07": {
+      "excused": 0,
+      "unexcused_flips": 0,
+      "fails_gate": false
+     },
+     "1e-06": {
+      "excused": 0,
+      "unexcused_flips": 0,
+      "fails_gate": false
+     },
+     "1e-05": {
+      "excused": 0,
+      "unexcused_flips": 0,
+      "fails_gate": false
+     },
+     "0.0001": {
+      "excused": 0,
+      "unexcused_flips": 0,
+      "fails_gate": false
+     },
+     "0.001": {
+      "excused": 0,
+      "unexcused_flips": 0,
+      "fails_gate": false
+     },
+     "0.01": {
+      "excused": 0,
+      "unexcused_flips": 0,
+      "fails_gate": false
+     }
+    }
+   },
+   "float64": {
+    "label_flips": 3378,
+    "confidence_deviations": 50754,
+    "closest_flip_to_half": 1.2516975402832031e-06,
+    "by_band": {
+     "0": {
+      "excused": 0,
+      "unexcused_flips": 3378,
+      "fails_gate": true
+     },
+     "1e-08": {
+      "excused": 0,
+      "unexcused_flips": 3378,
+      "fails_gate": true
+     },
+     "1e-07": {
+      "excused": 0,
+      "unexcused_flips": 3378,
+      "fails_gate": true
+     },
+     "3e-07": {
+      "excused": 0,
+      "unexcused_flips": 3378,
+      "fails_gate": true
+     },
+     "1e-06": {
+      "excused": 0,
+      "unexcused_flips": 3378,
+      "fails_gate": true
+     },
+     "1e-05": {
+      "excused": 1,
+      "unexcused_flips": 3377,
+      "fails_gate": true
+     },
+     "0.0001": {
+      "excused": 2,
+      "unexcused_flips": 3376,
+      "fails_gate": true
+     },
+     "0.001": {
+      "excused": 6,
+      "unexcused_flips": 3372,
+      "fails_gate": true
+     },
+     "0.01": {
+      "excused": 671,
+      "unexcused_flips": 2707,
+      "fails_gate": true
+     }
+    }
+   }
+  },
+  {
+   "dataset": "ToN-IoT",
+   "model": "sklearn_hgb",
+   "probe_set": "three",
+   "probes": 16470,
+   "float32": {
+    "label_flips": 0,
+    "confidence_deviations": 0,
+    "closest_flip_to_half": null,
+    "by_band": {
+     "0": {
+      "excused": 0,
+      "unexcused_flips": 0,
+      "fails_gate": false
+     },
+     "1e-08": {
+      "excused": 0,
+      "unexcused_flips": 0,
+      "fails_gate": false
+     },
+     "1e-07": {
+      "excused": 0,
+      "unexcused_flips": 0,
+      "fails_gate": false
+     },
+     "3e-07": {
+      "excused": 0,
+      "unexcused_flips": 0,
+      "fails_gate": false
+     },
+     "1e-06": {
+      "excused": 0,
+      "unexcused_flips": 0,
+      "fails_gate": false
+     },
+     "1e-05": {
+      "excused": 0,
+      "unexcused_flips": 0,
+      "fails_gate": false
+     },
+     "0.0001": {
+      "excused": 0,
+      "unexcused_flips": 0,
+      "fails_gate": false
+     },
+     "0.001": {
+      "excused": 0,
+      "unexcused_flips": 0,
+      "fails_gate": false
+     },
+     "0.01": {
+      "excused": 0,
+      "unexcused_flips": 0,
+      "fails_gate": false
+     }
+    }
+   },
+   "float64": {
+    "label_flips": 485,
+    "confidence_deviations": 5562,
+    "closest_flip_to_half": 0.0016039013862609863,
+    "by_band": {
+     "0": {
+      "excused": 0,
+      "unexcused_flips": 485,
+      "fails_gate": true
+     },
+     "1e-08": {
+      "excused": 0,
+      "unexcused_flips": 485,
+      "fails_gate": true
+     },
+     "1e-07": {
+      "excused": 0,
+      "unexcused_flips": 485,
+      "fails_gate": true
+     },
+     "3e-07": {
+      "excused": 0,
+      "unexcused_flips": 485,
+      "fails_gate": true
+     },
+     "1e-06": {
+      "excused": 0,
+      "unexcused_flips": 485,
+      "fails_gate": true
+     },
+     "1e-05": {
+      "excused": 0,
+      "unexcused_flips": 485,
+      "fails_gate": true
+     },
+     "0.0001": {
+      "excused": 0,
+      "unexcused_flips": 485,
+      "fails_gate": true
+     },
+     "0.001": {
+      "excused": 0,
+      "unexcused_flips": 485,
+      "fails_gate": true
+     },
+     "0.01": {
+      "excused": 3,
+      "unexcused_flips": 482,
+      "fails_gate": true
+     }
+    }
+   }
+  },
+  {
+   "dataset": "ToN-IoT",
+   "model": "sklearn_hgb",
+   "probe_set": "crossing",
+   "probes": 10980,
+   "float32": {
+    "label_flips": 0,
+    "confidence_deviations": 0,
+    "closest_flip_to_half": null,
+    "by_band": {
+     "0": {
+      "excused": 0,
+      "unexcused_flips": 0,
+      "fails_gate": false
+     },
+     "1e-08": {
+      "excused": 0,
+      "unexcused_flips": 0,
+      "fails_gate": false
+     },
+     "1e-07": {
+      "excused": 0,
+      "unexcused_flips": 0,
+      "fails_gate": false
+     },
+     "3e-07": {
+      "excused": 0,
+      "unexcused_flips": 0,
+      "fails_gate": false
+     },
+     "1e-06": {
+      "excused": 0,
+      "unexcused_flips": 0,
+      "fails_gate": false
+     },
+     "1e-05": {
+      "excused": 0,
+      "unexcused_flips": 0,
+      "fails_gate": false
+     },
+     "0.0001": {
+      "excused": 0,
+      "unexcused_flips": 0,
+      "fails_gate": false
+     },
+     "0.001": {
+      "excused": 0,
+      "unexcused_flips": 0,
+      "fails_gate": false
+     },
+     "0.01": {
+      "excused": 0,
+      "unexcused_flips": 0,
+      "fails_gate": false
+     }
+    }
+   },
+   "float64": {
+    "label_flips": 380,
+    "confidence_deviations": 4126,
+    "closest_flip_to_half": 0.0016039013862609863,
+    "by_band": {
+     "0": {
+      "excused": 0,
+      "unexcused_flips": 380,
+      "fails_gate": true
+     },
+     "1e-08": {
+      "excused": 0,
+      "unexcused_flips": 380,
+      "fails_gate": true
+     },
+     "1e-07": {
+      "excused": 0,
+      "unexcused_flips": 380,
+      "fails_gate": true
+     },
+     "3e-07": {
+      "excused": 0,
+      "unexcused_flips": 380,
+      "fails_gate": true
+     },
+     "1e-06": {
+      "excused": 0,
+      "unexcused_flips": 380,
+      "fails_gate": true
+     },
+     "1e-05": {
+      "excused": 0,
+      "unexcused_flips": 380,
+      "fails_gate": true
+     },
+     "0.0001": {
+      "excused": 0,
+      "unexcused_flips": 380,
+      "fails_gate": true
+     },
+     "0.001": {
+      "excused": 0,
+      "unexcused_flips": 380,
+      "fails_gate": true
+     },
+     "0.01": {
+      "excused": 2,
+      "unexcused_flips": 378,
+      "fails_gate": true
+     }
+    }
+   }
+  },
+  {
+   "dataset": "ToN-IoT",
+   "model": "lightgbm",
+   "probe_set": "three",
+   "probes": 18000,
+   "float32": {
+    "label_flips": 0,
+    "confidence_deviations": 0,
+    "closest_flip_to_half": null,
+    "by_band": {
+     "0": {
+      "excused": 0,
+      "unexcused_flips": 0,
+      "fails_gate": false
+     },
+     "1e-08": {
+      "excused": 0,
+      "unexcused_flips": 0,
+      "fails_gate": false
+     },
+     "1e-07": {
+      "excused": 0,
+      "unexcused_flips": 0,
+      "fails_gate": false
+     },
+     "3e-07": {
+      "excused": 0,
+      "unexcused_flips": 0,
+      "fails_gate": false
+     },
+     "1e-06": {
+      "excused": 0,
+      "unexcused_flips": 0,
+      "fails_gate": false
+     },
+     "1e-05": {
+      "excused": 0,
+      "unexcused_flips": 0,
+      "fails_gate": false
+     },
+     "0.0001": {
+      "excused": 0,
+      "unexcused_flips": 0,
+      "fails_gate": false
+     },
+     "0.001": {
+      "excused": 0,
+      "unexcused_flips": 0,
+      "fails_gate": false
+     },
+     "0.01": {
+      "excused": 0,
+      "unexcused_flips": 0,
+      "fails_gate": false
+     }
+    }
+   },
+   "float64": {
+    "label_flips": 763,
+    "confidence_deviations": 6416,
+    "closest_flip_to_half": 0.02057685305161716,
+    "by_band": {
+     "0": {
+      "excused": 0,
+      "unexcused_flips": 763,
+      "fails_gate": true
+     },
+     "1e-08": {
+      "excused": 0,
+      "unexcused_flips": 763,
+      "fails_gate": true
+     },
+     "1e-07": {
+      "excused": 0,
+      "unexcused_flips": 763,
+      "fails_gate": true
+     },
+     "3e-07": {
+      "excused": 0,
+      "unexcused_flips": 763,
+      "fails_gate": true
+     },
+     "1e-06": {
+      "excused": 0,
+      "unexcused_flips": 763,
+      "fails_gate": true
+     },
+     "1e-05": {
+      "excused": 0,
+      "unexcused_flips": 763,
+      "fails_gate": true
+     },
+     "0.0001": {
+      "excused": 0,
+      "unexcused_flips": 763,
+      "fails_gate": true
+     },
+     "0.001": {
+      "excused": 0,
+      "unexcused_flips": 763,
+      "fails_gate": true
+     },
+     "0.01": {
+      "excused": 0,
+      "unexcused_flips": 763,
+      "fails_gate": true
+     }
+    }
+   }
+  },
+  {
+   "dataset": "ToN-IoT",
+   "model": "lightgbm",
+   "probe_set": "crossing",
+   "probes": 12000,
+   "float32": {
+    "label_flips": 0,
+    "confidence_deviations": 0,
+    "closest_flip_to_half": null,
+    "by_band": {
+     "0": {
+      "excused": 0,
+      "unexcused_flips": 0,
+      "fails_gate": false
+     },
+     "1e-08": {
+      "excused": 0,
+      "unexcused_flips": 0,
+      "fails_gate": false
+     },
+     "1e-07": {
+      "excused": 0,
+      "unexcused_flips": 0,
+      "fails_gate": false
+     },
+     "3e-07": {
+      "excused": 0,
+      "unexcused_flips": 0,
+      "fails_gate": false
+     },
+     "1e-06": {
+      "excused": 0,
+      "unexcused_flips": 0,
+      "fails_gate": false
+     },
+     "1e-05": {
+      "excused": 0,
+      "unexcused_flips": 0,
+      "fails_gate": false
+     },
+     "0.0001": {
+      "excused": 0,
+      "unexcused_flips": 0,
+      "fails_gate": false
+     },
+     "0.001": {
+      "excused": 0,
+      "unexcused_flips": 0,
+      "fails_gate": false
+     },
+     "0.01": {
+      "excused": 0,
+      "unexcused_flips": 0,
+      "fails_gate": false
+     }
+    }
+   },
+   "float64": {
+    "label_flips": 519,
+    "confidence_deviations": 4617,
+    "closest_flip_to_half": 0.02057685305161716,
+    "by_band": {
+     "0": {
+      "excused": 0,
+      "unexcused_flips": 519,
+      "fails_gate": true
+     },
+     "1e-08": {
+      "excused": 0,
+      "unexcused_flips": 519,
+      "fails_gate": true
+     },
+     "1e-07": {
+      "excused": 0,
+      "unexcused_flips": 519,
+      "fails_gate": true
+     },
+     "3e-07": {
+      "excused": 0,
+      "unexcused_flips": 519,
+      "fails_gate": true
+     },
+     "1e-06": {
+      "excused": 0,
+      "unexcused_flips": 519,
+      "fails_gate": true
+     },
+     "1e-05": {
+      "excused": 0,
+      "unexcused_flips": 519,
+      "fails_gate": true
+     },
+     "0.0001": {
+      "excused": 0,
+      "unexcused_flips": 519,
+      "fails_gate": true
+     },
+     "0.001": {
+      "excused": 0,
+      "unexcused_flips": 519,
+      "fails_gate": true
+     },
+     "0.01": {
+      "excused": 0,
+      "unexcused_flips": 519,
+      "fails_gate": true
+     }
+    }
+   }
+  },
+  {
+   "dataset": "ToN-IoT",
+   "model": "xgboost_hist",
+   "probe_set": "three",
+   "probes": 20805,
+   "float32": {
+    "label_flips": 0,
+    "confidence_deviations": 0,
+    "closest_flip_to_half": null,
+    "by_band": {
+     "0": {
+      "excused": 0,
+      "unexcused_flips": 0,
+      "fails_gate": false
+     },
+     "1e-08": {
+      "excused": 0,
+      "unexcused_flips": 0,
+      "fails_gate": false
+     },
+     "1e-07": {
+      "excused": 0,
+      "unexcused_flips": 0,
+      "fails_gate": false
+     },
+     "3e-07": {
+      "excused": 0,
+      "unexcused_flips": 0,
+      "fails_gate": false
+     },
+     "1e-06": {
+      "excused": 0,
+      "unexcused_flips": 0,
+      "fails_gate": false
+     },
+     "1e-05": {
+      "excused": 0,
+      "unexcused_flips": 0,
+      "fails_gate": false
+     },
+     "0.0001": {
+      "excused": 0,
+      "unexcused_flips": 0,
+      "fails_gate": false
+     },
+     "0.001": {
+      "excused": 0,
+      "unexcused_flips": 0,
+      "fails_gate": false
+     },
+     "0.01": {
+      "excused": 0,
+      "unexcused_flips": 0,
+      "fails_gate": false
+     }
+    }
+   },
+   "float64": {
+    "label_flips": 336,
+    "confidence_deviations": 6910,
+    "closest_flip_to_half": 0.018001556396484375,
+    "by_band": {
+     "0": {
+      "excused": 0,
+      "unexcused_flips": 336,
+      "fails_gate": true
+     },
+     "1e-08": {
+      "excused": 0,
+      "unexcused_flips": 336,
+      "fails_gate": true
+     },
+     "1e-07": {
+      "excused": 0,
+      "unexcused_flips": 336,
+      "fails_gate": true
+     },
+     "3e-07": {
+      "excused": 0,
+      "unexcused_flips": 336,
+      "fails_gate": true
+     },
+     "1e-06": {
+      "excused": 0,
+      "unexcused_flips": 336,
+      "fails_gate": true
+     },
+     "1e-05": {
+      "excused": 0,
+      "unexcused_flips": 336,
+      "fails_gate": true
+     },
+     "0.0001": {
+      "excused": 0,
+      "unexcused_flips": 336,
+      "fails_gate": true
+     },
+     "0.001": {
+      "excused": 0,
+      "unexcused_flips": 336,
+      "fails_gate": true
+     },
+     "0.01": {
+      "excused": 0,
+      "unexcused_flips": 336,
+      "fails_gate": true
+     }
+    }
+   }
+  },
+  {
+   "dataset": "ToN-IoT",
+   "model": "xgboost_hist",
+   "probe_set": "crossing",
+   "probes": 13870,
+   "float32": {
+    "label_flips": 0,
+    "confidence_deviations": 0,
+    "closest_flip_to_half": null,
+    "by_band": {
+     "0": {
+      "excused": 0,
+      "unexcused_flips": 0,
+      "fails_gate": false
+     },
+     "1e-08": {
+      "excused": 0,
+      "unexcused_flips": 0,
+      "fails_gate": false
+     },
+     "1e-07": {
+      "excused": 0,
+      "unexcused_flips": 0,
+      "fails_gate": false
+     },
+     "3e-07": {
+      "excused": 0,
+      "unexcused_flips": 0,
+      "fails_gate": false
+     },
+     "1e-06": {
+      "excused": 0,
+      "unexcused_flips": 0,
+      "fails_gate": false
+     },
+     "1e-05": {
+      "excused": 0,
+      "unexcused_flips": 0,
+      "fails_gate": false
+     },
+     "0.0001": {
+      "excused": 0,
+      "unexcused_flips": 0,
+      "fails_gate": false
+     },
+     "0.001": {
+      "excused": 0,
+      "unexcused_flips": 0,
+      "fails_gate": false
+     },
+     "0.01": {
+      "excused": 0,
+      "unexcused_flips": 0,
+      "fails_gate": false
+     }
+    }
+   },
+   "float64": {
+    "label_flips": 256,
+    "confidence_deviations": 4989,
+    "closest_flip_to_half": 0.018001556396484375,
+    "by_band": {
+     "0": {
+      "excused": 0,
+      "unexcused_flips": 256,
+      "fails_gate": true
+     },
+     "1e-08": {
+      "excused": 0,
+      "unexcused_flips": 256,
+      "fails_gate": true
+     },
+     "1e-07": {
+      "excused": 0,
+      "unexcused_flips": 256,
+      "fails_gate": true
+     },
+     "3e-07": {
+      "excused": 0,
+      "unexcused_flips": 256,
+      "fails_gate": true
+     },
+     "1e-06": {
+      "excused": 0,
+      "unexcused_flips": 256,
+      "fails_gate": true
+     },
+     "1e-05": {
+      "excused": 0,
+      "unexcused_flips": 256,
+      "fails_gate": true
+     },
+     "0.0001": {
+      "excused": 0,
+      "unexcused_flips": 256,
+      "fails_gate": true
+     },
+     "0.001": {
+      "excused": 0,
+      "unexcused_flips": 256,
+      "fails_gate": true
+     },
+     "0.01": {
+      "excused": 0,
+      "unexcused_flips": 256,
+      "fails_gate": true
+     }
+    }
+   }
+  }
+ ]
+}

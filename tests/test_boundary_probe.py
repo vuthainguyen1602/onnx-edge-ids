@@ -53,3 +53,30 @@ def test_numpy_engine_agrees_with_onnx_on_every_probe(probes):
     po, pn = np.concatenate(po), np.concatenate(pn)
     assert int((po != pn).sum()) == 0
     assert float(np.abs(np.concatenate(co) - np.concatenate(cn)).max()) <= 1e-5
+
+
+def test_reach_report_names_unreached_nodes_and_their_pairs():
+    from onnx_edge_ids.boundary_probe import CROSSING_VARIANTS, reach_report
+    crossing = build_probes(ONNX, CROSSING_VARIANTS)
+    rep = reach_report(ONNX, crossing)
+    assert rep["nodes_targeted"] == crossing.internal_nodes
+    assert rep["fraction_of_probes_reaching"] == probes_reaching_node(ONNX, crossing)
+    # a few paths are narrower than float32 resolves; each such split is exercised elsewhere
+    assert 0 < len(rep["unreached_nodes"]) < 100
+    assert rep["unreached_pair_exercised_elsewhere"] == len(rep["unreached_nodes"])
+    assert rep["unreached_pair_not_exercised"] == []
+    assert len(crossing.no_crossing_nodes) == 0
+
+
+def test_node_without_float32_crossing_is_reported(tmp_path):
+    from onnx_edge_ids.boundary_probe import CROSSING_VARIANTS
+    data = dict(np.load(NPZ, allow_pickle=False))
+    node = int(np.flatnonzero(~data["is_leaf"].astype(bool))[0])
+    thr = data["threshold"].astype(np.float64).copy()
+    thr[node] = 1e39            # beyond float32: every finite input takes the true branch
+    data["threshold"] = thr.astype(data["threshold"].dtype)
+    path = tmp_path / "no_crossing.npz"
+    np.savez(path, **data)
+    probes = build_probes(path, CROSSING_VARIANTS)
+    assert probes.no_crossing_nodes.tolist() == [node]
+    assert np.isfinite(probes.rows[probes.node == node]).all()   # the fallback stays a finite float32

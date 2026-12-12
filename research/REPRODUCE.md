@@ -230,6 +230,8 @@ python research/code/experiments/exp40_fault_class_ablation.py --data $DATA
 for py in /path/to/ort1.26.0/bin/python /path/to/ort1.27.0/bin/python venv/bin/python; do
   PYTHONPATH=research/code $py research/code/experiments/exp41_ort_release_gate.py --cicids $DATA --unsw $UNSW --ton-iot $TON/train_test_network.csv
 done
+# crossing-pair edge cases as the shipped gate reports them: unreached nodes, nodes without a float32 crossing (seconds; no data)
+python research/code/experiments/exp52_reach_and_crossing.py
 # Hummingbird on a CUDA GPU (Jetson Orin, JetPack 6.2 with cuda-libraries-12-6 installed): venv with NVIDIA's JetPack 6.1
 # PyTorch wheel (torch-2.5.0a0+872d972e41.nv24.08), numpy<2, hummingbird-ml, onnxruntime==1.23.2; cusparseLt 0.6.2.3 from
 # NVIDIA's redistributable archive on LD_LIBRARY_PATH (~25 min on the board)
@@ -312,6 +314,29 @@ Notes:
 - `exp5b` creates one virtualenv per release under `$TMPDIR/exp5b_ort_venvs` (`--venv-dir`) and installs `onnxruntime==<version>` into each, so it needs network access and a Python for which wheels of every listed release exist (the paper's run used Python 3.12; trim `--versions` if a release has no wheel for yours). The committed result was taken on this same export (`exp5` with the default seed and 600,000 training rows), so a re-run with the defaults reproduces the count exactly; a different training sample reproduces the relabelling pattern (0 flips on agreeing releases, hundreds of thousands on 1.26.0 and 1.27.0), not the count.
 - `exp10` uses the whole UNSW-NB15 training and test files (both are under the `--train-rows`/`--test-rows` caps), so with the versions above a re-run reproduces the committed counts. In five full runs one count moved once: LightGBM's framework-vs-ORT flips on the on-threshold probes read 89 instead of 90 (261 instead of 262 in total); the trained model and every other count were identical. A run replaces the whole entry for `--name`, so run a `--models` subset with its own `--out` or it drops the other models from the committed file.
 - `exp1` timings are noisy on a busy machine. Close other work and, on laptops, keep the machine on mains power.
+
+### The ONNX Runtime 1.26.0 / 1.27.0 regression
+
+Two ONNX Runtime releases, 1.26.0 and 1.27.0 (CPU provider), change the decision rule of a binary random forest exported by skl2onnx: such a graph is a `TreeEnsembleClassifier` with a **single weight column** (P(class 1) per leaf, summed over trees) and `post_transform` `NONE`. Under those two releases the first probability column is negative and the label output is class 1 whenever P(class 1) > 0, instead of > 0.5. 1.19.2, 1.22.1, 1.25.1, 1.28.0 and 1.30.0 agree with scikit-learn. Graphs with two weight columns (HistGradientBoosting, LightGBM, XGBoost exports and the deployed forest) are not affected. It can be reproduced at three levels; the first needs no dataset:
+
+```bash
+# one virtualenv per affected release; each needs only onnxruntime and numpy (the committed run used Python 3.12 on macOS arm64)
+python3.12 -m venv /tmp/ort1.26.0 && /tmp/ort1.26.0/bin/pip install onnxruntime==1.26.0 "numpy<2.3"
+python3.12 -m venv /tmp/ort1.27.0 && /tmp/ort1.27.0/bin/pip install onnxruntime==1.27.0 "numpy<2.3"
+
+# 1. no data (seconds): a 20-tree forest on synthetic data, exported with skl2onnx, under each release and the main venv's as control
+python research/code/experiments/exp53_ort_regression_minimal.py /tmp/ort1.26.0/bin/python /tmp/ort1.27.0/bin/python
+#    expected: 1.26.0 and 1.27.0 label 1000 of 1000 rows class 1 (879 differ from P > 0.5); 1.30.0 labels 121, as scikit-learn does
+
+# 2. the CICIDS2017 export of Table 3 on the whole test split (installs every release itself into throwaway venvs)
+python research/code/experiments/exp5b_ort_label_regression.py --model research/code/results/exp5_models/sklearn_rf.onnx --data $DATA
+#    expected: 1.26.0 and 1.27.0 change 380,842 of 447,275 labels (85%); the other releases change none
+
+# 3. the release gate itself (probes and replay) under each release: the exp41 loop above
+#    expected: both checks fail the three single-column random forests under 1.26.0 and 1.27.0, and pass them under 1.30.0
+```
+
+The committed results record the release, NumPy, Python and platform of each run: `results/exp53_ort_regression_minimal.json` (macOS 15.5 arm64, Python 3.12.4, scikit-learn 1.9.1, skl2onnx 1.20.0), `results/exp5b_ort_label_regression.json` and `results/exp41_ort_release_gate_<version>.json`.
 
 ## Step 6 (optional): the two-node pipeline on two ordinary hosts
 
@@ -414,6 +439,8 @@ Paths are relative to `research/code/`.
 | Fault-class ablation, coupled one-element faults (`tab:faultsummary`, EASE version) | `results/exp40_fault_class_ablation.json` |
 | The gate (probes and replay) under ONNX Runtime 1.26.0, 1.27.0 and 1.30.0 | `results/exp41_ort_release_gate_<version>.json` |
 | Hummingbird on the Jetson's CUDA GPU at float32, TF32 and bf16 matmul precision | `results/exp42_hummingbird_cuda.json` |
+| Crossing-pair edge cases on the 13 models: unreached nodes (57) and nodes without a float32 crossing (0 of 611,629) | `results/exp52_reach_and_crossing.json` |
+| ONNX Runtime 1.26.0/1.27.0 regression without a dataset (synthetic forest, skl2onnx export) | `results/exp53_ort_regression_minimal.json` |
 | Leafparity vs the data-free probes on the same converter faults, incl. multi-node faults | `results/exp43_converter_faults_leafparity.json` |
 | Fault benchmark: class, provenance, Theorem 1 coverage and outcomes of every fault | `results/exp44_fault_benchmark.json` |
 | Temporal evaluation on CSE-CIC-IDS2018, day by day: parity vs detection | `results/exp45_temporal_drift.json` |

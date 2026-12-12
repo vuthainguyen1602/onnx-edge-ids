@@ -1,0 +1,175 @@
+{
+ "tensorrt": "10.3.0",
+ "onnxruntime": "1.24.0",
+ "ort": {
+  "jetson_ort_cuda": {
+   "options": {},
+   "accepted": true,
+   "placement": {
+    "Sub@CUDAExecutionProvider": 1,
+    "Div@CUDAExecutionProvider": 1,
+    "Unsqueeze@CUDAExecutionProvider": 1,
+    "Conv@CUDAExecutionProvider": 2,
+    "Relu@CUDAExecutionProvider": 3,
+    "Flatten@CUDAExecutionProvider": 1,
+    "Gemm@CUDAExecutionProvider": 2
+   },
+   "seconds": 0.66
+  },
+  "jetson_ort_cuda_notf32": {
+   "options": {
+    "use_tf32": 0
+   },
+   "accepted": true,
+   "placement": {
+    "Sub@CUDAExecutionProvider": 1,
+    "Div@CUDAExecutionProvider": 1,
+    "Unsqueeze@CUDAExecutionProvider": 1,
+    "Conv@CUDAExecutionProvider": 2,
+    "Relu@CUDAExecutionProvider": 3,
+    "Flatten@CUDAExecutionProvider": 1,
+    "Gemm@CUDAExecutionProvider": 2
+   },
+   "seconds": 0.66
+  },
+  "jetson_ort_cuda_r1": {
+   "options": {},
+   "accepted": true,
+   "placement": {
+    "Sub@CUDAExecutionProvider": 1,
+    "Div@CUDAExecutionProvider": 1,
+    "Unsqueeze@CUDAExecutionProvider": 1,
+    "Conv@CUDAExecutionProvider": 2,
+    "Relu@CUDAExecutionProvider": 3,
+    "Flatten@CUDAExecutionProvider": 1,
+    "Gemm@CUDAExecutionProvider": 2
+   },
+   "seconds": 0.66
+  },
+  "jetson_ort_cuda_r2": {
+   "options": {},
+   "accepted": true,
+   "placement": {
+    "Sub@CUDAExecutionProvider": 1,
+    "Div@CUDAExecutionProvider": 1,
+    "Unsqueeze@CUDAExecutionProvider": 1,
+    "Conv@CUDAExecutionProvider": 2,
+    "Relu@CUDAExecutionProvider": 3,
+    "Flatten@CUDAExecutionProvider": 1,
+    "Gemm@CUDAExecutionProvider": 2
+   },
+   "seconds": 0.66
+  },
+  "jetson_ort_cuda_notf32_r1": {
+   "options": {
+    "use_tf32": 0
+   },
+   "accepted": true,
+   "placement": {
+    "Sub@CUDAExecutionProvider": 1,
+    "Div@CUDAExecutionProvider": 1,
+    "Unsqueeze@CUDAExecutionProvider": 1,
+    "Conv@CUDAExecutionProvider": 2,
+    "Relu@CUDAExecutionProvider": 3,
+    "Flatten@CUDAExecutionProvider": 1,
+    "Gemm@CUDAExecutionProvider": 2
+   },
+   "seconds": 0.63
+  },
+  "jetson_ort_cuda_notf32_r2": {
+   "options": {
+    "use_tf32": 0
+   },
+   "accepted": true,
+   "placement": {
+    "Sub@CUDAExecutionProvider": 1,
+    "Div@CUDAExecutionProvider": 1,
+    "Unsqueeze@CUDAExecutionProvider": 1,
+    "Conv@CUDAExecutionProvider": 2,
+    "Relu@CUDAExecutionProvider": 3,
+    "Flatten@CUDAExecutionProvider": 1,
+    "Gemm@CUDAExecutionProvider": 2
+   },
+   "seconds": 0.62
+  }
+ },
+ "fault_ort_cuda_placement": {
+  "act_clip_p999": {
+   "Sub@CUDAExecutionProvider": 1,
+   "Div@CUDAExecutionProvider": 1,
+   "Unsqueeze@CUDAExecutionProvider": 1,
+   "Conv@CUDAExecutionProvider": 2,
+   "Relu@CUDAExecutionProvider": 3,
+   "Min@CUDAExecutionProvider": 1,
+   "Flatten@CUDAExecutionProvider": 1,
+   "Gemm@CUDAExecutionProvider": 2
+  },
+  "bias_flip_rare_unit": {
+   "Sub@CUDAExecutionProvider": 1,
+   "Div@CUDAExecutionProvider": 1,
+   "Unsqueeze@CUDAExecutionProvider": 1,
+   "Conv@CUDAExecutionProvider": 2,
+   "Relu@CUDAExecutionProvider": 3,
+   "Flatten@CUDAExecutionProvider": 1,
+   "Gemm@CUDAExecutionProvider": 2
+  },
+  "clamp_feature_p99": {
+   "Min@CUDAExecutionProvider": 1,
+   "Sub@CUDAExecutionProvider": 1,
+   "Div@CUDAExecutionProvider": 1,
+   "Unsqueeze@CUDAExecutionProvider": 1,
+   "Conv@CUDAExecutionProvider": 2,
+   "Relu@CUDAExecutionProvider": 3,
+   "Flatten@CUDAExecutionProvider": 1,
+   "Gemm@CUDAExecutionProvider": 2
+  },
+  "dead_common_unit": {
+   "Sub@CUDAExecutionProvider": 1,
+   "Div@CUDAExecutionProvider": 1,
+   "Unsqueeze@CUDAExecutionProvider": 1,
+   "Conv@CUDAExecutionProvider": 2,
+   "Relu@CUDAExecutionProvider": 3,
+   "Flatten@CUDAExecutionProvider": 1,
+   "Gemm@CUDAExecutionProvider": 2
+  },
+  "dead_rare_unit": {
+   "Sub@CUDAExecutionProvider": 1,
+   "Div@CUDAExecutionProvider": 1,
+   "Unsqueeze@CUDAExecutionProvider": 1,
+   "Conv@CUDAExecutionProvider": 2,
+   "Relu@CUDAExecutionProvider": 3,
+   "Flatten@CUDAExecutionProvider": 1,
+   "Gemm@CUDAExecutionProvider": 2
+  },
+  "drop_sparse_feature": {
+   "Mul@CUDAExecutionProvider": 1,
+   "Sub@CUDAExecutionProvider": 1,
+   "Div@CUDAExecutionProvider": 1,
+   "Unsqueeze@CUDAExecutionProvider": 1,
+   "Conv@CUDAExecutionProvider": 2,
+   "Relu@CUDAExecutionProvider": 3,
+   "Flatten@CUDAExecutionProvider": 1,
+   "Gemm@CUDAExecutionProvider": 2
+  },
+  "scaler_shift": {
+   "Add@CUDAExecutionProvider": 1,
+   "Sub@CUDAExecutionProvider": 1,
+   "Div@CUDAExecutionProvider": 1,
+   "Unsqueeze@CUDAExecutionProvider": 1,
+   "Conv@CUDAExecutionProvider": 2,
+   "Relu@CUDAExecutionProvider": 3,
+   "Flatten@CUDAExecutionProvider": 1,
+   "Gemm@CUDAExecutionProvider": 2
+  },
+  "swap_correlated": {
+   "Gather@CUDAExecutionProvider": 1,
+   "Sub@CUDAExecutionProvider": 1,
+   "Div@CUDAExecutionProvider": 1,
+   "Unsqueeze@CUDAExecutionProvider": 1,
+   "Conv@CUDAExecutionProvider": 2,
+   "Relu@CUDAExecutionProvider": 3,
+   "Flatten@CUDAExecutionProvider": 1,
+   "Gemm@CUDAExecutionProvider": 2
+  }
+ }
+}

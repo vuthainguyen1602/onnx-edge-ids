@@ -1,0 +1,50 @@
+{
+  "dataset": "ton_iot",
+  "arch": "cnn",
+  "seed": 1,
+  "n_features": 14,
+  "train_rows": 147730,
+  "test_rows": 63313,
+  "attack_share_test": 0.7630818315353877,
+  "f1_ref": 0.9125861087669028,
+  "probes": {
+    "pairs": 2000,
+    "neg": 23395,
+    "pos": 14919
+  },
+  "faults": {
+    "dead_rare_unit": {
+      "desc": "L1 unit 2, active 0.5779%",
+      "kind": "localized"
+    },
+    "bias_flip_rare_unit": {
+      "desc": "L2 unit 19, active 63.3626%",
+      "kind": "localized"
+    },
+    "act_clip_p999": {
+      "desc": "L1 activations clipped at p99.9",
+      "kind": "localized"
+    },
+    "clamp_feature_p99": {
+      "desc": "dst_ip_bytes clamped at 1.28e+04",
+      "kind": "localized"
+    },
+    "swap_correlated": {
+      "desc": "dst_bytes <-> src_bytes (r=0.972)",
+      "kind": "localized"
+    },
+    "drop_sparse_feature": {
+      "desc": "http_request_body_len zeroed (nonzero 0.0047%)",
+      "kind": "localized"
+    },
+    "dead_common_unit": {
+      "desc": "L1 unit 10, active 100.00%",
+      "kind": "global"
+    },
+    "scaler_shift": {
+      "desc": "duration shifted +1 std",
+      "kind": "global"
+    }
+  },
+  "seconds": 43.8
+}

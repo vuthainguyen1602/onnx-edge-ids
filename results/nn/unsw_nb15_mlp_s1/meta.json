@@ -1,0 +1,50 @@
+{
+  "dataset": "unsw_nb15",
+  "arch": "mlp",
+  "seed": 1,
+  "n_features": 39,
+  "train_rows": 175341,
+  "test_rows": 82332,
+  "attack_share_test": 0.5506000097167566,
+  "f1_ref": 0.8570567768771745,
+  "probes": {
+    "pairs": 2000,
+    "neg": 20655,
+    "pos": 18321
+  },
+  "faults": {
+    "dead_rare_unit": {
+      "desc": "L1 unit 3, active 35.1625%",
+      "kind": "localized"
+    },
+    "bias_flip_rare_unit": {
+      "desc": "L2 unit 25, active 63.2269%",
+      "kind": "localized"
+    },
+    "act_clip_p999": {
+      "desc": "L1 activations clipped at p99.9",
+      "kind": "localized"
+    },
+    "clamp_feature_p99": {
+      "desc": "stcpb clamped at 4.21e+09",
+      "kind": "localized"
+    },
+    "swap_correlated": {
+      "desc": "dbytes <-> dloss (r=0.997)",
+      "kind": "localized"
+    },
+    "drop_sparse_feature": {
+      "desc": "is_ftp_login zeroed (nonzero 0.8235%)",
+      "kind": "localized"
+    },
+    "dead_common_unit": {
+      "desc": "L1 unit 50, active 75.46%",
+      "kind": "global"
+    },
+    "scaler_shift": {
+      "desc": "dur shifted +1 std",
+      "kind": "global"
+    }
+  },
+  "seconds": 2.8
+}

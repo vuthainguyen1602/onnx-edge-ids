@@ -14,8 +14,21 @@
 # Local manuscript drafts are never committed
 /manuscript/
 
-# Local experiment outputs
-/results/
+# Local experiment outputs; the NN study's summaries are committed (experiments/nn/README.md)
+/results/*
+!/results/nn/
+!/results/nn_pilot/
+/results/nn/*
+/results/nn_pilot/*
+!/results/nn/*.json
+!/results/nn/*.md
+!/results/nn/*/
+/results/nn/*/*
+!/results/nn/*/meta.json
+!/results/nn/*/gpu_meta.json
+!/results/nn/rebuild/rebuild_study.jsonl
+!/results/nn/rebuild/rebuild_summary.md
+!/results/nn_pilot/*.json
 *.csv
 
 # Anomaly-gate models are sourced from the upstream thesis repository

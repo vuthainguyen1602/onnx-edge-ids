@@ -33,7 +33,7 @@ A systems paper that studies the same software lives under
 - `docs/data.md`: CICIDS2017 dataset note and citation requirement.
 - `docs/deploy_2jetson.md`: two-Jetson test plan using thesis gate + ONNX classifier.
 - `deploy/sync_to_jetson.sh`: rsync this repo to a Jetson node.
-- `experiments/plan.md`: validation and benchmark plan.
+- `experiments/nn/`: neural-network release-gate study (18 models, Mac and Jetson runtimes, seeded faults); `experiments/nn_pilot/` is its single-model pilot. See `experiments/nn/README.md`.
 - `research/`: systems paper (experiment code and result files): boundary-directed runtime parity testing, its generalization to scikit-learn/LightGBM/XGBoost exports and to converter parity, an ONNX Runtime release sweep, block-lockstep traversal, exact early exit, behaviour under distribution shift. See `research/README.md`.
 
 ## Dataset

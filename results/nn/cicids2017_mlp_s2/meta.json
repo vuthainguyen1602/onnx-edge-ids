@@ -1,0 +1,50 @@
+{
+  "dataset": "cicids2017",
+  "arch": "mlp",
+  "seed": 2,
+  "n_features": 29,
+  "train_rows": 400000,
+  "test_rows": 447275,
+  "attack_share_test": 0.15014476552456543,
+  "f1_ref": 0.9365894117462951,
+  "probes": {
+    "pairs": 2000,
+    "neg": 30596,
+    "pos": 8276
+  },
+  "faults": {
+    "dead_rare_unit": {
+      "desc": "L1 unit 62, active 22.3120%",
+      "kind": "localized"
+    },
+    "bias_flip_rare_unit": {
+      "desc": "L2 unit 22, active 1.0790%",
+      "kind": "localized"
+    },
+    "act_clip_p999": {
+      "desc": "L1 activations clipped at p99.9",
+      "kind": "localized"
+    },
+    "clamp_feature_p99": {
+      "desc": "flow_duration clamped at 1.18e+08",
+      "kind": "localized"
+    },
+    "swap_correlated": {
+      "desc": "total_length_of_bwd_packets <-> total_fwd_packets (r=1.000)",
+      "kind": "localized"
+    },
+    "drop_sparse_feature": {
+      "desc": "fwd_psh_flags zeroed (nonzero 3.7813%)",
+      "kind": "localized"
+    },
+    "dead_common_unit": {
+      "desc": "L1 unit 30, active 80.49%",
+      "kind": "global"
+    },
+    "scaler_shift": {
+      "desc": "flow_duration shifted +1 std",
+      "kind": "global"
+    }
+  },
+  "seconds": 3.8
+}

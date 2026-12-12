@@ -1,0 +1,188 @@
+{
+ "onnxruntime": "1.30.0",
+ "models": [
+  {
+   "model": "cicids2017_cnn_s0",
+   "units": {
+    "CPUOnly": {
+     "seconds": 0.267,
+     "placement": {
+      "CoreMLExecutionProvider": 2,
+      "CPUExecutionProvider": 1
+     },
+     "bit_identical_to_CPUOnly": true,
+     "max_abs_diff_vs_CPUOnly": 0.0
+    },
+    "CPUAndGPU": {
+     "seconds": 0.448,
+     "placement": {
+      "CoreMLExecutionProvider": 2,
+      "CPUExecutionProvider": 1
+     },
+     "bit_identical_to_CPUOnly": true,
+     "max_abs_diff_vs_CPUOnly": 0.0
+    },
+    "ALL": {
+     "seconds": 0.381,
+     "placement": {
+      "CoreMLExecutionProvider": 2,
+      "CPUExecutionProvider": 1
+     },
+     "bit_identical_to_CPUOnly": true,
+     "max_abs_diff_vs_CPUOnly": 0.0
+    }
+   }
+  },
+  {
+   "model": "cicids2017_mlp_s0",
+   "units": {
+    "CPUOnly": {
+     "seconds": 0.033,
+     "placement": {
+      "CoreMLExecutionProvider": 1
+     },
+     "bit_identical_to_CPUOnly": true,
+     "max_abs_diff_vs_CPUOnly": 0.0
+    },
+    "CPUAndGPU": {
+     "seconds": 0.072,
+     "placement": {
+      "CoreMLExecutionProvider": 1
+     },
+     "bit_identical_to_CPUOnly": true,
+     "max_abs_diff_vs_CPUOnly": 0.0
+    },
+    "ALL": {
+     "seconds": 0.056,
+     "placement": {
+      "CoreMLExecutionProvider": 1
+     },
+     "bit_identical_to_CPUOnly": true,
+     "max_abs_diff_vs_CPUOnly": 0.0
+    }
+   }
+  },
+  {
+   "model": "ton_iot_cnn_s0",
+   "units": {
+    "CPUOnly": {
+     "seconds": 0.462,
+     "placement": {
+      "CoreMLExecutionProvider": 2,
+      "CPUExecutionProvider": 1
+     },
+     "bit_identical_to_CPUOnly": true,
+     "max_abs_diff_vs_CPUOnly": 0.0
+    },
+    "CPUAndGPU": {
+     "seconds": 0.312,
+     "placement": {
+      "CoreMLExecutionProvider": 2,
+      "CPUExecutionProvider": 1
+     },
+     "bit_identical_to_CPUOnly": true,
+     "max_abs_diff_vs_CPUOnly": 0.0
+    },
+    "ALL": {
+     "seconds": 0.181,
+     "placement": {
+      "CoreMLExecutionProvider": 2,
+      "CPUExecutionProvider": 1
+     },
+     "bit_identical_to_CPUOnly": true,
+     "max_abs_diff_vs_CPUOnly": 0.0
+    }
+   }
+  },
+  {
+   "model": "ton_iot_mlp_s0",
+   "units": {
+    "CPUOnly": {
+     "seconds": 0.012,
+     "placement": {
+      "CoreMLExecutionProvider": 1
+     },
+     "bit_identical_to_CPUOnly": true,
+     "max_abs_diff_vs_CPUOnly": 0.0
+    },
+    "CPUAndGPU": {
+     "seconds": 0.025,
+     "placement": {
+      "CoreMLExecutionProvider": 1
+     },
+     "bit_identical_to_CPUOnly": true,
+     "max_abs_diff_vs_CPUOnly": 0.0
+    },
+    "ALL": {
+     "seconds": 0.032,
+     "placement": {
+      "CoreMLExecutionProvider": 1
+     },
+     "bit_identical_to_CPUOnly": true,
+     "max_abs_diff_vs_CPUOnly": 0.0
+    }
+   }
+  },
+  {
+   "model": "unsw_nb15_cnn_s0",
+   "units": {
+    "CPUOnly": {
+     "seconds": 0.44,
+     "placement": {
+      "CoreMLExecutionProvider": 2,
+      "CPUExecutionProvider": 1
+     },
+     "bit_identical_to_CPUOnly": true,
+     "max_abs_diff_vs_CPUOnly": 0.0
+    },
+    "CPUAndGPU": {
+     "seconds": 0.375,
+     "placement": {
+      "CoreMLExecutionProvider": 2,
+      "CPUExecutionProvider": 1
+     },
+     "bit_identical_to_CPUOnly": true,
+     "max_abs_diff_vs_CPUOnly": 0.0
+    },
+    "ALL": {
+     "seconds": 0.629,
+     "placement": {
+      "CoreMLExecutionProvider": 2,
+      "CPUExecutionProvider": 1
+     },
+     "bit_identical_to_CPUOnly": true,
+     "max_abs_diff_vs_CPUOnly": 0.0
+    }
+   }
+  },
+  {
+   "model": "unsw_nb15_mlp_s0",
+   "units": {
+    "CPUOnly": {
+     "seconds": 0.024,
+     "placement": {
+      "CoreMLExecutionProvider": 1
+     },
+     "bit_identical_to_CPUOnly": true,
+     "max_abs_diff_vs_CPUOnly": 0.0
+    },
+    "CPUAndGPU": {
+     "seconds": 0.052,
+     "placement": {
+      "CoreMLExecutionProvider": 1
+     },
+     "bit_identical_to_CPUOnly": true,
+     "max_abs_diff_vs_CPUOnly": 0.0
+    },
+    "ALL": {
+     "seconds": 0.034,
+     "placement": {
+      "CoreMLExecutionProvider": 1
+     },
+     "bit_identical_to_CPUOnly": true,
+     "max_abs_diff_vs_CPUOnly": 0.0
+    }
+   }
+  }
+ ]
+}

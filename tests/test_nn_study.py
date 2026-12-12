@@ -210,7 +210,7 @@ def test_typed_fp16_keeps_scaler_float32_and_stays_close(tmp_path):
     g = helper.make_graph(nodes, "toy", [helper.make_tensor_value_info("x", TensorProto.FLOAT, ["N", n])],
                           [helper.make_tensor_value_info("logit", TensorProto.FLOAT, ["N", 1])], inits)
     src = tmp_path
-    onnx.save(helper.make_model(g, opset_imports=[helper.make_opsetid("", 17)]), src / "model.onnx")
+    onnx.save(helper.make_model(g, opset_imports=[helper.make_opsetid("", 17)], ir_version=8), src / "model.onnx")
     typed_fp16.convert(str(src / "model.onnx"), str(src / "typed.onnx"))
 
     m = onnx.load(src / "typed.onnx")

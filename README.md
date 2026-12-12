@@ -80,6 +80,12 @@ command rather than only printing a warning, and it runs three checks:
   reports a label difference as indeterminate rather than a failure when both
   runtimes put P(class 1) within 1e-6 of 0.5: at such an exact tie the label
   depends on summation order, which ONNX Runtime varies with its thread count.
+  The gate also lists the nodes that none of their probes reaches (a path
+  interval narrower than float32 resolves) and says whether each one's
+  feature/threshold pair is exercised at a reached node, and any node without a
+  float32 crossing (a non-positive scale, or a decision that is the same for
+  every finite input); the guarantee does not cover either, and
+  `--require-reach` fails the gate if any exist.
   When the probes fail, the gate also says where: the failing probes' own
   target nodes give a scope (one threshold, one or two features, or global),
   and walking the NumPy artifact and the graph side by side on those probes
@@ -87,7 +93,8 @@ command rather than only printing a warning, and it runs three checks:
   feature, split mode, leaf weight or base value). If the artifact matches the
   graph there, the fault is in the engine's arithmetic, not in the export. For the
   shipped forest that is 191,482 crossing probes over 815 distinct
-  feature/threshold pairs, 99.9% of which reach their node; the whole gate
+  feature/threshold pairs, 99.9% of which reach their node (55 nodes are
+  unreached, each with its pair exercised elsewhere); the whole gate
   takes about 20 s on a laptop. Replayed
   traffic almost never sits on a threshold, which is the only place two tree
   runtimes can route a row differently, so whether the replay check catches a fallback that

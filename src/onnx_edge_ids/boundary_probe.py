@@ -25,7 +25,7 @@ measures.
 """
 
 import json
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from pathlib import Path
 
 import numpy as np
@@ -61,6 +61,9 @@ class ProbeSet:
     variant: np.ndarray     # (n_probes,) index into ALL_VARIANTS
     internal_nodes: int
     distinct_pairs: int     # distinct (feature, threshold) pairs in the forest
+    # nodes whose crossing probes fall back to float32(x*): a non-positive scale, or a
+    # decision that is the same for every finite float32 input (no crossing exists)
+    no_crossing_nodes: np.ndarray = field(default_factory=lambda: np.zeros(0, dtype=np.int64))
 
     def __len__(self):
         return int(self.rows.shape[0])
@@ -155,18 +158,22 @@ def crossing_values(forest, internal, start):
     """Per node, the largest raw float32 whose float32-scaled value takes the true branch.
 
     Searches outward from ``start`` (float32(x*)) in float32 steps, doubling, then
-    bisects to adjacent floats. Returns (found, value); nodes with a non-positive
-    scale or no crossing within reach keep ``start``.
+    bisects to adjacent floats, over finite float32 values only. Returns (found, value);
+    nodes with a non-positive scale, or whose decision is the same for every finite
+    float32 input (no crossing exists), keep ``start`` clipped to the finite range.
     """
     feat = forest.feature[internal]
     ok = forest.scale[feat] > 0
-    k0 = _ordered(start)
+    fmax = np.finfo(np.float32).max
+    kmin, kmax = int(_ordered(np.float32(-fmax))), int(_ordered(np.float32(fmax)))
+    k0 = np.clip(_ordered(np.nan_to_num(np.asarray(start, dtype=np.float32), nan=0.0)), kmin, kmax)
+    start = _unordered(k0)
     t0 = _goes_true(forest, internal, start)
     lo, hi = k0.copy(), k0.copy()
     found = ~ok
     step = np.ones(len(internal), dtype=np.int64)
     for _ in range(40):
-        cand = np.where(t0, k0 + step, k0 - step)
+        cand = np.clip(np.where(t0, k0 + step, k0 - step), kmin, kmax)
         g = _goes_true(forest, internal, _unordered(cand))
         new = ~found & (g != t0)
         hi = np.where(new & t0, cand, hi)
@@ -205,10 +212,13 @@ def build_probes(model_path, variants=VARIANTS):
         "one_ulp_below": np.nextafter(on, np.float32(-np.inf)),
         "one_ulp_above": np.nextafter(on, np.float32(np.inf)),
     }
+    no_crossing = np.zeros(0, dtype=np.int64)
     if any(v in variants for v in CROSSING_VARIANTS):
-        _, last_true = crossing_values(forest, internal, on)
+        found, last_true = crossing_values(forest, internal, on)
+        no_crossing = internal[~found]
         values["crossing_true_side"] = last_true
-        values["crossing_false_side"] = np.nextafter(last_true, np.float32(np.inf))
+        fmax = np.finfo(np.float32).max   # a fallback at the largest float32 has no finite successor
+        values["crossing_false_side"] = np.minimum(np.nextafter(last_true, np.float32(np.inf)), fmax)
     rows, node, variant = [], [], []
     for k, name in enumerate(ALL_VARIANTS):
         if name not in variants:
@@ -224,12 +234,11 @@ def build_probes(model_path, variants=VARIANTS):
         variant=np.concatenate(variant),
         internal_nodes=int(len(internal)),
         distinct_pairs=int(pairs),
+        no_crossing_nodes=no_crossing,
     )
 
 
-def probes_reaching_node(model_path, probes, dtype=np.float32):
-    """Fraction of probes that pass through their target node under ``dtype`` arithmetic."""
-    forest = load_forest_arrays(model_path, dtype)
+def _probe_hits(forest, probes, dtype):
     x = probes.rows.astype(dtype)
     scaled = (x - forest.offset) * forest.scale
     targets = probes.node
@@ -246,4 +255,39 @@ def probes_reaching_node(model_path, probes, dtype=np.float32):
         cur[a] = np.where(go_left, forest.left[c], forest.right[c])
         hit[a] = cur[a] == targets[a]
         active[a] = ~forest.is_leaf[cur[a]] & ~hit[a]
+    return hit
+
+
+def probes_reaching_node(model_path, probes, dtype=np.float32):
+    """Fraction of probes that pass through their target node under ``dtype`` arithmetic."""
+    hit = _probe_hits(load_forest_arrays(model_path, dtype), probes, dtype)
     return float(hit.mean()) if len(hit) else 0.0
+
+
+def reach_report(model_path, probes, dtype=np.float32):
+    """Which targeted nodes no probe reaches, and whether their split is exercised elsewhere.
+
+    A node is unreached when none of its probes passes through it under ``dtype``
+    arithmetic (a path interval narrower than float32 resolves after inverse scaling).
+    Its (feature, float32 threshold) pair is still exercised if some reached node splits
+    on the same pair; a fault confined to an unreached node escapes the probes either way.
+    """
+    forest = load_forest_arrays(model_path, dtype)
+    hit = _probe_hits(forest, probes, dtype)
+    targeted = np.unique(probes.node)
+    reached = np.unique(probes.node[hit])
+    unreached = np.setdiff1d(targeted, reached)
+
+    def pair(nodes):
+        return list(zip(forest.feature[nodes].tolist(),
+                        forest.threshold[nodes].astype(np.float32).view(np.int32).tolist()))
+
+    covered = set(pair(reached))
+    elsewhere = np.array([p in covered for p in pair(unreached)], dtype=bool)
+    return {
+        "fraction_of_probes_reaching": float(hit.mean()) if len(hit) else 0.0,
+        "nodes_targeted": int(len(targeted)),
+        "unreached_nodes": unreached.tolist(),
+        "unreached_pair_exercised_elsewhere": int(elsewhere.sum()),
+        "unreached_pair_not_exercised": unreached[~elsewhere].tolist(),
+    }

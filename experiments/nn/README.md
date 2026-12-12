@@ -22,13 +22,13 @@ The scripts write to `results/nn/`. Only the summaries are committed. Logits, ON
 
 ## Data
 
-`common.py` expects the datasets next to the repository (`../` relative to the clone):
+`common.py` (and `nn_pilot/train_export.py` for CICIDS2017) reads each dataset from an environment variable. If the variable is unset, it falls back to a default path next to the clone:
 
-| Dataset | Path |
-|---------|------|
-| CICIDS2017 | `../Thesis_IDS/data/{train,test}_data.parquet` (layout as in `research/REPRODUCE.md`, Step 3) |
-| UNSW-NB15 | `../datasets/unsw_nb15/UNSW_NB15_{training,testing}-set.csv` |
-| TON_IoT | `../datasets/ton_iot/Train_Test_Network_dataset/train_test_network.csv` (70/30 stratified split, seed 0) |
+| Dataset | Variable | Default | Contents |
+|---------|----------|---------|----------|
+| CICIDS2017 | `NN_CICIDS2017_DIR` | `../Thesis_IDS/data` | `{train,test}_data.parquet`, layout as in `research/REPRODUCE.md`, Step 3 |
+| UNSW-NB15 | `NN_UNSW_NB15_DIR` | `../datasets/unsw_nb15` | `UNSW_NB15_{training,testing}-set.csv` |
+| TON_IoT | `NN_TON_IOT_CSV` | `../datasets/ton_iot/Train_Test_Network_dataset/train_test_network.csv` | the network CSV (70/30 stratified split, seed 0) |
 
 Training samples at most 400,000 rows per model.
 

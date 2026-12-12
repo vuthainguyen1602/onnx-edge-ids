@@ -5,6 +5,7 @@ The scaler is folded into the ONNX graph (Sub, Div) as a deployed detector would
 ship it. Output is a single logit; verdict = logit > 0.
 """
 import json
+import os
 import sys
 from pathlib import Path
 
@@ -15,7 +16,7 @@ from onnx import TensorProto, helper, numpy_helper
 from sklearn.neural_network import MLPClassifier
 
 REPO = Path(__file__).resolve().parents[2]
-DATA = REPO.parent / "Thesis_IDS" / "data"
+DATA = Path(os.environ.get("NN_CICIDS2017_DIR", REPO.parent / "Thesis_IDS" / "data"))
 OUT = REPO / "results" / "nn_pilot"
 OUT.mkdir(parents=True, exist_ok=True)
 

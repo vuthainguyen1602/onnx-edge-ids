@@ -1,6 +1,7 @@
 """Shared pieces for the NN release-gate study: data, models, float64 reference,
 boundary probes, seeded faults."""
 import json
+import os
 import sys
 from pathlib import Path
 
@@ -9,7 +10,11 @@ import torch
 from torch import nn
 
 REPO = Path(__file__).resolve().parents[2]
-DESKTOP = REPO.parent
+# Dataset locations; each env var overrides its default next to the clone.
+CICIDS2017_DIR = Path(os.environ.get("NN_CICIDS2017_DIR", REPO.parent / "Thesis_IDS" / "data"))
+UNSW_NB15_DIR = Path(os.environ.get("NN_UNSW_NB15_DIR", REPO.parent / "datasets" / "unsw_nb15"))
+TON_IOT_CSV = Path(os.environ.get(
+    "NN_TON_IOT_CSV", REPO.parent / "datasets" / "ton_iot" / "Train_Test_Network_dataset" / "train_test_network.csv"))
 sys.path.insert(0, str(REPO / "research" / "code"))
 
 LADDER = [1e-6, 1e-5, 1e-4, 1e-3, 1e-2, 1e-1]
@@ -21,13 +26,13 @@ def load_dataset(name, seed=0, train_rows=400_000):
     if name == "cicids2017":
         import pandas as pd
         feats = json.loads((REPO / "artifacts" / "feature_columns.json").read_text())
-        d = DESKTOP / "Thesis_IDS" / "data"
+        d = CICIDS2017_DIR
         tr = pd.read_parquet(d / "train_data.parquet", columns=feats + ["label_binary"])
         te = pd.read_parquet(d / "test_data.parquet", columns=feats + ["label_binary"])
         xtr, ytr = matrix(tr, feats), tr["label_binary"].to_numpy().astype(np.int64)
         xte, yte = matrix(te, feats), te["label_binary"].to_numpy().astype(np.int64)
     elif name == "unsw_nb15":
-        d = DESKTOP / "datasets" / "unsw_nb15"
+        d = UNSW_NB15_DIR
         tr = read_table(str(d / "UNSW_NB15_training-set.csv"))
         te = read_table(str(d / "UNSW_NB15_testing-set.csv"))
         feats, _ = choose_features(tr, "label", [], [])
@@ -36,7 +41,7 @@ def load_dataset(name, seed=0, train_rows=400_000):
         xte, yte = matrix(te, feats), binary_labels(te["label"], benign)
     elif name == "ton_iot":
         from sklearn.model_selection import train_test_split
-        df = read_table(str(DESKTOP / "datasets" / "ton_iot" / "Train_Test_Network_dataset" / "train_test_network.csv"))
+        df = read_table(str(TON_IOT_CSV))
         feats, _ = choose_features(df, "label", [], [])
         x, y = matrix(df, feats), binary_labels(df["label"], ["benign", "normal", "0"])
         xtr, xte, ytr, yte = train_test_split(x, y, test_size=0.3, stratify=y, random_state=0)

@@ -10,7 +10,7 @@
  "runs": [
   {
    "onnxruntime": "1.26.0",
-   "numpy": "2.2.6",
+   "numpy": "2.5.5",
    "python": "3.12.4",
    "machine": "arm64",
    "system": "Darwin",
@@ -23,7 +23,7 @@
   },
   {
    "onnxruntime": "1.27.0",
-   "numpy": "2.2.6",
+   "numpy": "2.5.5",
    "python": "3.12.4",
    "machine": "arm64",
    "system": "Darwin",
@@ -33,6 +33,19 @@
    "p_gt_zero_rows": 1000,
    "labels_differing_from_p_gt_half": 879,
    "probability_column0_min": -0.9810129404067993
+  },
+  {
+   "onnxruntime": "1.32.0",
+   "numpy": "2.5.5",
+   "python": "3.12.4",
+   "machine": "arm64",
+   "system": "Darwin",
+   "rows": 1000,
+   "label_class1_rows": 121,
+   "p_gt_half_rows": 121,
+   "p_gt_zero_rows": 1000,
+   "labels_differing_from_p_gt_half": 0,
+   "probability_column0_min": 0.018986940383911133
   },
   {
    "onnxruntime": "1.30.0",

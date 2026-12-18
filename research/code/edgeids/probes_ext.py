@@ -164,8 +164,3 @@ def build(forest, nodes=None):
             r[g] = val
             rows.append(r); node.append(int(v)); kind.append(k)
     return Probes(np.asarray(rows, dtype=np.float32), np.asarray(node, dtype=np.int64), np.asarray(kind, dtype=np.int64))
-
-
-def reach_rate(forest, probes):
-    ok = ~np.isnan(probes.rows[np.arange(len(probes.node)), forest.feature[probes.node]])
-    return float(reaches(forest, probes.rows[ok], probes.node[ok]).mean()) if ok.any() else None

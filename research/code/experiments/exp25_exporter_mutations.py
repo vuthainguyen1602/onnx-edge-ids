@@ -12,7 +12,7 @@ one logistic column and a base value) and runs every gate on each:
     comparing labels only or also confidences at 1e-5;
   * probes built from the ``.npz`` (the old gate) and from the ONNX graph (the
     new gate), and the two exact-crossing probes per node built from the graph
-    (the gate's --crossing-probes): label flips and probes over 1e-5 against
+    (the gate's --probe-set both): label flips and probes over 1e-5 against
     ONNX Runtime.
 
 Mutants (one exporter defect each):

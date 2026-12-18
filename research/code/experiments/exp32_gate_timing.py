@@ -1,7 +1,7 @@
 """Cost of the shipped gate's probe check on all thirteen models, crossing pair vs. three-probe set.
 
-From v0.7.0 the gate's default probe set is the crossing pair (two probes per
-node, located by bisection); up to v0.6.0 it was the three-probe set. exp19
+The gate's default probe set is the crossing pair (two probes per node,
+located by bisection); the three-probe set is the alternative. exp19
 timed the three-probe set with the experiment code's traversal. This times the
 shipped toolkit, as the gate runs it: build the data-free probes from the ONNX
 graph (onnx_edge_ids.boundary_probe), run them through ONNX Runtime and through

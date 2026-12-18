@@ -15,7 +15,7 @@ exporters, and every gate of the paper is run on them:
   * converter parity: the training framework against ONNX Runtime on the same commits (exp17);
   * the traffic-free crossing pair (the shipped gate's default, with float32 rerouting): reach,
     and the gate verdict of the float32 traversal, the float64 traversal and the framework (exp19);
-  * label flips on test-row-based three-probe sets, as Table 5 counts them (exp10's probe_model);
+  * label flips on test-row-based three-probe sets, as exp5 and exp10 count them (exp10's probe_model);
   * with --faults, the ten-seed one-node fault comparison of exp59 on the LightGBM and XGBoost
     models, with the test commits as the replay and fuzzing corpus (the random forest, 551,047
     split nodes, would take hours); --faults-only reuses the saved models and results.

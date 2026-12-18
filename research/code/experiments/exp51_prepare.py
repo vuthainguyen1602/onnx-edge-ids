@@ -1,6 +1,6 @@
 """exp51, Mac side: stage the inputs of the margin / contiguous-replay / saturation study.
 
-For the thirteen models of Table 3 (seed 0) this retrains each framework model exactly as exp5/exp10
+For the thirteen models (seed 0) this retrains each framework model exactly as exp5/exp10
 do, checks that its export matches the saved graph, and writes per model:
 
   model.onnx           the saved graph (probabilities, ONNX Runtime's post-transform)

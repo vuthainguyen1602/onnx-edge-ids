@@ -115,7 +115,7 @@ def main():
     ap.add_argument("--probe-set", choices=("crossing", "three", "both"), default="crossing",
                     help="crossing (default): two probes per node on the exact float32 crossing, complete for "
                          "faults that keep each node's decision a monotone threshold on its feature; three: on the "
-                         "threshold and one float32 step either side (the gate up to v0.6); both: all five.")
+                         "threshold and one float32 step either side; both: all five.")
     ap.add_argument("--crossing-probes", action="store_true",
                     help="Deprecated alias for --probe-set both.")
     ap.add_argument("--require-reach", dest="require_reach", action="store_true", default=True,

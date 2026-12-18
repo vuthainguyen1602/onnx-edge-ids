@@ -1,6 +1,6 @@
 """Exact early exit on the twelve trained models, not only the deployed forest.
 
-exp3 checks on the deployed forest that the early-exit rule of Section 7.6
+exp3 checks on the deployed forest that the exact early-exit rule
 (stop once the trees not yet evaluated can no longer change the sign of the
 margin) returns the full forest's label on every row. The proof is over the
 reals; here each of the twelve exp5/exp10 models (seed 0) is checked on its own

@@ -1,8 +1,6 @@
 """The shipped exporter, engine and gate on all thirteen models.
 
-Up to v0.4 the shipped exporter accepted BRANCH_LEQ graphs with two score
-columns only, so the twelve trained models of Section 5 were run through the
-experiment code. This exports each of the thirteen graphs with the shipped
+This exports each of the thirteen graphs with the shipped
 ``scripts/export_numpy.py`` and, on the gate's data-free probes built from the
 graph, reports:
 

@@ -162,7 +162,7 @@ def main():
     ap.add_argument("--out", default=os.path.join(RESULTS, "exp43_converter_faults_leafparity.json"))
     args = ap.parse_args()
 
-    import leafparity
+    import leafparity  # noqa: F401  (fail early outside the Leafparity venv)
     import onnxruntime
     import sklearn
     import xgboost

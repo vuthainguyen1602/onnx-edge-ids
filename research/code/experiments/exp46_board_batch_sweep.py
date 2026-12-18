@@ -159,7 +159,6 @@ def window(args, backend, batch, path):
 
 def gate_cost(x_sample):
     """Build the crossing-pair probes from the graph and run them through both runtimes, timed."""
-    import numpy as np
     from onnx_edge_ids import create_inference_engine
     from onnx_edge_ids.boundary_probe import CROSSING_VARIANTS, build_probes
     t0 = time.perf_counter()

@@ -52,16 +52,14 @@ python scripts/smoke_predict.py --engine numpy --model artifacts/ids_rf_numpy.np
 python scripts/validate_parity.py --rows 2000 --report-json results/parity_report.json
 ```
 
-`validate_parity.py` exits non-zero if label agreement drops below 100% or the confidence delta exceeds 1e-5. You can also re-export the NumPy artifact from the ONNX file and confirm it is byte-for-byte what is committed:
+`validate_parity.py` exits non-zero if label agreement drops below 100% or the confidence delta exceeds 1e-5. You can also re-export the NumPy artifact from the ONNX file and confirm that it serves the same forest as the committed one. Every shared array is identical; the committed file predates three arrays the current exporter adds (`strict`, `missing_true`, `base_values`), which hold the values the engine assumes when they are absent:
 
 ```bash
 NUMPY_OUT=/tmp/ids_rf_numpy.npz ./scripts/export_artifacts.sh
-python - <<'PY'
-import numpy as np
-a, b = np.load("artifacts/ids_rf_numpy.npz"), np.load("/tmp/ids_rf_numpy.npz")
-assert a.files == b.files and all(np.array_equal(a[k], b[k]) for k in a.files); print("identical")
-PY
+python research/code/tools/compare_artifact.py artifacts/ids_rf_numpy.npz /tmp/ids_rf_numpy.npz && echo "same forest"
 ```
+
+`research/code/run_ease_checks.sh` runs all of the above, then re-runs the EASE paper's experiments that need no dataset and compares each regenerated result file with the committed one (counts and verdicts exactly; times, versions and hosts ignored). Install `research/code/requirements-lock.txt`, the exact versions behind the paper, to make that comparison meaningful.
 
 If everything above passes, the software side is reproduced. The rest is about the data.
 

@@ -16,7 +16,6 @@ usage: python research/code/experiments/exp51_prepare.py --out results/exp51 \
            --unsw .../unsw_nb15 --ton .../train_test_network.csv
 """
 import argparse
-import hashlib
 import json
 import os
 import pickle

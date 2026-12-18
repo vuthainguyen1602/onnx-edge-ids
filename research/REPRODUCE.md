@@ -246,6 +246,11 @@ python research/code/experiments/exp58_unreached_feasibility.py
 python research/code/experiments/exp59_baselines_seeds_distance.py --data $DATA
 # replay pass probability at the crossing pair's row count, from exp16/exp17/exp32 (seconds, no runs)
 python research/code/experiments/exp60_replay_equal_rows.py
+# just-in-time defect prediction (ApacheJIT, MSR 2022): download apachejit_train.csv and apachejit_test_large.csv from
+# https://github.com/hosseinkshvrz/apachejit/tree/master/dataset into $APACHEJIT; trains the four families and runs every gate
+# (~35 min on an M3, mostly the 551k-node random forest); --faults-only then adds the ten-seed one-node faults (~25 min)
+python research/code/experiments/exp61_defect_prediction.py --data $APACHEJIT
+python research/code/experiments/exp61_defect_prediction.py --data $APACHEJIT --faults-only
 # Hummingbird on a CUDA GPU (Jetson Orin, JetPack 6.2 with cuda-libraries-12-6 installed): venv with NVIDIA's JetPack 6.1
 # PyTorch wheel (torch-2.5.0a0+872d972e41.nv24.08), numpy<2, hummingbird-ml, onnxruntime==1.23.2; cusparseLt 0.6.2.3 from
 # NVIDIA's redistributable archive on LD_LIBRARY_PATH (~25 min on the board)
@@ -470,6 +475,7 @@ Paths are relative to `research/code/`.
 | Unreached nodes: which no float32 row reaches (27 of 57), float32-order rerouting, `--require-reach` before and after, verdicts on rerouted probes | `results/exp58_unreached_feasibility.json` |
 | One-node faults over ten seeds and four fault sizes, equal rows, timing, McNemar/Holm (`tab:seeds10`) | `results/exp59_baselines_seeds_distance.json` |
 | Replay at the crossing pair's row count (RQ1, equal rows) | `results/exp60_replay_equal_rows.json` |
+| Just-in-time defect prediction on ApacheJIT: replay, converter, traffic-free gate, one-node faults (`tab:jit`) | `results/exp61_defect_prediction.json` (models in `results/exp61_models/`) |
 | Leafparity vs the data-free probes on the same converter faults, incl. multi-node faults | `results/exp43_converter_faults_leafparity.json` |
 | Fault benchmark: class, provenance, Theorem 1 coverage and outcomes of every fault | `results/exp44_fault_benchmark.json` |
 | Temporal evaluation on CSE-CIC-IDS2018, day by day: parity vs detection | `results/exp45_temporal_drift.json` |

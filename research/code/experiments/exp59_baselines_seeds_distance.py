@@ -118,6 +118,103 @@ def faults_for_seed(f, seed, distances):
     return out
 
 
+def evaluate(model, onnx_path, x, tmp):
+    """One model: the ten-seed, four-size comparison of all six generators; returns its report entry."""
+    npz = os.path.join(tmp, f"{model}.npz")
+    subprocess.run([sys.executable, os.path.join(REPO, "scripts", "export_numpy.py"), "--model", onnx_path,
+                    "--out", npz], check=True, capture_output=True)
+    art = dict(np.load(npz, allow_pickle=False))
+    meta = json.loads(str(art["metadata_json"]))
+    logistic = meta.get("post_transform") == "LOGISTIC"
+    leaf = art["leaf_scores"].astype(np.float64)
+    f = load_forest_arrays(onnx_path, np.float64)
+    thr32 = f.threshold.astype(np.float32)
+    off32, sc32 = f.offset.astype(np.float32), f.scale.astype(np.float32)
+    ort = create_inference_engine("onnx", onnx_path)
+    ort_m = create_inference_engine("onnx", exp30.none_graph(onnx_path, os.path.join(tmp, f"{model}_none.onnx")))
+    numpy_eng = create_inference_engine("numpy", npz)
+    t0 = time.perf_counter()
+    three = build_probes(onnx_path).rows
+    t_three = time.perf_counter() - t0
+    t0 = time.perf_counter()
+    crossing = build_probes(onnx_path, CROSSING_VARIANTS, reroute=True).rows
+    t_cross = time.perf_counter() - t0
+    ctx = {"x": x, "lo": x.min(axis=0), "hi": x.max(axis=0), "forest": f,
+           "internal": np.flatnonzero(~f.is_leaf), "probes": three, "crossing": crossing}
+    # EXP59_CHECK=1: exp30's budget (the three-probe count) to reproduce its seed-0 counts
+    budgets = [2000, len(three) if os.environ.get("EXP59_CHECK") else len(crossing)]
+    gens = list(exp30.GENERATORS)
+    det = {(k, b, gname, mode): [] for k in DISTANCES for b in budgets for gname in gens
+           for mode in (("conf", "margin") if logistic else ("conf",))}
+    timing = {}
+    for seed in SEEDS:
+        faults = faults_for_seed(f, seed, DISTANCES)
+        for b in budgets:
+            for gname, gen in exp30.GENERATORS.items():
+                rng = np.random.default_rng(seed)
+                t0 = time.perf_counter()
+                xin = np.ascontiguousarray(gen(rng, b, ctx), dtype=np.float32)
+                t_gen = time.perf_counter() - t0
+                if gname == "probes":
+                    t_gen += t_three
+                elif gname == "crossing":
+                    t_gen += t_cross
+                t0 = time.perf_counter()
+                lab, prob = exp30.probs_of(ort, xin, 50000)
+                t_ort = time.perf_counter() - t0
+                t0 = time.perf_counter()
+                exp30.probs_of(numpy_eng, xin)
+                t_np = time.perf_counter() - t0
+                timing.setdefault(f"{gname}@{b}", []).append([t_gen, t_ort, t_np])
+                margin = (np.concatenate([np.asarray(ort_m._infer(xin[i:i + 50000])[1], dtype=np.float64)
+                                          for i in range(0, len(xin), 50000)])[:, -1] if logistic else None)
+                z = ((xin - off32) * sc32).astype(np.float32)
+                for k, flist in faults.items():
+                    for node, root, new_t in flist:
+                        ref_leaf = tree_leaf(f, z, thr32, root)
+                        bad_thr = thr32.copy()
+                        bad_thr[node] = new_t
+                        bad_leaf = tree_leaf(f, z, bad_thr, root)
+                        rows = np.flatnonzero(ref_leaf != bad_leaf)
+                        delta = leaf[bad_leaf[rows]] - leaf[ref_leaf[rows]]
+                        if logistic:
+                            d = delta[:, -1]
+                            m = margin[rows]
+                            p_old, p_new = 1 / (1 + np.exp(-m)), 1 / (1 + np.exp(-(m + d)))
+                            conf = bool(np.any((np.abs(p_new - p_old) > TOL) | ((p_new > 0.5) != (lab[rows] == 1))))
+                            det[(k, b, gname, "conf")].append(conf)
+                            det[(k, b, gname, "margin")].append(bool(np.any(np.abs(d) > MARGIN_TOL)))
+                        else:
+                            new_p = prob[rows] + delta
+                            conf = bool(np.any((np.abs(delta).max(axis=1) > TOL)
+                                               | (np.argmax(new_p, axis=1) != lab[rows])))
+                            det[(k, b, gname, "conf")].append(conf)
+            print(model, "seed", seed, "done", flush=True)
+    cells = {}
+    pvals, keys = [], []
+    for (k, b, gname, mode), v in det.items():
+        v = np.asarray(v)
+        cells.setdefault(f"k={k}|n={b}|{mode}", {})[gname] = {
+            "caught": int(v.sum()), "faults": int(len(v)), "rate": round(float(v.mean()), 4),
+            "wilson95": wilson(int(v.sum()), len(v)),
+            "per_seed": [int(s.sum()) for s in np.split(v, len(SEEDS))]}
+        if gname != "crossing":
+            ref = np.asarray(det[(k, b, "crossing", mode)])
+            pvals.append(mcnemar(ref, v))
+            keys.append((f"k={k}|n={b}|{mode}", gname))
+    for (cell, gname), p, pa in zip(keys, pvals, holm(np.asarray(pvals))):
+        cells[cell][gname]["mcnemar_vs_crossing"] = p
+        cells[cell][gname]["holm_vs_crossing"] = float(pa)
+    entry = {
+        "budgets": budgets, "cells": cells,
+        "seconds_median": {key: [round(float(np.median([t[i] for t in v])), 3) for i in range(3)]
+                           for key, v in timing.items()},
+        "seconds_fields": ["generation (probe sets: build included)", "ONNX Runtime", "NumPy engine"]}
+    for cell, gs in cells.items():
+        print(model, cell, {g: (r["caught"], r["faults"]) for g, r in gs.items()}, flush=True)
+    return entry
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--data", required=True)
@@ -128,98 +225,7 @@ def main():
     report = {"tolerance": TOL, "margin_tolerance": MARGIN_TOL, "seeds": list(SEEDS), "distances": list(DISTANCES),
               "faults_per_seed": FAULTS_PER_SEED, "models": {}}
     for model, onnx_path in MODELS.items():
-        npz = os.path.join(tmp, f"{model}.npz")
-        subprocess.run([sys.executable, os.path.join(REPO, "scripts", "export_numpy.py"), "--model", onnx_path,
-                        "--out", npz], check=True, capture_output=True)
-        art = dict(np.load(npz, allow_pickle=False))
-        meta = json.loads(str(art["metadata_json"]))
-        logistic = meta.get("post_transform") == "LOGISTIC"
-        leaf = art["leaf_scores"].astype(np.float64)
-        f = load_forest_arrays(onnx_path, np.float64)
-        thr32 = f.threshold.astype(np.float32)
-        off32, sc32 = f.offset.astype(np.float32), f.scale.astype(np.float32)
-        ort = create_inference_engine("onnx", onnx_path)
-        ort_m = create_inference_engine("onnx", exp30.none_graph(onnx_path, os.path.join(tmp, f"{model}_none.onnx")))
-        numpy_eng = create_inference_engine("numpy", npz)
-        t0 = time.perf_counter()
-        three = build_probes(onnx_path).rows
-        t_three = time.perf_counter() - t0
-        t0 = time.perf_counter()
-        crossing = build_probes(onnx_path, CROSSING_VARIANTS, reroute=True).rows
-        t_cross = time.perf_counter() - t0
-        ctx = {"x": x, "lo": x.min(axis=0), "hi": x.max(axis=0), "forest": f,
-               "internal": np.flatnonzero(~f.is_leaf), "probes": three, "crossing": crossing}
-        # EXP59_CHECK=1: exp30's budget (the three-probe count) to reproduce its seed-0 counts
-        budgets = [2000, len(three) if os.environ.get("EXP59_CHECK") else len(crossing)]
-        gens = list(exp30.GENERATORS)
-        det = {(k, b, gname, mode): [] for k in DISTANCES for b in budgets for gname in gens
-               for mode in (("conf", "margin") if logistic else ("conf",))}
-        timing = {}
-        for seed in SEEDS:
-            faults = faults_for_seed(f, seed, DISTANCES)
-            for b in budgets:
-                for gname, gen in exp30.GENERATORS.items():
-                    rng = np.random.default_rng(seed)
-                    t0 = time.perf_counter()
-                    xin = np.ascontiguousarray(gen(rng, b, ctx), dtype=np.float32)
-                    t_gen = time.perf_counter() - t0
-                    if gname == "probes":
-                        t_gen += t_three
-                    elif gname == "crossing":
-                        t_gen += t_cross
-                    t0 = time.perf_counter()
-                    lab, prob = exp30.probs_of(ort, xin, 50000)
-                    t_ort = time.perf_counter() - t0
-                    t0 = time.perf_counter()
-                    exp30.probs_of(numpy_eng, xin)
-                    t_np = time.perf_counter() - t0
-                    timing.setdefault(f"{gname}@{b}", []).append([t_gen, t_ort, t_np])
-                    margin = (np.concatenate([np.asarray(ort_m._infer(xin[i:i + 50000])[1], dtype=np.float64)
-                                              for i in range(0, len(xin), 50000)])[:, -1] if logistic else None)
-                    z = ((xin - off32) * sc32).astype(np.float32)
-                    for k, flist in faults.items():
-                        for node, root, new_t in flist:
-                            ref_leaf = tree_leaf(f, z, thr32, root)
-                            bad_thr = thr32.copy()
-                            bad_thr[node] = new_t
-                            bad_leaf = tree_leaf(f, z, bad_thr, root)
-                            rows = np.flatnonzero(ref_leaf != bad_leaf)
-                            delta = leaf[bad_leaf[rows]] - leaf[ref_leaf[rows]]
-                            if logistic:
-                                d = delta[:, -1]
-                                m = margin[rows]
-                                p_old, p_new = 1 / (1 + np.exp(-m)), 1 / (1 + np.exp(-(m + d)))
-                                conf = bool(np.any((np.abs(p_new - p_old) > TOL) | ((p_new > 0.5) != (lab[rows] == 1))))
-                                det[(k, b, gname, "conf")].append(conf)
-                                det[(k, b, gname, "margin")].append(bool(np.any(np.abs(d) > MARGIN_TOL)))
-                            else:
-                                new_p = prob[rows] + delta
-                                conf = bool(np.any((np.abs(delta).max(axis=1) > TOL)
-                                                   | (np.argmax(new_p, axis=1) != lab[rows])))
-                                det[(k, b, gname, "conf")].append(conf)
-                print(model, "seed", seed, "done", flush=True)
-        cells = {}
-        pvals, keys = [], []
-        for (k, b, gname, mode), v in det.items():
-            v = np.asarray(v)
-            cells.setdefault(f"k={k}|n={b}|{mode}", {})[gname] = {
-                "caught": int(v.sum()), "faults": int(len(v)), "rate": round(float(v.mean()), 4),
-                "wilson95": wilson(int(v.sum()), len(v)),
-                "per_seed": [int(s.sum()) for s in np.split(v, len(SEEDS))]}
-            if gname != "crossing":
-                ref = np.asarray(det[(k, b, "crossing", mode)])
-                pvals.append(mcnemar(ref, v))
-                keys.append((f"k={k}|n={b}|{mode}", gname))
-        for (cell, gname), p, pa in zip(keys, pvals, holm(np.asarray(pvals))):
-            cells[cell][gname]["mcnemar_vs_crossing"] = p
-            cells[cell][gname]["holm_vs_crossing"] = float(pa)
-        report["models"][model] = {
-            "budgets": budgets, "cells": cells,
-            "seconds_median": {key: [round(float(np.median([t[i] for t in v])), 3) for i in range(3)]
-                               for key, v in timing.items()},
-            "seconds_fields": ["generation (probe sets: build included)", "ONNX Runtime", "NumPy engine"]}
-        for cell, gs in cells.items():
-            print(model, cell, {g: (r["caught"], r["faults"]) for g, r in gs.items()}, flush=True)
+        report["models"][model] = evaluate(model, onnx_path, x, tmp)
     out = os.path.join(RESULTS, "exp59_check.json" if os.environ.get("EXP59_CHECK") else "exp59_baselines_seeds_distance.json")
     with open(out, "w") as fh:
         json.dump(report, fh, indent=1)

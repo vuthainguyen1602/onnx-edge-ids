@@ -4,94 +4,94 @@
    "dataset": "CICIDS2017",
    "model": "deployed_rf",
    "nodes": 191682,
-   "seconds_median": 1.108,
+   "seconds_median": 0.186,
    "mismatches": []
   },
   {
    "dataset": "CICIDS2017",
    "model": "sklearn_rf",
    "nodes": 256830,
-   "seconds_median": 1.509,
+   "seconds_median": 0.234,
    "mismatches": []
   },
   {
    "dataset": "CICIDS2017",
    "model": "sklearn_hgb",
    "nodes": 12200,
-   "seconds_median": 0.029,
+   "seconds_median": 0.012,
    "mismatches": []
   },
   {
    "dataset": "CICIDS2017",
    "model": "lightgbm",
    "nodes": 12200,
-   "seconds_median": 0.03,
+   "seconds_median": 0.01,
    "mismatches": []
   },
   {
    "dataset": "CICIDS2017",
    "model": "xgboost_hist",
    "nodes": 18340,
-   "seconds_median": 0.042,
+   "seconds_median": 0.018,
    "mismatches": []
   },
   {
    "dataset": "UNSW-NB15",
    "model": "sklearn_rf",
    "nodes": 484374,
-   "seconds_median": 2.827,
+   "seconds_median": 0.457,
    "mismatches": []
   },
   {
    "dataset": "UNSW-NB15",
    "model": "sklearn_hgb",
    "nodes": 12200,
-   "seconds_median": 0.037,
+   "seconds_median": 0.013,
    "mismatches": []
   },
   {
    "dataset": "UNSW-NB15",
    "model": "lightgbm",
    "nodes": 12200,
-   "seconds_median": 0.037,
+   "seconds_median": 0.016,
    "mismatches": []
   },
   {
    "dataset": "UNSW-NB15",
    "model": "xgboost_hist",
    "nodes": 36144,
-   "seconds_median": 0.093,
+   "seconds_median": 0.031,
    "mismatches": []
   },
   {
    "dataset": "ToN-IoT",
    "model": "sklearn_rf",
    "nodes": 152238,
-   "seconds_median": 0.647,
+   "seconds_median": 0.137,
    "mismatches": []
   },
   {
    "dataset": "ToN-IoT",
    "model": "sklearn_hgb",
    "nodes": 11163,
-   "seconds_median": 0.026,
+   "seconds_median": 0.011,
    "mismatches": []
   },
   {
    "dataset": "ToN-IoT",
    "model": "lightgbm",
    "nodes": 12200,
-   "seconds_median": 0.031,
+   "seconds_median": 0.012,
    "mismatches": []
   },
   {
    "dataset": "ToN-IoT",
    "model": "xgboost_hist",
    "nodes": 14070,
-   "seconds_median": 0.035,
+   "seconds_median": 0.011,
    "mismatches": []
   }
  ],
  "false_alarms": 0,
- "max_seconds": 2.827
+ "max_seconds": 0.457
 }

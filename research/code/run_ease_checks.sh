@@ -7,9 +7,10 @@
 #
 # Tier 1 needs nothing but the clone. Tier 2 also needs the models that exp5 and exp10 write to
 # research/code/results/exp5_models and exp10_models (Step 5 of REPRODUCE.md); it is skipped if they
-# are absent. Committed result files are restored after each comparison. Exits non-zero on any mismatch.
+# are absent. Each result file is restored after its comparison, so the checkout is left as it was.
+# Needs no git: it also runs in a downloaded archive. Exits non-zero on any mismatch.
 set -uo pipefail
-cd "$(git rev-parse --show-toplevel)"
+cd "$(dirname "$0")/../.."
 PY=${PYTHON:-python}
 RES=research/code/results
 EXP=research/code/experiments
@@ -19,8 +20,9 @@ bad() { echo "FAIL  $1"; fail=1; }
 
 check() {  # check NAME SCRIPT RESULT
   local name=$1 script=$2 result=$3 committed
+  [ -f "$result" ] || { bad "$name (no committed $result)"; return; }
   committed=$(mktemp)
-  git show "HEAD:$result" > "$committed" 2>/dev/null || { bad "$name (no committed $result)"; return; }
+  cp "$result" "$committed"
   if ! "$PY" "$EXP/$script" > "/tmp/ease_check_$name.log" 2>&1; then
     bad "$name (script failed, see /tmp/ease_check_$name.log)"
   elif "$PY" research/code/tools/compare_results.py "$committed" "$result"; then
@@ -28,8 +30,7 @@ check() {  # check NAME SCRIPT RESULT
   else
     bad "$name ($result differs from the committed file)"
   fi
-  git checkout -q -- "$result"
-  rm -f "$committed"
+  mv "$committed" "$result"
 }
 
 echo "== Tier 1: no dataset, no trained models"

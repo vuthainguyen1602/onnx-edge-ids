@@ -77,7 +77,7 @@ def analyze_artifact_parity(npz_path: str, dataset_name: str, model_type: str = 
 
 
 def generate_cross_dataset_summary(results: list) -> str:
-    """Format results as a LaTeX booktabs table for Section 6."""
+    """Format results as a LaTeX booktabs table."""
     lines = [
         r"\begin{table}[htbp]",
         r"  \caption{Cross-dataset generalization of boundary-directed parity testing on tree ensembles.}",

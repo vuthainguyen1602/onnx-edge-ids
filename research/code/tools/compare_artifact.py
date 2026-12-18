@@ -5,7 +5,8 @@
 Every array the two files share must be identical. The committed artifact predates three arrays the
 current exporter writes (strict, missing_true, base_values); the engine falls back to all-False,
 all-False and zeros when they are absent, so a re-export passes if it holds exactly those values.
-Metadata may gain keys but must not change one the committed file has.
+Metadata may gain keys but must not change one the committed file has, except source_model, the
+path of the ONNX file it was exported from, which differs from machine to machine.
 """
 
 import json
@@ -28,7 +29,7 @@ def main():
         if k not in DEFAULTS or not np.all(b[k] == DEFAULTS[k]):
             problems.append(f"new array {k} is not the engine's default")
     ma, mb = json.loads(str(a["metadata_json"])), json.loads(str(b["metadata_json"]))
-    problems += [f"metadata {k} changed" for k in ma if ma[k] != mb.get(k)]
+    problems += [f"metadata {k} changed" for k in ma if k != "source_model" and ma[k] != mb.get(k)]
     for p in problems:
         print("  " + p)
     sys.exit(1 if problems else 0)

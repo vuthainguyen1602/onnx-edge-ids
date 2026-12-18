@@ -1,6 +1,6 @@
 """A real attack flow given two verdicts by a mixed fleet.
 
-The paper's fleet claim (Section on boundary parity): when some boards serve the
+The paper's fleet claim: when some boards serve the
 primary runtime (float32, the deployed one) and others the fallback, a flow
 whose features sit on shared thresholds can receive different verdicts depending
 on which board sees it. Here we construct such a flow from a real attack record

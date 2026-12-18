@@ -393,7 +393,7 @@ python3.12 -m venv /tmp/ort1.27.0 && /tmp/ort1.27.0/bin/pip install onnxruntime=
 python research/code/experiments/exp53_ort_regression_minimal.py /tmp/ort1.26.0/bin/python /tmp/ort1.27.0/bin/python
 #    expected: 1.26.0 and 1.27.0 label 1000 of 1000 rows class 1 (879 differ from P > 0.5); 1.30.0 labels 121, as scikit-learn does
 
-# 2. the CICIDS2017 export of Table 3 on the whole test split (installs every release itself into throwaway venvs)
+# 2. the CICIDS2017 random-forest export of exp5 on the whole test split (installs every release itself into throwaway venvs)
 python research/code/experiments/exp5b_ort_label_regression.py --model research/code/results/exp5_models/sklearn_rf.onnx --data $DATA
 #    expected: 1.26.0 and 1.27.0 change 380,842 of 447,275 labels (85%); the other releases change none
 
@@ -527,7 +527,7 @@ Paths are relative to `research/code/`.
 | Cold start (`tab:coldstart`) | `results_jetson/exp8_summary.json` (ONNX Runtime and per-tree rows, pooled), `results_jetson/exp8_cold_start_j2_head.json` (lockstep row) |
 | End-to-end latency (`tab:e2e`) | `results_jetson/exp7_e2e.json`, `results_jetson/exp7_e2e_zeromq_kafkareplay.json` |
 | Gate drain over ZeroMQ, 100,000 records (Discussion) | `results_jetson/exp6_gate_node_zeromq_kafkareplay_max.json` |
-| Five-run repeats: end-to-end table, gate rows, energy per row (`tab:e2e`, `tab:engines`, Section 7.1) | `results_jetson/exp18_repeats/exp18_summary.json` (aggregates), `exp18_e2e.json` (per run), `gate/gate_*_rep*.json`, `energy/exp20_classifier_energy.json` |
+| Five-run repeats: end-to-end table, gate rows, energy per row (`tab:e2e`, `tab:engines`) | `results_jetson/exp18_repeats/exp18_summary.json` (aggregates), `exp18_e2e.json` (per run), `gate/gate_*_rep*.json`, `energy/exp20_classifier_energy.json` |
 | Lockstep throughput (`fig:lockstep`) | `results_jetson/exp1_lockstep_benchmark.json`, `results/exp1_lockstep_benchmark.json` |
 | Whole-forest lockstep slower than the per-tree loop at batch 2,000 (lockstep section, Discussion) | `results/exp1b_whole_forest_lockstep.json` |
 | Exact early exit (`tab:earlyexit`) | `results_jetson/exp3_exact_early_exit.json` |

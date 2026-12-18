@@ -1,21 +1,9 @@
-"""Exact early exit on the twelve trained models, not only the deployed forest.
+"""Exact early exit on the twelve trained models, against the full float32 traversal and ONNX Runtime.
 
-exp3 checks on the deployed forest that the exact early-exit rule
-(stop once the trees not yet evaluated can no longer change the sign of the
-margin) returns the full forest's label on every row. The proof is over the
-reals; here each of the twelve exp5/exp10 models (seed 0) is checked on its own
-test split, against two references: the float32 full traversal of the same
-graph and ONNX Runtime.
+Writes results/exp26_early_exit_all_models.json.
 
-The margin is generalised from the deployed forest's two-column vote:
-  two score columns           margin = s_attack - s_benign, Attack iff > 0
-  one column, LOGISTIC        margin = score + base value,  Attack iff > 0
-  one column, NONE (P(attack)) margin = score + base - 0.5, Attack iff > 0
-Per-tree bounds [l_t, u_t] are the min and max leaf contribution of tree t.
-Schedule: random forests (equal weights) are first checked after T/2 + 4 trees
-as in exp3, boosted models after 8 trees; then every 8 trees.
-
-    python exp26_early_exit_all_models.py --cicids $DATA --unsw $UNSW --ton-iot $TON/train_test_network.csv
+    python research/code/experiments/exp26_early_exit_all_models.py --cicids $DATA --unsw $UNSW \\
+        --ton-iot $TON/train_test_network.csv
 """
 
 import argparse

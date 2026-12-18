@@ -1,39 +1,12 @@
-"""Boundary probes against standard testing baselines, on the same faults and input budget.
+"""Input generators against the same faults at the same budget.
 
-Faults (each a faulty implementation compared with its reference):
-  * the six arithmetic faults of exp11 in the float32 traversal of the deployed
-    forest (reference: the deployed float32 traversal, equal to ONNX Runtime);
-  * the exporter faults of exp25 that change some output, served by the shipped
-    NumPy engine (reference: ONNX Runtime), on the deployed forest and on the
-    CICIDS2017 XGBoost model;
-  * the float64 traversal of the XGBoost graph (reference: ONNX Runtime);
-  * mutants of the shipped NumPy engine's own code (mutation testing): one
-    textual mutation of numpy_engine.py each, serving the correct artifact;
-  * single-node faults: the threshold of one random node moved just far enough
-    that the first raw float32 value past ONNX Runtime's crossing changes branch
-    (visible by construction, but confined to one node), twenty per model.
+Faults: the exp11 arithmetic faults, exp25 exporter faults, the float64 XGBoost traversal, NumPy
+engine mutants and twenty single-node faults per model. Generators: replay, uniform, boundary,
+coverage, probes (three-probe set) and crossing (crossing pair), at 2,000 inputs and at the probe
+count. Detection: a changed label, a probability over 1e-5, or a margin over 1e-4.
+Writes results/exp30_testing_baselines.json.
 
-Input generators, each given the same budget N:
-  replay      rows drawn from the test split;
-  uniform     each feature uniform between its test-split minimum and maximum;
-  boundary    a random test row with one feature set onto a random split
-              threshold or one float32 step either side, not routed to the node;
-  coverage    coverage-guided fuzzing: mutate rows of a corpus (a feature onto a
-              threshold, or a multiplicative perturbation) and keep a mutant when
-              it reaches a leaf no earlier input reached;
-  probes      the gate's data-free three-probe set (a random subset when N is smaller);
-  crossing    the gate's data-free crossing pair (two probes per node, so at the
-              larger budget it uses two thirds of it).
-
-A fault is detected when some input changes the label (as each implementation
-returns it) or moves a probability by more than 1e-5. For faults in the NumPy
-artifact (exporter and single-node faults, and a correct artifact as a control)
-detection is also measured on margins: a copy of the graph and of the artifact
-with the post-transform set to NONE, so a logistic output that saturates near 0
-or 1 cannot hide a changed tree (tolerance 1e-4: margins of correct runtimes differ
-by up to ~1e-5 from float32 summation). Budgets: 2,000 (a replay gate's size) and the model's probe count.
-
-    python exp30_testing_baselines.py --data $DATA
+    python research/code/experiments/exp30_testing_baselines.py --data $DATA
 """
 
 import argparse

@@ -1,25 +1,11 @@
-"""Two robustness checks on the boundary probes of exp2, on the deployed forest.
+"""Base-row seeds and six injected arithmetic faults, on the deployed forest.
 
-(a) Base rows. exp2 draws one base row per node with seed 0. Repeat the draw
-    with several seeds, and once with every unconstrained feature held at the
-    scaler offset (the data-free probe set the release gate uses), and report
-    how much the float64 flip count moves. On the data-free set the float64
-    traversal flips no label, so its confidence deviation from ONNX Runtime,
-    which is what the release gate's tolerance catches, is reported too.
+(a) Redraws the probes' base rows with several seeds and once at the scaler offset (data-free).
+(b) Compares six one-line faults of the float32 traversal with ONNX Runtime on probes and replay:
+float64, float64_scaler, scaler_reordered, raw_thresholds, strict_less, decimal_thresholds.
+Writes results/exp11_probe_seeds_and_faults.json.
 
-(b) Injected faults. exp2 studies one faulty traversal (float64). Here six
-    single-line deviations from the float32 traversal are each compared with
-    ONNX Runtime on the probes and on the replayed test split:
-
-      float64            scaler and comparison in float64 (exp2's variant)
-      float64_scaler     scaler in float64, result cast to float32, compare in float32
-      scaler_reordered   x * scale - offset * scale instead of (x - offset) * scale
-      raw_thresholds     thresholds folded back to raw space, raw x compared with them
-      strict_less        x < t instead of x <= t
-      decimal_thresholds thresholds round-tripped through 6 significant digits
-
-    Every fault is expressed as (scaled matrix, threshold table) and run by the
-    same lockstep routine, so only the stated line differs.
+    python research/code/experiments/exp11_probe_seeds_and_faults.py --data $DATA
 """
 
 import argparse

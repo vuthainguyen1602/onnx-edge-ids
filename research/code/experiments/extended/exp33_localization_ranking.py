@@ -1,24 +1,8 @@
-"""Ranked fault localization: top-1, top-3 and mean reciprocal rank over 53 faults.
+"""Ranked fault localization (top-1, top-3, MRR) on exporter and single-node faults.
 
-exp29 scored the gate's two localization levels on the fourteen exporter faults.
-This widens the fault set with the twenty single-node faults per model of
-exp30 (one node's threshold moved just past ONNX Runtime's float32 crossing, so
-the faulty element is known exactly) and scores both levels as rankings, using
-the gate's default crossing pair and its own failing rule (a label change or a
-probability moved by more than 1e-5):
+Writes results/exp33_localization_ranking.json.
 
-  L2 (first divergence, artifact vs. graph): nodes ranked by how many failing
-      probes first diverge there; correct when the node (or, for scaler and
-      feature faults, the node's feature; for leaf faults, its tree) is one the
-      fault changed;
-  L1 (probe targets, any two runtimes): (feature, threshold) pairs ranked by
-      failing probes for single-node faults, features ranked for feature faults.
-
-Per fault: the rank of the first correct suspect; aggregated as top-1, top-3 and
-MRR over the faults the gate detects. Global faults (every threshold, every
-scale) have no single suspect and are left out of the ranking.
-
-    python exp33_localization_ranking.py
+    python research/code/experiments/extended/exp33_localization_ranking.py
 """
 
 import json
@@ -32,7 +16,7 @@ import numpy as np
 from edgeids.data import ARTIFACTS, RESULTS
 from edgeids.faults import exporter_mutants, single_node_mutants
 
-REPO = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", ".."))
+REPO = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", "..", ".."))
 sys.path.insert(0, os.path.join(REPO, "src"))
 from onnx_edge_ids import create_inference_engine  # noqa: E402
 from onnx_edge_ids.boundary_probe import CROSSING_VARIANTS, build_probes, load_forest_arrays  # noqa: E402

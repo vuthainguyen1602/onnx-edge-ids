@@ -1,21 +1,7 @@
-"""A fault benchmark: every fault the experiments inject or meet, with its class, provenance and outcomes.
+"""Collect every injected or real fault of exp12, exp30, exp39, exp40, exp41 and exp43 into one manifest.
 
-No new runs: this collects the faults of exp30 (arithmetic, exporter, single-node and
-engine-code mutants), exp40 (coupled one-element faults), exp43 (converter faults written
-into the graph, including multi-node faults, with Leafparity) and the real defects of
-exp39 (Hummingbird), exp41 (ONNX Runtime 1.26/1.27) and exp12 (skl2onnx 1.20), and labels
-each with
-
-  * where it is injected: runtime arithmetic, NumPy engine code, exported NumPy artifact,
-    ONNX graph (converter), third-party runtime, runtime release;
-  * its fault model and what the paper can say about it: ``proved`` (single-switch at the
-    node where it acts, so Theorem 1 guarantees the crossing pair sees it at every node it
-    reaches), ``structure`` (the gate's structure check compares the artifact with the
-    graph), or ``empirical`` (outside both: only measured rates);
-  * provenance: synthetic, or real with its upstream reference;
-  * the outcome of each check that was run on it.
-
-It writes the manifest and a summary of detection by fault model and check.
+Each fault gets where it acts, its fault model (proved, structure or empirical), provenance and the
+outcome of each check. No new runs. Writes results/exp44_fault_benchmark.json.
 
     python research/code/experiments/exp44_fault_benchmark.py
 """
@@ -54,7 +40,7 @@ FAULT_MODEL = {
     "engine/argmax_to_argmin": "label rule", "engine/block_size_halved": "batching",
 }
 
-# real defects met while building the paper
+# real defects in released software
 REAL = {
     "ort_1.26_1.27": "ONNX Runtime 1.26.0/1.27.0 label single-column binary graphs as attack when the score is positive "
                      "(onnxruntime issue 28557; PRs 27552, 28685; fixed in 1.28.0)",

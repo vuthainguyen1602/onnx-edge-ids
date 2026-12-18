@@ -1,26 +1,10 @@
-"""Hummingbird as a runtime of a different family: trees compiled to tensor programs, on CPU and GPU.
+"""Hummingbird (tree tensor programs, CPU and Apple GPU) against ONNX Runtime.
 
-ONNX Runtime and the NumPy engine both walk trees node by node; Treelite (exp22,
-exp35) does too. Hummingbird compiles a TreeEnsembleClassifier graph into tensor
-operations (GEMM, or vectorised tree traversal) run by PyTorch, on the CPU or on
-a GPU. This converts each of the thirteen ONNX graphs with Hummingbird and runs:
+float32 gemm/tree_trav/perf_tree_trav and a float64 gemm build, on the data-free probes and on
+replay. --base-values-check compares against a copy of each graph with base_values set to zero.
+Runs in its own venv (torch, hummingbird-ml, onnxruntime 1.30). Writes results/exp39_hummingbird.json.
 
-  * float32, CPU: tree_implementation gemm, tree_trav and perf_tree_trav;
-  * float32, GPU: gemm on the Apple GPU through PyTorch's MPS device;
-  * float64, CPU, gemm (the converted module cast to double): a divergent
-    runtime the gate should fail, the analogue of the float64 traversal;
-
-each against ONNX Runtime on the gate's data-free probes (three-probe set and
-crossing pair: label flips, probes over 1e-5, verdict) and on replay of the
-whole test split (label flips, largest deviation, chance a 2,000-row replay
-passes comparing labels only or also confidences at 1e-5).
-
-With --base-values-check, for each graph whose TreeEnsembleClassifier has non-zero base_values, it
-also compares Hummingbird (float32, CPU gemm) with ONNX Runtime on a copy of the graph with base_values
-set to zero, to separate a dropped base value from any other difference (stored as "base_values_zeroed").
-
-Runs in its own venv (.hbvenv: torch, hummingbird-ml, onnxruntime 1.30):
-    PYTHONPATH=research/code .hbvenv/bin/python research/code/experiments/exp39_hummingbird.py \
+    PYTHONPATH=research/code .hbvenv/bin/python research/code/experiments/exp39_hummingbird.py \\
         --cicids $DATA --unsw $UNSW --ton-iot $TON/train_test_network.csv
 """
 

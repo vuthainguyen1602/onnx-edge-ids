@@ -1,32 +1,8 @@
-"""Temporal evaluation on CSE-CIC-IDS2018: runtime parity and detection, day by day.
+"""CSE-CIC-IDS2018 day by day: runtime parity, replay power, detection and feature drift.
 
-exp4 and exp34 shift the data between datasets; this keeps one dataset and moves
-forward in time. CSE-CIC-IDS2018 records ten working days (14 Feb - 2 Mar 2018), each
-with its own attack families, so a model trained on the first days meets new attack
-types later (concept drift) as well as shifted feature distributions (feature drift).
-The train and test splits of the thesis pipeline are pooled and re-split by day; the
-features are the deployed model's 29 columns.
+Frozen (train on 14-16 Feb) and expanding-window protocols. Writes results/exp45_temporal_drift.json.
 
-Two protocols, both with scikit-learn RF and XGBoost (StandardScaler + model, exported
-as in exp5) and, as a third model, the deployed forest trained on CICIDS2017:
-
-  * frozen: train once on 14-16 Feb, test on each later day;
-  * expanding: for each later day d, retrain on every earlier day and test on d.
-
-Per test day (at most --day-rows rows) and model, kept apart:
-
-  1. runtime parity: the float32 traversal vs ONNX Runtime on the day's rows (label
-     flips, largest probability deviation), and the float64 traversal's divergence;
-     for every trained model, the gate's data-free crossing pair, which needs no rows,
-     passes the float32 traversal and fails the float64 one;
-  2. replay power: probability that a 2,000-row confidence-checking replay passes the
-     float64 traversal when the recording comes from the training days vs from the day;
-  3. detection: precision, recall, F1, false-positive rate, and recall on attack types
-     seen in training vs unseen;
-  4. drift: population stability index of each feature against the training days, and
-     the attack rate and share of attacks of unseen types.
-
-    python research/code/experiments/exp45_temporal_drift.py --data2018 $DATA2018
+    python research/code/experiments/extended/exp45_temporal_drift.py --data2018 $DATA2018
 """
 
 import argparse
@@ -44,7 +20,7 @@ from edgeids.models import build_models, export_pipeline
 from edgeids.onnx_forest import load_onnx_forest
 from edgeids.runtime import numpy_probs, ort_probs
 
-REPO = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", ".."))
+REPO = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", "..", ".."))
 sys.path.insert(0, os.path.join(REPO, "src"))
 from onnx_edge_ids.boundary_probe import CROSSING_VARIANTS, build_probes  # noqa: E402
 

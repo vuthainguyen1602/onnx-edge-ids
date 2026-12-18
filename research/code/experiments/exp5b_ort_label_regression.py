@@ -1,18 +1,10 @@
-"""Which ONNX Runtime releases label a stock skl2onnx RandomForest export the way scikit-learn does?
+"""Labels of one skl2onnx RandomForest export under a list of ONNX Runtime releases.
 
-skl2onnx exports a binary RandomForestClassifier as a TreeEnsembleClassifier with
-a single weight column (P(class 1) per leaf, summed over trees) and
-post_transform NONE. ONNX Runtime's label output for that graph is
-``P > 0.5`` in most releases but ``P > 0`` in some, which labels every row with
-any attack vote as an attack. This script runs one exported model through a
-list of ONNX Runtime releases, each installed into its own throwaway venv, and
-records how many rows of the replayed test split change label. It is the
-replay-visible counterpart of the boundary probes: a version regression this
-gross needs no probes to find, and a boundary probe alone would not size it.
+Installs each release into a throwaway venv, replays the test split and counts rows whose label
+differs from P(class 1) > 0.5. Writes results/exp5b_ort_label_regression.json.
 
-Usage:
-    python exp5b_ort_label_regression.py --model results/exp5_models/sklearn_rf.onnx \
-        --data /path/to/test_data.parquet --versions 1.25.1,1.26.0,1.27.0,1.28.0,1.30.0
+    python research/code/experiments/exp5b_ort_label_regression.py --model results/exp5_models/sklearn_rf.onnx \\
+        --data $DATA --versions 1.25.1,1.26.0,1.27.0,1.28.0,1.30.0
 """
 
 import argparse

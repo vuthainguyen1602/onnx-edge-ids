@@ -1,31 +1,12 @@
 #!/usr/bin/env python
-# -*- coding: utf-8 -*-
-"""Boundary-directed probes for the ONNX-vs-NumPy parity gate.
+"""Boundary probes for the release gate, built from the forest alone (no dataset).
 
-Two tree runtimes fed the same row can only disagree at a split whose scaled
-feature value sits within rounding distance of the threshold. Replayed traffic
-almost never lands there, so a replay-based parity check passes even when the
-fallback runtime scales or compares in a different precision. This module
-builds one probe per internal node of the forest, without any dataset:
-
-1. walk from the node to the root and intersect the interval each ancestor
-   split imposes on each feature, then write a value from inside every
-   interval into the row, so the row is routed to that node;
-2. overwrite the node's own split feature with the raw float32 value that the
-   scaler maps onto the threshold, and with its float32 predecessor and
-   successor.
-
-Features the path does not constrain take the scaler offset (scaled value 0).
-Where a path interval is narrower than float32 resolves after inverse scaling,
-the midpoint of step 1 can miss the node; with ``reroute=True`` such a node is
-routed again in the float32 order (a value between its ancestors' crossings),
-and a node that no finite float32 row reaches is reported as unreachable.
-The release gate builds the probes from the ONNX graph itself (``.onnx``), the
-reference runtime's own thresholds, so an exporter that mis-reads the graph
-cannot move the probes with it; a ``.npz`` artifact is also accepted.
-The construction runs in float64 so the row lands where intended; whether a
-runtime then agrees with ONNX Runtime at that boundary is what the gate
-measures.
+For each internal node, a row is routed to the node (each ancestor's interval written into the row,
+unconstrained features at the scaler offset) and the node's own feature is set on the split: the
+crossing pair (the last raw float32 value sent to the true branch and its successor) or the
+three-probe set (on the threshold and one float32 step either side). With reroute=True a node the
+midpoint misses is routed again in float32 order; a node no float32 row reaches is reported.
+Probes are built from the ONNX graph, so an exporter fault cannot move them; a .npz is also accepted.
 """
 
 import json

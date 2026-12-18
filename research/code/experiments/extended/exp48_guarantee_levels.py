@@ -1,28 +1,8 @@
-"""Three levels of what the crossing pair guarantees for a single-node fault: routing, output, label.
+"""Single-node faults followed from routing to output to label on the crossing-pair probes.
 
-Theorem 1 is about routing: for a fault that is single-switch at node v, some crossing-pair
-probe built for v is decided differently at v. Whether the gate then fails depends on two
-further steps, and this measures each on the same faults and the same denominator:
+Writes results/exp48_guarantee_levels.json.
 
-  reached   a probe built for v reaches v (both traversals agree above v, so this is the
-            reference graph's routing);
-  routing   on some probe, the tree holding v ends in a different leaf;
-  output    some probe's probability moves by more than 1e-5 (the gate's check), or, for
-            logistic models, its margin by more than 1e-4;
-  label     some probe's label changes.
-
-A routed difference does not reach the output when both subtrees of v end, for that probe's
-other features, in leaves of equal weight; a changed output does not reach the probability
-when a logistic output saturates; and it changes the label only when it crosses one half.
-
-Faults: twenty single-node threshold faults per model, each moving one node's decision by one
-float32 input just past ONNX Runtime's crossing (graph_faults.past_crossing), on the deployed
-forest and the CICIDS2017 XGBoost model of exp5 (both with a Scaler) and on the two models of
-exp43 (no Scaler). Both sides are the float32 traversal of the graph (onnx_forest), the
-reference graph against the faulty one, on the gate's data-free crossing-pair probes built
-from the reference graph.
-
-    python research/code/experiments/exp48_guarantee_levels.py
+    python research/code/experiments/extended/exp48_guarantee_levels.py
 """
 
 import argparse
@@ -38,7 +18,7 @@ from edgeids.graph_faults import Graph, graph_mutants
 from edgeids.onnx_forest import _go_true, _leaf_of_tree, load_onnx_forest, raw_scores, scale_input
 from edgeids.runtime import probabilities
 
-REPO = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", ".."))
+REPO = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", "..", ".."))
 sys.path.insert(0, os.path.join(REPO, "src"))
 from onnx_edge_ids.boundary_probe import CROSSING_VARIANTS, build_probes  # noqa: E402
 

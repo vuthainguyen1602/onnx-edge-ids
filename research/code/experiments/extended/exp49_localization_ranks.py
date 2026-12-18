@@ -1,26 +1,8 @@
-"""Localization of complex faults, ranked: the data-free probes and Leafparity on the same faults.
+"""Ranked localization of the exp43 faults: probe targets vs Leafparity's findings.
 
-exp33 ranked faults confined to one element; exp43 reported only whether the first finding
-lay in a faulty tree. This ranks every fault of exp43 that touches at most ten elements
-(twenty single-node threshold faults, twenty coupled one-element faults and thirty
-multi-node faults of 2, 5 and 10 elements of mixed kinds, per model) and scores, for each
-check, the list it hands an engineer:
+Writes results/exp49_localization_ranks.json.
 
-  probes      internal nodes ordered by how many failing probes target them (ties broken by
-              node id), and trees ordered by their nodes' failing probes;
-  Leafparity  the (tree, node) and (tree, leaf) elements its findings name, in the order it
-              reports them, and their trees.
-
-For each fault and list: the rank of the first faulty element (top-1, top-3, reciprocal
-rank), the number of listed elements inspected before it (the whole list if none is
-faulty), and, for multi-element faults, the share of faulty elements within the first ten.
-Element level: probes target internal nodes only, so a faulty leaf can be found only at the
-tree level; Leafparity names leaves. Tree level: the same for both.
-
-Probes fail on margins for XGBoost (logistic) and on probabilities for the random forest,
-as in exp43, against the training model. Models and faults are those of exp43.
-
-    .lpvenv/bin/python research/code/experiments/exp49_localization_ranks.py --cicids-train $TRAIN --cicids-test $DATA
+    .lpvenv/bin/python research/code/experiments/extended/exp49_localization_ranks.py --cicids-train $TRAIN --cicids-test $DATA
 """
 
 import argparse
@@ -38,9 +20,9 @@ from edgeids.graph_faults import Graph, graph_mutants
 from edgeids.models import build_models
 from edgeids.runtime import ort_probs
 
-REPO = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", ".."))
+REPO = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", "..", ".."))
 sys.path.insert(0, os.path.join(REPO, "src"))
-sys.path.insert(0, os.path.dirname(__file__))
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from onnx_edge_ids.boundary_probe import CROSSING_VARIANTS, build_probes  # noqa: E402
 from exp43_converter_faults_leafparity import export, margin_graph  # noqa: E402
 

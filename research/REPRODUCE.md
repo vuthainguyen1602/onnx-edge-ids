@@ -6,7 +6,7 @@ The steps go from a bare clone to regenerated result files and a compiled PDF. S
 
 ## The EASE 2027 paper: which scripts back which result
 
-This package serves more than one paper, so it holds more experiments than the EASE 2027 paper reports. The paper's tables and numbers come from the scripts below (all under `research/code/experiments/`, results under `research/code/results/` unless marked `results_jetson/`). Every other script backs material outside this paper (the board pipeline in depth, fault localization, gradual and temporal drift, extended split modes, compiled Treelite) or is an earlier version of a listed one (`exp30` → `exp37` and `exp59`; `exp52` → `exp58`; `exp2c` → `exp11b`; `exp33` → `exp49`); they still run, but no number in this paper depends on them.
+This package serves more than one paper. The EASE 2027 paper's tables and numbers come from the scripts below, all directly under `research/code/experiments/` (results under `research/code/results/` unless marked `results_jetson/`). `research/code/experiments/extended/` holds the scripts no number in this paper depends on: material for a longer version (fault localization, gradual and temporal drift, extended split modes, compiled Treelite, GPU providers) and earlier versions of listed scripts (`exp2c` → `exp11b`, `exp33` → `exp49`, `exp52` → `exp58`). They still run and write to the same results folder.
 
 | Paper item | Scripts | Result files |
 |---|---|---|
@@ -162,7 +162,7 @@ TRAIN=/path/to/data/train_data.parquet
 DATA2018=/path/to/data_2018/test_data.parquet
 
 python research/code/experiments/exp1_lockstep_benchmark.py --data $DATA
-python research/code/experiments/exp1b_whole_forest_lockstep.py --data $DATA
+python research/code/experiments/extended/exp1b_whole_forest_lockstep.py --data $DATA
 python research/code/experiments/exp2_boundary_parity.py    --data $DATA
 python research/code/experiments/exp2b_probe_ablation.py    --data $DATA        # reads exp2's JSON for the density ratios
 python research/code/experiments/exp3_exact_early_exit.py   --data $DATA        # needs Step 4
@@ -180,7 +180,7 @@ python research/code/experiments/exp5_seeds_summary.py                          
 python research/code/experiments/exp12_hgb_threshold_rounding.py                # no dataset; rerun after installing skl2onnx main to see the fix
 python research/code/experiments/exp12b_cicids_hgb_frontend.py --train $TRAIN --test $DATA
 python research/code/experiments/exp14_fleet_divergence.py --data $DATA         # fleet divergence on real attack flows
-python research/code/experiments/exp15_converter_sweep.py --train $TRAIN --test $DATA --out research/code/results/exp15_converter_sweep_released.json
+python research/code/experiments/extended/exp15_converter_sweep.py --train $TRAIN --test $DATA --out research/code/results/exp15_converter_sweep_released.json
 python research/code/experiments/exp11b_fault_confidence_gate.py --data $DATA   # the six faults against a gate that also checks confidences
 
 UNSW=/path/to/unsw_nb15     # UNSW_NB15_training-set.csv (175,341 rows) and UNSW_NB15_testing-set.csv (82,332 rows)
@@ -188,7 +188,7 @@ python research/code/experiments/exp10_cross_dataset.py --name UNSW-NB15 \
     --train $UNSW/UNSW_NB15_training-set.csv --test $UNSW/UNSW_NB15_testing-set.csv --label-col label
 TON=/path/to/ton_iot/Train_Test_Network_dataset   # train_test_network.csv (211,043 rows); no test file, so a stratified 70/30 split
 python research/code/experiments/exp10_cross_dataset.py --name ToN-IoT --train $TON/train_test_network.csv --label-col label
-python research/code/experiments/exp10_table.py                                 # LaTeX rows from exp10's JSON
+python research/code/experiments/extended/exp10_table.py                                 # LaTeX rows from exp10's JSON
 for s in 1 2 3 4; do                                                        # four more training seeds per dataset
   python research/code/experiments/exp10_cross_dataset.py --name UNSW-NB15 --train $UNSW/UNSW_NB15_training-set.csv \
       --test $UNSW/UNSW_NB15_testing-set.csv --label-col label --seed $s \
@@ -220,35 +220,35 @@ python research/code/experiments/exp19_datafree_probes.py --probe-set crossing -
 # treelite in its own venv, e.g. .tlvenv/ (plus the numpy/onnxruntime/scikit-learn versions above)
 .tlvenv/bin/python research/code/experiments/exp22_treelite_runtime.py --cicids $DATA --unsw $UNSW --ton-iot $TON/train_test_network.csv
 # lockstep block-budget ablation; --export-npy writes the 20,000 rows so a board without pandas can run the same rows
-python research/code/experiments/exp23_lockstep_block_ablation.py --data $DATA
-python research/code/experiments/exp23_lockstep_block_ablation.py --data $DATA --export-npy rows20k.npy   # then on the board: --npy rows20k.npy
+python research/code/experiments/extended/exp23_lockstep_block_ablation.py --data $DATA
+python research/code/experiments/extended/exp23_lockstep_block_ablation.py --data $DATA --export-npy rows20k.npy   # then on the board: --npy rows20k.npy
 # do the three probes straddle the threshold after float32 scaling? plus a two-probe set on the exact float32
 # crossing (bisection), both through the data-free gate on all 13 models; needs no data (~6 min on an M3)
 python research/code/experiments/exp24_probe_straddle.py
 # exporter faults injected into the .npz of two models, against every gate (~20 min on an M3)
 python research/code/experiments/exp25_exporter_mutations.py --data $DATA
-python research/code/experiments/exp25_table.py                               # LaTeX rows of the fault table
+python research/code/experiments/extended/exp25_table.py                               # LaTeX rows of the fault table
 # exact early exit on the twelve trained models
 python research/code/experiments/exp26_early_exit_all_models.py --cicids $DATA --unsw $UNSW --ton-iot $TON/train_test_network.csv
 # shipped exporter, engine and gate on all thirteen models (structure, probes, reach)
-python research/code/experiments/exp28_shipped_toolkit_all_models.py
+python research/code/experiments/extended/exp28_shipped_toolkit_all_models.py
 # fault localization: the gate's two levels on the fourteen exporter faults and the six arithmetic faults
-python research/code/experiments/exp29_fault_localization.py
-python research/code/experiments/exp29_table.py                               # LaTeX rows of the localization table
+python research/code/experiments/extended/exp29_fault_localization.py
+python research/code/experiments/extended/exp29_table.py                               # LaTeX rows of the localization table
 # probe completeness: exact per-node disagreement sets of six arithmetic faults on the 13 models (seconds; no data)
 python research/code/experiments/exp31_probe_completeness.py
-python research/code/experiments/exp31_table.py                               # LaTeX rows of the completeness table
+python research/code/experiments/extended/exp31_table.py                               # LaTeX rows of the completeness table
 # probes vs. replay, uniform, boundary and coverage-guided fuzzing on the same faults and budgets (~4 h on an M3)
 python research/code/experiments/exp30_testing_baselines.py --data $DATA
-python research/code/experiments/exp30_table.py                               # LaTeX rows of the baselines table
+python research/code/experiments/extended/exp30_table.py                               # LaTeX rows of the baselines table
 # cost of the shipped gate's probe check on the 13 models, crossing pair vs. three-probe set (~10 min)
 python research/code/experiments/exp32_gate_timing.py
 # ranked localization (top-1, top-3, MRR) over exporter and single-node faults, crossing pair (~5 min)
-python research/code/experiments/exp33_localization_ranking.py
+python research/code/experiments/extended/exp33_localization_ranking.py
 # gradual shift: windows mixing CICIDS2017 and CSE-CIC-IDS2018 in steps from 0 to 100% (~5 min)
-python research/code/experiments/exp34_gradual_drift.py --in-dist $DATA --shifted $DATA2018
+python research/code/experiments/extended/exp34_gradual_drift.py --in-dist $DATA --shifted $DATA2018
 # Treelite compiled to C (TL2cgen, needs a C compiler) against ONNX Runtime on the data-free probes; in .tlvenv/ plus `pip install tl2cgen`
-.tlvenv/bin/python research/code/experiments/exp35_treelite_compiled.py
+.tlvenv/bin/python research/code/experiments/extended/exp35_treelite_compiled.py
 # replay gate: 1,000 repeated 2,000-row draws (uniform, stratified proportional and balanced) and a
 # confidence-tolerance sweep 1e-7..1e-2 on all 13 models, runtime parity (~5 min)
 python research/code/experiments/exp36_replay_sampling.py --cicids $DATA --unsw $UNSW --ton-iot $TON/train_test_network.csv
@@ -269,7 +269,7 @@ for py in /path/to/ort1.26.0/bin/python /path/to/ort1.27.0/bin/python venv/bin/p
   PYTHONPATH=research/code $py research/code/experiments/exp41_ort_release_gate.py --cicids $DATA --unsw $UNSW --ton-iot $TON/train_test_network.csv
 done
 # crossing-pair edge cases as the shipped gate reports them: unreached nodes, nodes without a float32 crossing (seconds; no data)
-python research/code/experiments/exp52_reach_and_crossing.py
+python research/code/experiments/extended/exp52_reach_and_crossing.py
 # tie band: how many genuine float64 label flips a band of width eps would excuse, eps = 0 to 1e-2 (~3 min; needs the exp5 and exp10 models, no dataset)
 python research/code/experiments/exp54_tie_band_tradeoff.py
 # gate cost on larger synthetic random forests: 1,000 trees, depth 25, 1,000 features (~45 min, ~3 GB RAM; no data)
@@ -301,7 +301,7 @@ PYTHONPATH=research/code .lpvenv/bin/python research/code/experiments/exp43_conv
 python research/code/experiments/exp44_fault_benchmark.py
 # temporal evaluation on CSE-CIC-IDS2018: pooled thesis splits re-split by day; frozen (train 14-16 Feb) and expanding-window
 # RF and XGBoost plus the deployed forest; runtime parity, data-free gate, replay power, detection and feature drift per day (~1 h)
-python research/code/experiments/exp45_temporal_drift.py --data2018 "$(dirname $DATA2018)"   # the directory holding train_data.parquet and test_data.parquet
+python research/code/experiments/extended/exp45_temporal_drift.py --data2018 "$(dirname $DATA2018)"   # the directory holding train_data.parquet and test_data.parquet
 # batch-size sweep ON a Jetson board (Jetson #2, 25 W): latency p50/p99, rows/s, CPU cores, backend memory and idle-subtracted
 # energy per row for ONNX Runtime, the lockstep and the per-tree NumPy engines at batches 1-2,000, plus the gate's cost on the
 # board (~40 min). Copy src/, artifacts/, research/code/edgeids/ and this script to the board, and a venv with numpy 2.2.6,
@@ -318,11 +318,11 @@ PYTHONPATH=research/code .e3venv/bin/python research/code/experiments/exp47_conv
 PYTHONPATH=research/code .lpvenv/bin/python research/code/experiments/exp47_converter_releases.py evaluate --cicids-test $DATA   # ~15 min
 python research/code/experiments/exp44_fault_benchmark.py   # rerun to fold exp47 into the benchmark
 # three levels of the crossing pair's guarantee (routing, output, label) on 80 single-node faults (needs the exp5 and exp43 models)
-python research/code/experiments/exp48_guarantee_levels.py
+python research/code/experiments/extended/exp48_guarantee_levels.py
 # localization of complex faults, ranked (top-1/top-3/MRR, entries inspected), probes vs Leafparity on the exp43 faults (~2 h)
-PYTHONPATH=research/code .lpvenv/bin/python research/code/experiments/exp49_localization_ranks.py --cicids-train $TRAIN --cicids-test $DATA
+PYTHONPATH=research/code .lpvenv/bin/python research/code/experiments/extended/exp49_localization_ranks.py --cicids-train $TRAIN --cicids-test $DATA
 # extended probes for equality, categorical and missing-value splits (edgeids/probes_ext.py); --fixed-python is exp47's .e3venv
-PYTHONPATH=research/code .lpvenv/bin/python research/code/experiments/exp50_split_modes.py --cicids-train $TRAIN --cicids-test $DATA \
+PYTHONPATH=research/code .lpvenv/bin/python research/code/experiments/extended/exp50_split_modes.py --cicids-train $TRAIN --cicids-test $DATA \
     --unsw $UNSW --fixed-python .e3venv/bin/python
 # margins as the comparison, contiguous 2,000-row replay windows and probe saturation on the thirteen models (exp51):
 # stage the models, probes and framework outputs on the Mac, run the runtimes on Jetson #2, analyse on the Mac.
@@ -490,9 +490,9 @@ Paths are relative to `research/code/`.
 | Exact early exit on the twelve trained models | `results/exp26_early_exit_all_models.json` |
 | Cross-architecture ties: both runtimes on M3, x86-64 and Jetson | `results/exp27_cross_arch_ties.json` |
 | Shipped exporter and engine on all thirteen models; reach and pair coverage | `results/exp28_shipped_toolkit_all_models.json` |
-| Fault localization from failing probes (probe targets; first divergence artifact vs. graph; `tab:localize`) | `results/exp29_fault_localization.json` (rows printed by `experiments/exp29_table.py`) |
-| Probe completeness: per-node disagreement sets, three-probe set vs. crossing pair (`tab:completeness`) | `results/exp31_probe_completeness.json` (rows printed by `experiments/exp31_table.py`) |
-| Probes against testing baselines, including engine-code mutants and single-node faults (`tab:baselines`) | `results/exp30_testing_baselines.json` (rows printed by `experiments/exp30_table.py`) |
+| Fault localization from failing probes (probe targets; first divergence artifact vs. graph; `tab:localize`) | `results/exp29_fault_localization.json` (rows printed by `experiments/extended/exp29_table.py`) |
+| Probe completeness: per-node disagreement sets, three-probe set vs. crossing pair (`tab:completeness`) | `results/exp31_probe_completeness.json` (rows printed by `experiments/extended/exp31_table.py`) |
+| Probes against testing baselines, including engine-code mutants and single-node faults (`tab:baselines`) | `results/exp30_testing_baselines.json` (rows printed by `experiments/extended/exp30_table.py`) |
 | Shipped gate's probe-check cost on the 13 models, crossing pair vs. three-probe set (operational recommendation) | `results/exp32_gate_timing.json` |
 | Ranked localization: top-1, top-3 and MRR over 48 single-element faults | `results/exp33_localization_ranking.json` |
 | Gradual shift: detection, serving parity and undecided-rate alarm on mixtures of the two splits | `results/exp34_gradual_drift.json` |

@@ -1,15 +1,10 @@
-"""Where does a float32 traversal still disagree with ONNX Runtime?
+"""Float32 probe flips against ONNX Runtime: routing differences or summation ties?
 
-exp5 over five training seeds finds a handful of float32 probe flips on the
-scikit-learn RandomForest export (none on replay, none on the other forests).
-This script rebuilds those probes and reports, for every flipped one, ONNX
-Runtime's P(attack) and the float32 traversal's summed score. If both sit
-within summation error of 0.5 the flip is a tie broken by the order in which
-200 leaf weights are added, not a routing difference.
+For every flipped probe, reports ONNX Runtime's P(attack) and the float32 traversal's summed score.
+Writes results/exp5c_float32_ties.json (or --out).
 
-    python exp5c_float32_ties.py --test $DATA --model sklearn_rf \
-        --run 2:/tmp/exp5_models_seed2 --run 3:/tmp/exp5_models_seed3 --run 4:/tmp/exp5_models_seed4
-    python exp5c_float32_ties.py --unsw $UNSW --run 2:/tmp/exp10_models_seed2/unsw_nb15 \
+    python research/code/experiments/exp5c_float32_ties.py --test $DATA --model sklearn_rf --run 4:/tmp/exp5_models_seed4
+    python research/code/experiments/exp5c_float32_ties.py --unsw $UNSW --run 2:/tmp/exp10_models_seed2/unsw_nb15 \\
         --out results/exp10c_float32_ties_unsw.json
 """
 

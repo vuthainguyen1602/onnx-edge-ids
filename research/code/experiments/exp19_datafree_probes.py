@@ -1,25 +1,11 @@
-"""Data-free boundary probes, with the gate's confidence check, on every model of exp16/exp17.
+"""Data-free probes with the gate's confidence check on the thirteen models, all internal nodes.
 
-exp11b showed that on the deployed forest the release gate's data-free probe
-set (three probes per internal node, every unconstrained feature at the scaler
-offset) catches every injected fault, on confidence rather than on labels.
-Tables 4/5 build their probes from test-split rows instead. This builds the
-data-free set for all thirteen models, over ALL internal nodes (no sampling, as
-the gate does), and reports per model:
+Per model: probe cost and reach, runtime parity (float32/float64 traversal vs ONNX Runtime) and, with
+--converter, converter parity. --probe-set crossing uses the gate's default crossing pair.
+Writes results/exp19_datafree_probes.json (or exp19_datafree_probes_crossing.json).
 
-  * cost: internal nodes, probes, the share reaching their node, and the time
-    to build the probes and to run them through ONNX Runtime and the float32
-    traversal (the gate's two backends) on this machine;
-  * runtime parity: float32 and float64 traversal vs ONNX Runtime;
-  * converter parity (with --converter): the training framework, retrained as
-    exp17 retrains it, vs ONNX Runtime on the same probes;
-
-each as label flips, rows whose probability deviates by more than 1e-5, and
-whether the gate (labels + confidences) fails.
-
---probe-set crossing builds the gate's default set instead: two probes per node
-on the exact float32 crossing (the construction of exp24), on the same
-data-free rows; results go to exp19_datafree_probes_crossing.json by default.
+    python research/code/experiments/exp19_datafree_probes.py --converter --cicids-train $TRAIN --cicids-test $DATA \\
+        --unsw $UNSW --ton-iot $TON/train_test_network.csv
 """
 
 import argparse

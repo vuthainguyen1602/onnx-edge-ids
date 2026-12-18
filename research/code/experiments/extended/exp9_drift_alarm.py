@@ -1,24 +1,9 @@
-"""Can the early-exit undecided rate serve as a label-free drift alarm?
+"""The early-exit undecided rate as a label-free drift alarm.
 
-exp4 observed that the share of flows the exact early-exit rule cannot settle at
-its first check rises from 4.8% in distribution to 28.2% on shifted traffic (0.7%
-to 68.1% on gate-forwarded flows). This experiment turns the observation into a
-calibrated test:
+Calibrates a threshold on in-distribution windows of W flows, then reports false alarms on held-out
+windows and detections on shifted windows. Writes results/exp9_drift_alarm.json.
 
-1. compute the per-flow "undecided at the first check" flag on both test splits
-   with the deployed schedule (first check after 104 trees, then every 8);
-2. cut each split into windows of W flows and take the undecided rate per window;
-3. calibrate an alarm threshold on the first half of the in-distribution windows
-   (their maximum rate, plus the same rule with a mean + 6 sd variant);
-4. report the false-alarm rate on the held-out in-distribution windows and the
-   detection rate on the shifted windows.
-
-The test splits carry no timestamps, but their row order follows the source
-captures' label phases (runs of a few dozen rows of one label), so a window of W
-consecutive rows is a traffic segment with its own attack mix (2% to 22% attacks
-per 10,000-row window in 2017), not a uniform random draw. That mix variation is
-what the in-distribution spread measures and what a threshold has to absorb. The
-windows are still not timed traffic, and the calibration covers one shift.
+    python research/code/experiments/extended/exp9_drift_alarm.py --in-dist $DATA --shifted $DATA2018
 """
 
 import argparse

@@ -1,23 +1,9 @@
-"""Coverage and yield of the input generators of exp30, at the same budget.
+"""Node, branch and crossing coverage of the exp30 generators at the same budget.
 
-exp30 counts which faults each generator detects. This measures, for the same
-six generators (replay, uniform random, unrouted boundary fuzzing,
-coverage-guided fuzzing, the three-probe set and the crossing pair), what they
-exercise and what they find on the two CICIDS2017 models of exp30, at the
-model's three-probe count (the crossing pair has two probes per node and uses
-two thirds of it):
+Also float64 flips and deviations found, generation time and single-node faults detected.
+Writes results/exp37_generator_coverage.json.
 
-  * node coverage: share of internal nodes whose comparison some input evaluates
-    (float32 scaling and the node's own comparison, as ONNX Runtime does);
-  * branch coverage: share of internal nodes at which inputs take both branches;
-  * crossing coverage: share of internal nodes evaluated on both values of the
-    node's exact float32 crossing (the last raw float32 sent to the true branch
-    and its successor), the inputs that decide any single-switch fault there;
-  * float64 traversal vs ONNX Runtime: label flips and inputs whose probability
-    deviates by more than 1e-5; float32 traversal: largest deviation;
-  * generation time, and single-node faults detected (copied from exp30).
-
-    python exp37_generator_coverage.py --data $DATA
+    python research/code/experiments/exp37_generator_coverage.py --data $DATA
 """
 
 import argparse

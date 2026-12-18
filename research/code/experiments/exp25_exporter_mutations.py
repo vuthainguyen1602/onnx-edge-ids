@@ -1,31 +1,10 @@
-"""Which gate catches an exporter that mis-reads the ONNX graph?
+"""Exporter mutants in the NumPy artifact, against the structure check, replay and probes.
 
-The shipped gate compares ONNX Runtime with the NumPy engine serving the
-exported ``.npz``. Probes built from that same ``.npz`` would move with an
-exporter bug that moves a threshold, so the gate builds them from the graph.
-This injects exporter mutants into the ``.npz`` of two CICIDS2017 models (the
-deployed forest, BRANCH_LEQ with two score columns, and XGBoost, BRANCH_LT with
-one logistic column and a base value) and runs every gate on each:
+Mutants: thr_all_up, thr_one_up, feature_swap, offset_one_up, scale_fp16, leaf_tree0, and for
+XGBoost mode_dropped and base_dropped; on the deployed forest and the CICIDS2017 XGBoost model.
+Writes results/exp25_exporter_mutations.json.
 
-  * structure: the gate's float32 comparison of the ``.npz`` against the graph;
-  * replay: probability that a 2,000-row replay of the test split passes,
-    comparing labels only or also confidences at 1e-5;
-  * probes built from the ``.npz`` (the old gate) and from the ONNX graph (the
-    new gate), and the two exact-crossing probes per node built from the graph
-    (the gate's --probe-set both): label flips and probes over 1e-5 against
-    ONNX Runtime.
-
-Mutants (one exporter defect each):
-  thr_all_up        every threshold one float32 step up (a rounding-direction bug)
-  thr_one_up        a single threshold one float32 step up
-  feature_swap      two split-feature ids exchanged (a column-order bug)
-  offset_one_up     one scaler offset one float32 step up
-  scale_fp16        scaler scale rounded through float16 (a precision bug)
-  leaf_tree0        tree 0's leaf weights negated / class columns swapped
-  mode_dropped      BRANCH_LT written as BRANCH_LEQ (XGBoost only)
-  base_dropped      base value dropped (XGBoost only)
-
-    python exp25_exporter_mutations.py --data $DATA
+    python research/code/experiments/exp25_exporter_mutations.py --data $DATA
 """
 
 import argparse

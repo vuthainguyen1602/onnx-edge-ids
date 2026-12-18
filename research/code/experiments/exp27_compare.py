@@ -1,14 +1,8 @@
-"""Compare exp27 runs pairwise: label flips, probability differences, ties.
+"""Compare exp27 runs pairwise: label flips, largest probability difference, ties within 1e-6 of one half.
 
-A run is a tag: m3, x86, jetson (ONNX Runtime) or m3_numpy, x86_numpy,
-jetson_numpy (the shipped NumPy engine). For every probe set of a pair
-REF:OTHER: rows whose label differs, the
-largest probability difference, and how many probes are ties in the reference
-(P(class 1) within 1e-6 of one half), where a different summation order can
-flip a label without any routing difference.
+Writes results/exp27_cross_arch_ties.json.
 
-    python exp27_compare.py --dir DIR --pair m3:x86 --pair m3:jetson --pair m3_numpy:x86_numpy \
-        --pair m3_numpy:jetson_numpy --pair m3:m3_numpy --pair jetson:jetson_numpy
+    python research/code/experiments/exp27_compare.py --dir DIR --pair m3:x86 --pair m3:jetson --pair m3:m3_numpy
 """
 
 import argparse

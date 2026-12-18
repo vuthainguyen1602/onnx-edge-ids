@@ -1,37 +1,19 @@
 #!/usr/bin/env python
-"""
-Validate that the NumPy serving artifact reproduces the ONNX artifact.
+"""Release gate: check that the NumPy serving artifact reproduces the ONNX graph.
 
-Three checks, each failing the release (non-zero exit) on any difference:
+Three checks; any difference fails the release (non-zero exit):
 
-0. Structure: the NumPy artifact must hold the ONNX graph's tree layout,
-   split features, thresholds, split modes, leaf weights, scaler and base
-   values, compared at float32. This catches an exporter that mis-reads the
-   graph before any arithmetic is compared.
-1. Replay: both backends run over the same flow records (a CSV, or synthetic
-   rows); labels must agree and confidences must stay within a tolerance.
-2. Boundary probes (default on): rows routed to every internal node of the
-   forest, built from the ONNX graph itself (the reference runtime's own
-   thresholds, so an exporter bug cannot move the probes with it). By default
-   two per node, on the exact float32 crossing of the split: the last raw value
-   ONNX Runtime's float32 scaler sends to the true branch and its successor.
-   That pair catches, at every node it reaches, any fault whose decision at the
-   node is a monotone threshold on the node's own feature (float64 arithmetic,
-   a reordered scaler, rounded thresholds, an exchanged < and <=), which the
-   three-probe placement (on the threshold and one float32 step either side,
-   --probe-set three) does not guarantee where the scale is below one.
-   Replayed traffic almost never sits on a threshold, which is the only place
-   two tree runtimes can route a row differently, so a replay check catches
-   such a fault only by luck.
+1. Structure: the artifact holds the graph's trees, thresholds, split modes, leaf weights, scaler and
+   base values, compared at float32.
+2. Replay: both runtimes on the same flow records (a CSV, or random rows); labels must agree and
+   confidences stay within --max-confidence-delta.
+3. Boundary probes, built from the ONNX graph: by default the crossing pair at every internal node
+   (the last raw value ONNX Runtime sends to the true branch and its float32 successor);
+   --probe-set three or both for the other placements.
 
-Usage:
-    python scripts/validate_parity.py \
-        --onnx  artifacts/ids_rf.onnx \
-        --numpy artifacts/ids_rf_numpy.npz \
-        --features artifacts/feature_columns.json \
-        --csv data/replay_cicids2017.csv --rows 2000
-
-    python scripts/validate_parity.py --no-boundary-probes   # replay check only
+    python scripts/validate_parity.py --rows 2000
+    python scripts/validate_parity.py --onnx artifacts/ids_rf.onnx --numpy artifacts/ids_rf_numpy.npz \\
+        --csv data/replay_cicids2017.csv --report-json report.json
 """
 
 import argparse

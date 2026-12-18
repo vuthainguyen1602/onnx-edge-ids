@@ -1,12 +1,8 @@
 #!/usr/bin/env python
-# -*- coding: utf-8 -*-
 """Label comparison for the release gate, with exact score ties set apart.
 
-Routing is fixed by IEEE 754, but the label of a row whose class scores tie
-depends on the order in which leaf weights are summed, and ONNX Runtime's
-order changes with its intra-op thread count. A label difference where both
-runtimes put P(class 1) within ``band`` of one half is therefore
-indeterminate, not evidence of a fault; every other label difference is.
+A label difference where both runtimes put P(class 1) within the tie band of one half depends only
+on summation order, so it is reported as indeterminate; every other difference fails.
 """
 
 import numpy as np

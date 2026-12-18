@@ -1,15 +1,6 @@
-"""Summarise an exp6_gate_node_run.sh directory into exp6_gate_node.json.
+"""Summarize an exp6_gate_node_run.sh directory: throughput, p95, RSS and board power of the gate node.
 
-Active window: from the first to the last monitor sample at which the gate's
-logged batch count grew. Idle window: the samples before the first batch.
-Throughput and p95 are inference-only (the gate's own per-batch timer), as in
-the engine table; RSS is the gate process's VmRSS; power is tegrastats VDD_IN
-(total board input), not idle-subtracted.
-
-    python research/code/experiments/exp6_gate_node_summary.py research/code/results_jetson/exp6_gate_node
-    python research/code/experiments/exp6_gate_node_summary.py <run-dir> research/code/results_jetson/exp6_gate_node_zeromq.json
-
-The JSON goes next to the run directory unless a second argument names it.
+    python research/code/experiments/exp6_gate_node_summary.py <run-dir> [out.json]
 """
 
 import csv

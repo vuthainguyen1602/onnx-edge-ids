@@ -1,10 +1,10 @@
-"""Boundary-directed parity test: probe every split threshold instead of replaying random rows.
+"""Boundary probes vs random replay: label flips of the NumPy traversals against ONNX Runtime.
 
-For each internal node (feature f, threshold t) build a row that satisfies the
-root-to-node path, then set feature f to the raw value that lands on t after
-scaling, and to its float32 neighbours. Random replay almost never produces such
-rows, so it cannot see two runtimes disagreeing about which side of a split a
-value is on.
+For each internal node, a row routed to the node gets the node's feature on the threshold and one
+float32 step either side (three probes). Compares float32 and float64 traversals with ONNX Runtime
+on the probes and on the replayed test split. Writes results/exp2_boundary_parity.json.
+
+    python research/code/experiments/exp2_boundary_parity.py --data $DATA
 """
 
 import argparse

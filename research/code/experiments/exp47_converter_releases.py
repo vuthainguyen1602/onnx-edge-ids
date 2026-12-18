@@ -1,36 +1,14 @@
-"""Real converter defects in the latest converter releases, and which checks catch them.
+"""Four real converter defects, released vs fixed converter, against Leafparity, probes and replay.
 
-exp43 wrote synthetic faults into graphs. These four defects are real: each was reported
-upstream, changes the converted model's output, and is fixed on the converter's main
-branch but in no release as of November 2026 (onnxmltools 1.16.0 and skl2onnx 1.20.0 are
-the latest):
+lgbm_threshold (onnxmltools PR 810), lgbm_zero (PR 814), xgb_dart (PR 813), hgb_threshold
+(skl2onnx PR 1227). Writes results/exp47_converter_releases.json. Three steps, convert once per build:
 
-  lgbm_threshold   onnxmltools PR 810 (issue 806): LightGBM float64 thresholds are rounded
-                   to the nearest float32, so the input equal to float32(t) > t takes the
-                   other branch; a single-switch fault.
-  lgbm_zero        onnxmltools PR 814: with zero_as_missing=True LightGBM sends 0 to the
-                   split's default child; the converter compares it with the threshold.
-                   Not single-switch: the decision changes at 0 and at the threshold.
-  xgb_dart         onnxmltools PR 813: the converter ignores DART tree weights; every
-                   tree's leaves are off by a factor (a leaf-weight fault).
-  hgb_threshold    skl2onnx PR 1227: HistGradientBoosting thresholds rounded to the nearest
-                   float32 (single-switch); Leafparity does not support HistGradientBoosting.
+    .lpvenv/bin/python research/code/experiments/exp47_converter_releases.py train --cicids-train $TRAIN --cicids-test $DATA
+    .e3venv/bin/python research/code/experiments/exp47_converter_releases.py convert --tag released
+    .e3venv/bin/python research/code/experiments/exp47_converter_releases.py convert --tag fixed
+    .lpvenv/bin/python research/code/experiments/exp47_converter_releases.py evaluate --cicids-test $DATA
 
-Models are trained once on CICIDS2017 without a scaler (as exp43) and pickled; each is
-converted by the released converter and by the fixed one (for lgbm_zero also by the build
-right after PR 810, to separate the two LightGBM defects). Every graph is checked against
-the training model: Leafparity, the data-free crossing pair (probabilities and margins),
-and a 2,000-row replay of the test split (probabilities and margins).
-
-Three steps, the convert step once per converter build:
-
-    .lpvenv/bin/python exp47_converter_releases.py train --cicids-train $TRAIN --cicids-test $DATA
-    .e3venv/bin/python exp47_converter_releases.py convert --tag released          # onnxmltools 1.16.0, skl2onnx 1.20.0
-    .e3venv/bin/pip install --no-deps --force-reinstall git+https://github.com/onnx/onnxmltools@edef44c56a     # right after PR 810
-    .e3venv/bin/python exp47_converter_releases.py convert --tag after810 --models lgbm_zero
-    .e3venv/bin/pip install --no-deps --force-reinstall git+https://github.com/onnx/onnxmltools@b9f9169bfb git+https://github.com/onnx/sklearn-onnx@360404cc56
-    .e3venv/bin/python exp47_converter_releases.py convert --tag fixed
-    .lpvenv/bin/python exp47_converter_releases.py evaluate --cicids-test $DATA
+REPRODUCE.md gives the converter commits to install between the convert steps.
 """
 
 import argparse

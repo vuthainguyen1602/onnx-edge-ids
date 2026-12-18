@@ -1,14 +1,8 @@
-"""Edge cases of the crossing pair on all thirteen models, as the shipped gate reports them.
+"""Crossing-pair edge cases on the thirteen models: nodes without a crossing and unreached nodes.
 
-For each graph, with the gate's default crossing-pair probes built from the graph:
+Writes results/exp52_reach_and_crossing.json.
 
-  * nodes with a non-positive scale, and nodes whose float32 decision is the same for
-    every finite input (no crossing exists: {r : A(r)} is empty or every float32), where
-    the gate falls back to float32(x*) and the completeness theorem does not apply;
-  * nodes that none of their probes reaches under float32, and how many of those have
-    their (feature, threshold) pair exercised at a reached node.
-
-    python exp52_reach_and_crossing.py
+    python research/code/experiments/extended/exp52_reach_and_crossing.py
 """
 
 import json
@@ -20,7 +14,7 @@ import numpy as np
 from edgeids.data import ARTIFACTS, RESULTS
 from edgeids.models import MODEL_KEYS
 
-REPO = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", ".."))
+REPO = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", "..", ".."))
 sys.path.insert(0, os.path.join(REPO, "src"))
 from onnx_edge_ids.boundary_probe import (  # noqa: E402
     CROSSING_VARIANTS, _goes_true, build_probes, load_forest_arrays, reach_report)

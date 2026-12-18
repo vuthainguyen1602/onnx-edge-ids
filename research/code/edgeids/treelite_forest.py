@@ -1,11 +1,6 @@
 """Build a Treelite model from the node table of an ONNX TreeEnsemble graph.
 
-Treelite does not read ONNX. To make it a third runtime of the *same* exported
-graph (not of the training framework's model), this rebuilds every tree from
-the arrays edgeids.onnx_forest reads out of the graph: split feature,
-threshold, comparison mode, children, and per-leaf target weights. Treelite then
-traverses and sums; the graph's Scaler and post-transform stay outside it, as
-they would in any runtime without an ONNX front end.
+Treelite then serves the same exported graph; the Scaler and post-transform are applied outside it.
 """
 
 import numpy as np

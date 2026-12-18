@@ -1,17 +1,8 @@
-"""Treelite compiled to C (TL2cgen) as a further runtime of the same ONNX graphs.
+"""Treelite compiled to C (TL2cgen) against ONNX Runtime on the data-free probes of the thirteen graphs.
 
-exp22 ran Treelite's interpreter (GTIL). A compiled runtime is a different code
-path: TL2cgen emits C for the forest, which the compiler may optimise and which
-sums the trees in its own order. This builds the float32 Treelite model of each
-of the thirteen graphs (edgeids.treelite_forest, as exp22), compiles it with
-the system C compiler (TL2cgen 1.0, clang -O2 by default), applies the graph's
-Scaler in float32, and compares the compiled runtime with ONNX Runtime on the
-gate's data-free probes, both the crossing pair (the gate's default) and the
-three-probe set: label differences, probabilities over 1e-5, the largest
-probability difference, and label differences at a tie (both within 1e-6 of
-one half). It also compares compiled and interpreted Treelite.
+Writes results/exp35_treelite_compiled.json.
 
-    .tlvenv/bin/python exp35_treelite_compiled.py
+    .tlvenv/bin/python research/code/experiments/extended/exp35_treelite_compiled.py
 """
 
 import json
@@ -28,7 +19,7 @@ from edgeids.onnx_forest import load_onnx_forest
 from edgeids.runtime import ort_probs, probabilities
 from edgeids.treelite_forest import to_treelite, treelite_scores
 
-REPO = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", ".."))
+REPO = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", "..", ".."))
 sys.path.insert(0, os.path.join(REPO, "src"))
 from onnx_edge_ids.boundary_probe import CROSSING_VARIANTS, VARIANTS, build_probes  # noqa: E402
 

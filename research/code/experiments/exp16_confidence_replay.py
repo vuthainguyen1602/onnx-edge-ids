@@ -1,25 +1,10 @@
-"""Replay with the gate's confidence check, on every forest of exp5 and exp10.
+"""Replay with the gate's confidence check on the thirteen models: runtime parity.
 
-exp5 and exp10 count label flips of a float64 traversal against ONNX Runtime on
-the replayed test split, and turn that into the chance a 2,000-row replay gate
-passes it. The shipped gate (scripts/validate_parity.py) also fails when any
-probability differs by more than a tolerance (1e-5). exp11b showed that on the
-deployed forest this confidence check alone catches every injected fault by
-replay. This asks the same of the twelve trained forests and of the deployed one:
+Per model: the float32 traversal's largest deviation from ONNX Runtime, and for the float64 traversal
+the label flips, rows over each tolerance and the chance a 2,000-row replay passes.
+Writes results/exp16_confidence_replay.json.
 
-  * float32 traversal: the largest probability deviation from ONNX Runtime on
-    replay, i.e. whether a 1e-5 tolerance is usable at all for that model
-    (a correct runtime must stay below it);
-  * float64 traversal: label flips, rows beyond the tolerance, and the chance
-    that a 2,000-row replay trips neither check, at 1e-5 and at looser
-    tolerances a deployment might need.
-
-Deviation is the largest absolute difference over the probability row, which
-for a binary model equals the difference in the predicted class's confidence
-whenever the labels agree. Models are read from their saved ONNX files; the
-test splits are rebuilt exactly as exp5/exp10 build them. The training
-frameworks are not involved (their pipelines are not saved), so this covers
-runtime parity, not converter parity.
+    python research/code/experiments/exp16_confidence_replay.py --cicids $DATA --unsw $UNSW --ton-iot $TON/train_test_network.csv
 """
 
 import argparse

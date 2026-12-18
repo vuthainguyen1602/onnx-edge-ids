@@ -1,19 +1,9 @@
 #!/usr/bin/env python
-# -*- coding: utf-8 -*-
-"""Where does a failing gate point? Fault localization from the boundary probes.
+"""Localize a failing gate from its probes.
 
-Two levels, both needing only what the gate already has:
-
-* ``summarize_failures`` (any two runtimes, black box): every probe is built
-  for one split node, so the failing probes name their nodes. Counting them by
-  (feature, threshold) pair, by feature and by tree gives a scope: one
-  threshold, one or two features, or global (arithmetic or precision).
-* ``first_divergences`` (NumPy artifact vs. ONNX graph, white box): on the
-  failing probes, both forests are walked tree by tree in float32, and the
-  first node where they part is recorded with its kind: a threshold, the
-  scaler of a feature, a split feature, a split mode, a leaf weight or a base
-  value. Unlike the structure check, it reports only differences that change
-  an output on some probe.
+summarize_failures (any two runtimes): count failing probes by their target (feature, threshold),
+feature and tree, and report a scope. first_divergences (NumPy artifact vs ONNX graph): walk both
+forests on the failing probes and record the first node where they part, with its kind.
 """
 
 import json

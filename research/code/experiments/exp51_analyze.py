@@ -1,20 +1,8 @@
-"""exp51, Mac side: margins as the default comparison, contiguous replay, probe saturation.
+"""exp51, development machine: margins vs probabilities, contiguous replay and probe saturation.
 
-Reads results/exp51 after exp51_prepare.py and exp51_board.py. Reference: ONNX Runtime on the board
-(tag cpu123 = 1.23.2 CPU provider, the paper's board release; cuda124 = 1.24 with the CUDA provider
-requested). Candidates: the float32 NumPy traversal (a correct runtime, so any failure is a false alarm),
-the float64 traversal (runtime question) and the training framework (converter question).
+Writes results/exp51_margin_contiguous_saturation.json and prints the tables.
 
-Checks on one row: label (p > 0.5 differs); conf (label, or |dp| > 1e-5, the paper's gate); margin
-(label, or |dm| > 1e-4 on logistic models, the margin being the score before the transform; on random
-forests the margin is the probability, so margin = conf); margin_rel (|dm| > 1e-4 * max(1, |m|)).
-
-Q2  replay pass probability (1-q)^2000 and data-free gate verdicts per check, per model and candidate.
-Q3  share of contiguous 2,000-row windows of the test split (file order) that pass, against (1-q)^2000.
-Q5  share of probes (and test rows) where ONNX Runtime's probability is within 1e-5 of 0 or 1.
-
-Writes research/code/results/exp51_margin_contiguous_saturation.json and prints the tables.
-usage: python research/code/experiments/exp51_analyze.py results/exp51
+    python research/code/experiments/exp51_analyze.py results/exp51
 """
 import json
 import sys

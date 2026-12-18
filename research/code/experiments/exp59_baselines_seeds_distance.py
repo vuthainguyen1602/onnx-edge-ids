@@ -1,27 +1,10 @@
-"""Generators against one-node faults: ten seeds, equal rows and time, a fault-distance sweep, paired tests.
+"""Generators against one-node faults: ten seeds, four fault sizes, equal rows, paired tests.
 
-exp30 compares six input generators on twenty one-node faults per model, from one seed, with each
-fault placed so that only the FIRST raw float32 value past ONNX Runtime's crossing changes branch.
-That placement is the hardest case for every generator except the crossing pair. This experiment:
+200 faults per cell (seeds 0-9, twenty nodes each); sizes ulp, 0.001, 0.01, 0.1; budgets 2,000 rows
+and the crossing pair's count; exact McNemar against the crossing pair, Holm-corrected.
+Writes results/exp59_baselines_seeds_distance.json.
 
-  * repeats the comparison over ten seeds (seed s draws the twenty faulted nodes and seeds every
-    random generator), so each (model, distance, budget) cell has 200 faults;
-  * sweeps the fault size: the threshold is moved so that only the first raw float32 value past the
-    crossing changes branch (``ulp``, exp30's fault), or by d = 0.001, 0.01 or 0.1 scaled units, i.e.
-    standard deviations of the feature on the training split (the scaler standardizes), whichever
-    moves it further;
-  * gives every generator the same number of rows, either 2,000 (a replay gate's size) or the
-    crossing pair's size, and records each generator's generation time and the time to run its
-    rows through ONNX Runtime and the NumPy engine (equal rows are then equal execution time);
-  * tests the crossing pair against every other generator with an exact McNemar test paired on
-    the faults, Holm-corrected over all comparisons.
-
-A fault changes only the leaf one tree returns, so its outputs are computed as ONNX Runtime's
-outputs plus that tree's leaf change (probabilities for the random forest; margins, then the
-logistic, for XGBoost). Detection as in exp30: a changed label or a probability moved by more
-than 1e-5 (``conf``), and for XGBoost also a margin moved by more than 1e-4 (``margin``).
-
-    python exp59_baselines_seeds_distance.py --data $DATA
+    python research/code/experiments/exp59_baselines_seeds_distance.py --data $DATA
 """
 
 import argparse

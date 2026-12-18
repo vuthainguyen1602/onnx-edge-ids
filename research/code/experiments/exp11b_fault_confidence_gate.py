@@ -1,21 +1,9 @@
-"""The six injected faults of exp11 against the gate as shipped: labels AND confidences.
+"""The six faults of exp11 against the gate's check: labels and confidences at 1e-5.
 
-exp11 counts label flips only, and so does the 2,000-row pass probability it
-reports. The shipped gate (scripts/validate_parity.py) also fails when any
-row's confidence differs from ONNX Runtime's by more than 1e-5. exp2c showed
-that for the float64 fault this confidence check alone makes a 2,000-row replay
-fail almost surely. This repeats that measurement for every fault, on
+On replay, test-row probes and data-free probes: label flips, rows over the tolerance, the largest
+deviation and the chance a 2,000-row replay passes. Writes results/exp11b_fault_confidence_gate.json.
 
-  replay   the whole test split,
-  probes   the seed-0 boundary probes of exp2/exp11 (base rows from the test split),
-  offset   the data-free probes the release gate builds (base rows at the scaler offset),
-
-and reports per fault: label flips, rows whose confidence is off by more than
-the tolerance, rows that trip either check, the largest confidence deviation,
-and the probability that a 2,000-row replay trips neither check.
-
-Confidence is the probability of the row's own predicted class, as in the gate
-and in exp2c.
+    python research/code/experiments/exp11b_fault_confidence_gate.py --data $DATA
 """
 
 import argparse

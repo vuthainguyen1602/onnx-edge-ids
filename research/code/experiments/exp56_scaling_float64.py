@@ -1,12 +1,8 @@
-"""Does the crossing-pair gate still catch the float64 traversal on forests far larger than ours?
+"""The float64 traversal against ONNX Runtime on the exp55 forests (a sample of the crossing-pair probes).
 
-exp55 timed the shipped gate on synthetic random forests up to 3.0 million split nodes and found the
-correct float32 NumPy engine in parity everywhere. This rebuilds the same forests (same data, seeds and
-graph writer) and runs a faulty float64 traversal, and a float32 control, against ONNX Runtime on a
-uniform sample of the crossing-pair probes (any failing probe fails the gate, so a sample can only
-undercount). It records label flips and confidence deviations over the gate's 1e-5 tolerance.
+Writes results/exp56_scaling_float64.json.
 
-    python exp56_scaling_float64.py
+    python research/code/experiments/exp56_scaling_float64.py
 """
 
 import importlib.util

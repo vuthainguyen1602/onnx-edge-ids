@@ -1,21 +1,9 @@
-"""Fault-class ablation: single-switch vs coupled faults, confined to one node or spread over many.
+"""Coupled faults confined to one element: one leaf's scores swapped, one node's split feature replaced.
 
-The crossing pair is complete for single-switch faults (a node's decision stays one threshold switch on
-its own feature). exp30 covers three cells of the 2x2 grid that this separates:
+Run through the exp30 generators at the same budgets and detection rule, on the deployed forest and
+the CICIDS2017 XGBoost model, with the structure check. Writes results/exp40_fault_class_ablation.json.
 
-                     one node                          many nodes
-  single-switch      single-node threshold (exp30)     six arithmetic faults (exp30)
-  coupled            -- this experiment --             exporter faults: feature swap, leaf weights (exp30)
-
-This fills the missing cell with two coupled faults confined to one element, injected into the NumPy
-artifact served by the shipped engine, twenty of each per model: one leaf's scores swapped (negated for
-a single score column), and one internal node's split feature replaced by another feature. Each is run
-through the six input generators of exp30 at the same two budgets, with the same detection rule
-(a changed label or a probability moved by more than 1e-5; margins at 1e-4 where applicable), on the
-deployed forest and the CICIDS2017 XGBoost model. It also records, per fault, whether the gate's
-structure check (artifact vs graph) sees it.
-
-    python exp40_fault_class_ablation.py --data $DATA
+    python research/code/experiments/exp40_fault_class_ablation.py --data $DATA
 """
 
 import argparse

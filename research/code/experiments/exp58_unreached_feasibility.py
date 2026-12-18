@@ -1,19 +1,10 @@
-"""Unreached nodes: can any float32 row reach them, and does float32-order routing reach those that can?
+"""Unreached nodes: can any float32 row reach them, and does float32-order rerouting reach those that can?
 
-exp52 finds 57 split nodes (three CICIDS2017 models) that no crossing-pair probe reaches, because
-step (i) writes the midpoint of each path interval in scaled space and inverts the scaler, which
-can land outside an interval narrower than float32 resolves. For each of the thirteen models and
-both probe sets this experiment reports:
+Per model and probe set: unreached nodes with midpoint routing, those no float32 row reaches, those
+left after rerouting, and the gate's verdicts on the rerouted crossing pair.
+Writes results/exp58_unreached_feasibility.json.
 
-  * unreached nodes with midpoint routing (the probes of the paper's tables);
-  * how many of them no finite float32 row reaches under the reference arithmetic (float32
-    scaling, then each split's comparison): a fault confined to such a node changes no output;
-  * unreached nodes after the gate's float32-order rerouting (``build_probes(..., reroute=True)``),
-    and whether ``--require-reach`` would fail the release before and after;
-  * for the crossing pair, the gate verdicts on the rerouted probes: label flips and the largest
-    confidence deviation of the float32 and float64 traversals against ONNX Runtime.
-
-    python exp58_unreached_feasibility.py
+    python research/code/experiments/exp58_unreached_feasibility.py
 """
 
 import json

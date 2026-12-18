@@ -1,18 +1,11 @@
-"""Does boundary-directed parity testing generalize beyond the deployed forest?
+"""Boundary probes on four more tree-ensemble families trained on CICIDS2017.
 
-Trains tree ensembles of several families on the same 29 CICIDS2017 features,
-with the same StandardScaler front end as the deployed pipeline, exports each
-to ONNX, and runs the boundary probe of exp2 on every one of them:
+Trains scikit-learn RF and HistGradientBoosting, LightGBM and XGBoost behind the deployed
+StandardScaler, exports them to ONNX and reports threshold sharing, runtime parity (float32/float64
+traversal vs ONNX Runtime) and converter parity (framework vs ONNX Runtime) on probes and replay.
+Writes results/exp5_generalization.json and the models to results/exp5_models/.
 
-  * threshold sharing: how many distinct (feature, threshold) pairs the splits
-    use and how many trees share each pair (binned trainers vs exact splits);
-  * runtime parity: a float64 and a float32 NumPy traversal of the ONNX graph
-    against ONNX Runtime, on boundary probes and on the replayed test split;
-  * converter parity: the training framework's own prediction against ONNX
-    Runtime, on the same probes and replay (the double-to-float export issue).
-
-The deployed forest is included as the reference point; its
-numbers should reproduce exp2 (815 pairs, 0 / 15 replay flips).
+    python research/code/experiments/exp5_generalization.py --train $TRAIN --test $DATA
 """
 
 import argparse

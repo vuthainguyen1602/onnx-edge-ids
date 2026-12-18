@@ -1,38 +1,11 @@
-"""Leafparity and the data-free probes on the same converter faults, same models, same graphs.
+"""Leafparity and the crossing pair on converter faults written into the ONNX graph.
 
-exp21 ran Leafparity on the converter pairs as trained, where every pair already
-differs (a float64 StandardScaler against the graph's float32 Scaler), so it could
-not ask which injected fault each check finds. This removes the gap: XGBoost (hist)
-and the scikit-learn random forest are trained on CICIDS2017 without a scaler, and
-Leafparity proves each graph EQUIVALENT to its model for float32 inputs. Faults are
-then written into the graph itself, as a faulty converter would (``graph_faults.py``):
+XGBoost and a scikit-learn RF trained on CICIDS2017 without a scaler; faults: whole-graph,
+single-node, coupled one-element and multi-node (graph_faults.py). Per fault: Leafparity's verdict
+and time, the crossing pair's verdict and suspect ranks, and a 2,000-row replay's pass probability.
+Writes results/exp43_converter_faults_leafparity.json and the models to results/exp43_models/.
 
-  * whole-graph: every threshold one float32 step up, two split features swapped,
-    tree 0's leaf weights swapped, every split mode flipped (LEQ <-> LT), the base
-    value dropped (XGBoost);
-  * single-switch, one node: one threshold one step up, and twenty single-node
-    faults that move one node's decision by one float32 input (as exp30);
-  * coupled one-element: ten single leaves' weights swapped, ten single nodes'
-    split feature changed (as exp40);
-  * multi-node: ten draws each of 2, 5 and 10 simultaneous single-element faults of
-    random kinds (threshold past the crossing, split feature, leaf weights).
-
-For every fault, against the training model:
-
-  * Leafparity 0.1.2 (input_dtype float32, no missing values): verdict, whether a
-    class change was found, time, regions examined, and which faulty elements its
-    findings name (tree and node, or tree and leaf, of the converted graph);
-  * the gate's data-free crossing pair built from the faulty graph: framework vs
-    ONNX Runtime on the probes, failing on a label flip or a probability deviation
-    over 1e-5 (and, for XGBoost, on margins over 1e-4), probes, time, and the rank
-    of the faulty elements among the failing probes' target nodes;
-  * a 2,000-row replay of the test split: probability that it passes.
-
-The gate's runtime check (NumPy engine vs ONNX Runtime on one graph) passes every
-fault here by construction: both runtimes read the same faulty graph.
-
-    .lpvenv/bin/python research/code/experiments/exp43_converter_faults_leafparity.py \\
-        --cicids-train $TRAIN --cicids-test $DATA
+    .lpvenv/bin/python research/code/experiments/exp43_converter_faults_leafparity.py --cicids-train $TRAIN --cicids-test $DATA
 """
 
 import argparse

@@ -1,11 +1,8 @@
-"""Cost and false alarms of the gate's structure check on the thirteen models.
+"""Time and false alarms of the gate's structure check on the thirteen correct artifacts.
 
-The structure check compares every array of the NumPy artifact with the ONNX graph after casting both
-to float32. This exports each correct artifact with the shipped exporter, runs the check three times and
-records the median time and the number of mismatches it reports (any mismatch on a correct artifact is
-a false alarm). Detection of exporter faults is measured elsewhere (fourteen injected faults).
+Writes results/exp57_structure_check.json.
 
-    python exp57_structure_check.py
+    python research/code/experiments/exp57_structure_check.py
 """
 
 import json

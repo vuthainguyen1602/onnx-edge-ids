@@ -1,25 +1,10 @@
 #!/usr/bin/env python
-# -*- coding: utf-8 -*-
-"""
-Export an ONNX tree-ensemble artifact to the compact NumPy runtime format.
+"""Export a Scaler + TreeEnsembleClassifier ONNX graph to the NumPy engine's .npz artifact.
 
-The graph is read by ``onnx_edge_ids.onnx_artifact`` (the same parser the
-release gate builds its probes from): an optional Scaler in front of one
-TreeEnsembleClassifier with BRANCH_LEQ or BRANCH_LT splits, one or two score
-columns, base values and the NONE / LOGISTIC / SOFTMAX post-transforms. Other
-split modes raise.
+The graph is read by onnx_edge_ids.onnx_artifact, the parser the release gate uses; split modes other
+than BRANCH_LEQ and BRANCH_LT raise.
 
-The exported ``.npz`` contains:
-  * fitted scaler offset/scale,
-  * flattened tree nodes with their split mode (``strict``: BRANCH_LT) and
-    missing-value routing (``missing_true``: NaN goes to the true branch),
-  * per-leaf scores and base values,
-  * feature-column and post-transform metadata.
-
-Usage:
-    python scripts/export_numpy.py \
-        --model artifacts/ids_rf.onnx \
-        --out   artifacts/ids_rf_numpy.npz \
+    python scripts/export_numpy.py --model artifacts/ids_rf.onnx --out artifacts/ids_rf_numpy.npz \\
         --features artifacts/feature_columns.json
 """
 

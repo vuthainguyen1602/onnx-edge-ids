@@ -1,23 +1,10 @@
-"""Converter parity (training framework vs ONNX Runtime) with the gate's confidence check.
+"""Replay with the gate's confidence check on the twelve trained models: converter parity.
 
-exp16 showed that once a replay gate also compares probabilities at 1e-5, it
-catches a float64 runtime traversal on 12 of 13 forests. Converter parity is
-the other comparison of exp5/exp10: the framework's own prediction against
-ONNX Runtime on the exported graph. Here the framework's front end is the
-scikit-learn StandardScaler in float64 while the graph scales in float32, so
-its probabilities may differ from the export's on most rows even when nothing
-is wrong in the trees. This measures, for the twelve trained forests:
+Retrains each model as exp5/exp10 do and compares the framework with ONNX Runtime, fed the float64
+scikit-learn scaler and fed the graph's float32 Scaler output. Writes results/exp17_converter_confidence.json.
 
-  * framework (float64 scaler) vs ONNX Runtime, as Tables 4/5 replay_gate them:
-    label flips, largest probability deviation, and the chance a 2,000-row
-    replay passes at several tolerances;
-  * the same with the framework fed the graph's float32 Scaler output, which
-    removes the front-end difference and leaves the trees.
-
-The models are retrained exactly as exp5 (CICIDS2017) and exp10 (UNSW-NB15,
-ToN-IoT) train them, with seed 0 and the same library versions, and scored
-against the ONNX files those runs saved. The label-flip counts must reproduce
-the "training framework / replay" column of Tables 4 and 5.
+    python research/code/experiments/exp17_converter_confidence.py --cicids-train $TRAIN --cicids-test $DATA \\
+        --unsw $UNSW --ton-iot $TON/train_test_network.csv
 """
 
 import argparse

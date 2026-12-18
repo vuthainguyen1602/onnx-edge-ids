@@ -1,28 +1,9 @@
-"""When is a probe set complete? Exact per-node disagreement sets for arithmetic faults.
+"""Exact per-node disagreement sets of the six arithmetic faults, and which probe sets hit them.
 
-Let A be the reference arithmetic (ONNX Runtime: float32 scaler, then the node's
-comparison) and B a faulty one. Call B *elementwise monotone* when, at every
-node, B's decision depends only on the node's own raw feature value r and
-switches once as r grows. A takes the true branch exactly for r <= c_A (in
-float32 order), so where A and B disagree at node v is the set D(v) of float32
-values between c_A and c_B. A probe set catches B at v, given that the probe is
-routed to v, iff it places one of its values for v inside D(v).
+Finds the float32 crossings c_A (ONNX Runtime) and c_B (fault) of every node by bisection, on the
+thirteen models. Writes results/exp31_probe_completeness.json.
 
-Claim (crossing completeness): the pair {c_A, next(c_A)} hits D(v) whenever D(v)
-is non-empty. If B agreed with A at both, B would be true at c_A and false at
-next(c_A), so B's single switch would sit exactly where A's does and D(v) would be
-empty. The three-probe set {float32(x*), one step either side} has no such
-guarantee: it misses D(v) whenever the disagreement lies more than one raw
-float32 step from float32(x*), which happens where the scale is small (exp24).
-
-This computes c_A and c_B for every internal node by bisection over float32,
-for the six arithmetic faults of exp11 written generically for any graph, on all
-thirteen models, and reports per model and fault: the nodes where B can be told
-apart from A at all (D non-empty), how many of them each probe set hits, and the
-sizes of D, which bound what an exhaustive enumeration of the disagreement
-would cost.
-
-    python exp31_probe_completeness.py
+    python research/code/experiments/exp31_probe_completeness.py
 """
 
 import json

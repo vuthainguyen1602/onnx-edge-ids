@@ -1,14 +1,9 @@
-"""What a tie band of width epsilon costs: genuine divergences it would excuse.
+"""What a tie band of width epsilon would excuse: float64 label flips near one half.
 
-The gate's --tie-band eps reports a label difference as indeterminate when both runtimes put
-P(class 1) within eps of 0.5. exp27 measured the benefit (every label difference of a correct
-float32 traversal across machines and releases lies within 1e-6). This measures the cost: on the
-data-free probes of all thirteen models (three-probe set and crossing pair), how many label flips of
-the float64 traversal against ONNX Runtime a band would excuse, how close to 0.5 those flips lie, and
-whether the faulty traversal still fails the gate (an unexcused flip, or a confidence deviation over
-1e-5, which the band never excuses). The float32 traversal is run as the correct control.
+On the data-free probes of the thirteen models, with the float32 traversal as control.
+Writes results/exp54_tie_band_tradeoff.json.
 
-    python exp54_tie_band_tradeoff.py
+    python research/code/experiments/exp54_tie_band_tradeoff.py
 """
 
 import json

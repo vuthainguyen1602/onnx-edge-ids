@@ -1,26 +1,10 @@
-"""Do the three boundary probes straddle the threshold after float32 scaling?
+"""Do the three probes straddle the threshold after float32 scaling, and what does the crossing pair add?
 
-The three-probe set places feature g(v) on float32(x*(v)), x*(v) = theta/s + o
-(evaluated in float64), and on its float32 predecessor and successor, in
-RAW space. The served graph compares the float32 SCALED value
-z = (x - o) * s against theta. This asks, on the data-free probe set of all
-thirteen models (exp19):
+Per model: the share of nodes whose three probes land on both sides in scaled space, the raw float32
+distance to the exact crossing, the cost of finding it, and gate verdicts with both probe sets.
+Writes results/exp24_probe_straddle.json.
 
-  * straddle: for what share of internal nodes do the three probes land on both
-    sides of theta in float32 scaled space (one goes to the true branch, one to
-    the false branch)?
-  * why not: when they do not, is it because the scale is below one (a raw
-    float32 step moves z by less than a scaled float32 step) and how many raw
-    float32 steps separate float32(x*) from the exact float32 crossing, i.e. the
-    largest raw float32 a with go_true(z(a)) and its successor going false?
-  * cost: seconds to build the shipped three-probe set, and the extra seconds the
-    bisection for the crossing set takes on top of it (it reuses the same rows);
-  * does it matter: a "crossing" probe set that places g(v) on that exact pair
-    (a, next(a)) instead, with the same routing rows, run through the same gate
-    (labels + confidences at 1e-5) for the float32 and float64 traversals
-    against ONNX Runtime, next to the shipped three-probe set.
-
-    python exp24_probe_straddle.py
+    python research/code/experiments/exp24_probe_straddle.py
 """
 
 import json

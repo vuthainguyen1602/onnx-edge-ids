@@ -1,21 +1,10 @@
 """Replay gate: repeated draws, stratified sampling and the confidence tolerance.
 
-exp16 reports the chance that a 2,000-row replay passes a float64 traversal as
-(1 - q)^2000, with q the share of the whole test split that trips the check.
-That is exact for rows drawn uniformly with replacement. This measures it
-directly and asks two further questions, on all thirteen models of exp16
-(runtime parity: float64 traversal vs ONNX Runtime):
+Empirical pass rates (Wilson 95%) of uniform and stratified 2,000-row replays of the float64
+traversal, and false failures of the float32 traversal for tolerances 1e-7 to 1e-2.
+Writes results/exp36_replay_sampling.json.
 
-  * Repeated replay. Draw R replays of 2,000 rows without replacement and count
-    how many pass, giving an empirical pass rate with a Wilson 95% interval,
-    under three samplers: uniform; stratified by ONNX Runtime's predicted label
-    with proportional allocation; and stratified with equal allocation
-    (1,000 rows per class), which oversamples the minority class. Labels are
-    the reference runtime's predictions, which a gate always has, not ground
-    truth, which a recording may not.
-  * Tolerance. For tolerances from 1e-7 to 1e-2: the share of rows on which the
-    correct float32 traversal trips the confidence check (a false failure) and
-    the chance a 2,000-row replay passes the float64 traversal.
+    python research/code/experiments/exp36_replay_sampling.py --cicids $DATA --unsw $UNSW --ton-iot $TON/train_test_network.csv
 """
 
 import argparse

@@ -1,23 +1,10 @@
-"""Per-inference energy of the classifier backends, idle-subtracted (run ON a Jetson board).
+"""Per-inference energy of the classifier backends, idle-subtracted (run on a Jetson board).
 
-The paper's power column is total-board tegrastats VDD_IN while a node serves a
-replay at a modest rate, without an idle baseline from the same session, so it
-cannot be turned into energy per inference. This measures it directly, in one
-session and one process:
+Alternates idle and saturated windows in one process; energy per row is
+(P_engine - P_idle) * seconds / rows, from tegrastats VDD_IN.
 
-    idle -> engine A at saturation -> idle -> engine B at saturation -> ... -> idle
-
-Each window runs its own tegrastats (--interval 200 ms) and reports mean
-VDD_IN. During an engine window the process calls predict_batch back to back
-on the replay rows for --seconds, so the CPU is saturated; energy per row is
-
-    (P_engine - P_idle) * seconds / rows_served,
-
-with P_idle the mean of the idle windows on either side of that engine window.
-Network, transport and batching are excluded: this is inference energy only.
-
-    python research/code/experiments/exp20_classifier_energy.py --csv replay_cicids2017.csv \\
-        --engines onnx,numpy --batch 20 --seconds 60 --idle 60 --out exp20_classifier_energy.json
+    python research/code/experiments/exp20_classifier_energy.py --csv replay.csv --engines onnx,numpy \\
+        --batch 20 --seconds 60 --idle 60 --out exp20_classifier_energy.json
 """
 
 import argparse

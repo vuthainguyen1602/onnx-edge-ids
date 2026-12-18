@@ -1,23 +1,9 @@
-"""Hunt for a tree-level export/runtime divergence the parity gate catches.
+"""Search the model families and converters for an export or runtime divergence on CICIDS2017.
 
-For each model family and converter, train on CICIDS2017, export to ONNX, and
-measure three disagreements with ONNX Runtime on the 447,275-row test split,
-all with float32 inputs:
+Per model: faithful float32 traversal vs ONNX Runtime, framework on the graph's float32 Scaler output
+vs ONNX Runtime, and framework on the float64 scaler vs ONNX Runtime.
 
-  faithful_f32_vs_ort : our float32 traversal of the exported graph vs ORT.
-                        Nonzero means ORT and a faithful reading of the same
-                        graph disagree -- an ORT or graph-encoding bug, the most
-                        interesting case.
-  framework_f32scaled_vs_ort : the training framework, fed the graph's own
-                        float32 Scaler output, vs ORT. Nonzero means the
-                        exported trees route differently from the framework
-                        (threshold rounding or similar), independent of the
-                        front-end scaler.
-  framework_raw_vs_ort : the framework fed the float64 scikit-learn scaler vs
-                        ORT (includes the front end); context only.
-
-Any nonzero faithful_f32_vs_ort, or a nonzero framework_f32scaled_vs_ort under
-the latest converter, is a candidate worth filing.
+    python research/code/experiments/extended/exp15_converter_sweep.py --train $TRAIN --test $DATA --out results/exp15_converter_sweep_released.json
 """
 import argparse
 import json

@@ -1,16 +1,8 @@
-"""Ablation of the block-lockstep traversal's block budget (pairs advanced per block).
+"""Block budget of the block-lockstep traversal, from 1,024 pairs to the whole forest.
 
-The shipped traversal advances blocks of about PAIRS_PER_BLOCK = 8,192
-(tree, row) pairs at a time (edgeids.forest); whole-forest lockstep, one block
-of all 200 trees, was slower than the per-tree loop at batch size 2,000 on real
-flows. This sweeps the budget from 1,024 pairs to whole-forest at the batch
-sizes of exp1, on the same real flows and with the same best-of-five timer, and
-checks that every budget returns the same labels.
+--export-npy writes the rows used, and --npy runs on them (for a board without pandas).
 
-    python research/code/experiments/exp23_lockstep_block_ablation.py --data test_data.parquet
-    PYTHONPATH=research/code python research/code/experiments/exp23_lockstep_block_ablation.py --npy rows.npy   # on a board without pandas or the installed library
-
---export-npy writes the 20,000 rows used here, so a board can run the same rows.
+    python research/code/experiments/extended/exp23_lockstep_block_ablation.py --data $DATA
 """
 
 import argparse

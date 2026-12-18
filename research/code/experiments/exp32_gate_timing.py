@@ -1,14 +1,9 @@
-"""Cost of the shipped gate's probe check on all thirteen models, crossing pair vs. three-probe set.
+"""Time of the shipped gate's probe check on the thirteen models, crossing pair vs three-probe set.
 
-The gate's default probe set is the crossing pair (two probes per node,
-located by bisection); the three-probe set is the alternative. exp19
-timed the three-probe set with the experiment code's traversal. This times the
-shipped toolkit, as the gate runs it: build the data-free probes from the ONNX
-graph (onnx_edge_ids.boundary_probe), run them through ONNX Runtime and through
-the shipped NumPy engine serving the exported artifact (batches of 2,000, the
-gate's probe batch), and check that the engine agrees. Best of three runs.
+Builds the probes from the ONNX graph and runs them through ONNX Runtime and the NumPy engine; best
+of three. Writes results/exp32_gate_timing.json.
 
-    python exp32_gate_timing.py
+    python research/code/experiments/exp32_gate_timing.py
 """
 
 import json

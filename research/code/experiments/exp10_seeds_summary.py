@@ -1,12 +1,8 @@
-"""Summarize exp10 across training seeds for UNSW-NB15 and ToN-IoT, as exp5_seeds_summary does for CICIDS2017.
+"""Summarize exp10 over training seeds 0-4 for UNSW-NB15 and ToN-IoT, as exp5_seeds_summary does.
 
-Seed 0 is results/exp10_cross_dataset.json; seeds 1.. are
-results/exp10_seeds/<dataset>_seed<N>.json, written by
-exp10_cross_dataset.py --seed N --out ... (for ToN-IoT the seed also redraws the 70/30 split).
+Writes results/exp10_seeds_summary.json.
 
-For each dataset and trained forest: probe and replay flip counts per seed for the
-float64 traversal and the training framework, the probability that a 2,000-row
-label-comparing replay misses, and float32 flips summed over seeds.
+    python research/code/experiments/exp10_seeds_summary.py
 """
 
 import glob

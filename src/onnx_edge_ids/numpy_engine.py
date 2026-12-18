@@ -1,5 +1,4 @@
 #!/usr/bin/env python
-# -*- coding: utf-8 -*-
 
 import json
 from pathlib import Path
@@ -46,15 +45,14 @@ class NumpyInferenceEngine(InferenceEngine):
         self.threshold = data["threshold"].astype(self.inference_dtype, copy=False)
         self.is_leaf = data["is_leaf"].astype(bool, copy=False)
         self.leaf_scores = data["leaf_scores"].astype(self.inference_dtype, copy=False)
-        # Artifacts exported before BRANCH_LT / base-value support carry neither:
-        # all splits are BRANCH_LEQ and the base values are zero.
+        # An artifact without these arrays has only BRANCH_LEQ splits and zero base values.
         files = set(data.files)
         self.strict = (data["strict"].astype(bool, copy=False) if "strict" in files
                        else np.zeros(len(self.left), dtype=bool))
         self.any_strict = bool(self.strict.any())
         # Where nodes_missing_value_tracks_true is set, ONNX Runtime sends a NaN
         # input to the true (left) branch; elsewhere the comparison is false and
-        # NaN goes right. Older artifacts carry no flags: NaN always goes right.
+        # NaN goes right. An artifact without flags sends NaN right everywhere.
         self.missing_true = (data["missing_true"].astype(bool, copy=False) if "missing_true" in files
                              else np.zeros(len(self.left), dtype=bool))
         self.any_missing_true = bool(self.missing_true.any())

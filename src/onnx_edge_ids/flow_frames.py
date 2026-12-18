@@ -1,14 +1,7 @@
-"""Multipart wire format for flow batches sent over ZeroMQ.
+"""Multipart ZeroMQ frames for flow batches: a JSON header, then one raw frame per array.
 
-A batch travels as one small JSON header frame followed by one raw frame per
-array: the (rows, cols) float32 feature matrix and, optionally, per-row
-columns such as the producer's send time, the gate's forward time and the
-anomaly score. The receiver views each frame in place with ``np.frombuffer``
-instead of decoding JSON per record, and the per-row timestamps keep the
-end-to-end latency measurement of the Kafka path available.
-
-The module only needs NumPy; frames may be ``bytes``, ``memoryview`` or
-``zmq.Frame`` objects (anything exposing ``.buffer`` or the buffer protocol).
+The receiver views each frame in place with np.frombuffer; optional per-row columns carry the send
+time, forward time and anomaly score for latency measurement.
 """
 
 import json

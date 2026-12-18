@@ -1,12 +1,7 @@
 #!/usr/bin/env python
-# -*- coding: utf-8 -*-
-"""
-Minimal Jetson #2 classifier loop for ONNX-EdgeIDS.
+"""Classifier node: consume suspicious flows from the gate (Kafka JSON or ZeroMQ batches) and classify them.
 
-This is intentionally smaller than the thesis pipeline: it consumes suspicious
-flows from the gate, either as JSON records from Kafka or as float32 batches
-over ZeroMQ (onnx_edge_ids.flow_frames), and runs ONNX/NumPy inference. Database writes and alerting can be wired from the thesis repo after
-the serving backend is validated on the boards.
+    python scripts/classifier_node.py --transport zeromq --engine numpy
 """
 
 import argparse

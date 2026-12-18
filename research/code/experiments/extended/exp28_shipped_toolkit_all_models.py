@@ -1,17 +1,8 @@
-"""The shipped exporter, engine and gate on all thirteen models.
+"""The shipped exporter, engine and gate on the thirteen models: structure check, flips, reach.
 
-This exports each of the thirteen graphs with the shipped
-``scripts/export_numpy.py`` and, on the gate's data-free probes built from the
-graph, reports:
+Writes results/exp28_shipped_toolkit_all_models.json.
 
-  * the structure check of the gate (NumPy artifact vs. graph at float32);
-  * label flips and the largest confidence difference of the shipped NumPy
-    engine against ONNX Runtime;
-  * which probes reach their node, and for nodes whose probes do not, whether
-    their (feature, threshold) pair is still exercised at another node that a
-    probe does reach.
-
-    python exp28_shipped_toolkit_all_models.py
+    python research/code/experiments/extended/exp28_shipped_toolkit_all_models.py
 """
 
 import json
@@ -25,7 +16,7 @@ import numpy as np
 from edgeids.data import ARTIFACTS, RESULTS
 from edgeids.models import MODEL_KEYS
 
-REPO = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", ".."))
+REPO = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", "..", ".."))
 sys.path.insert(0, os.path.join(REPO, "src"))
 from onnx_edge_ids import create_inference_engine  # noqa: E402
 from onnx_edge_ids.boundary_probe import build_probes, load_forest_arrays  # noqa: E402

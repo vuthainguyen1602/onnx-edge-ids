@@ -1,11 +1,7 @@
-"""Generic NumPy traversal of an ONNX (Scaler +) TreeEnsembleClassifier graph.
+"""NumPy traversal of any ONNX (Scaler +) TreeEnsembleClassifier graph.
 
-Unlike ``forest.py``, which reads the project's flattened ``.npz`` artifact,
-this module reads any ONNX tree ensemble directly: every split mode the
-operator defines, an optional ``ai.onnx.ml.Scaler`` in front of it, base
-values, and the NONE / LOGISTIC / SOFTMAX post-transforms. It exists so the
-boundary-directed parity test can be run on forests from any training
-framework, not only on the deployed forest's export.
+Every split mode the operator defines, base values and the NONE / LOGISTIC / SOFTMAX post-transforms,
+in float32 or float64.
 """
 
 from dataclasses import dataclass

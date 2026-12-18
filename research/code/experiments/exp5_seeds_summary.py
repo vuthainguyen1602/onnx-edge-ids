@@ -1,8 +1,9 @@
-"""Summarize exp5 across training seeds: seed 0 is results/exp5_generalization.json,
-seeds 1.. are results/exp5_seeds/seed<N>.json (exp5_generalization.py --seed N --out ...).
+"""Summarize exp5 over training seeds 0-4 (results/exp5_generalization.json and results/exp5_seeds/).
 
-For each trained forest: probe and replay flip counts per seed, the probe
-density relative to replay, and the probability that a 2,000-row replay misses.
+Per forest: probe and replay flips per seed and the chance a 2,000-row replay misses.
+Writes results/exp5_seeds_summary.json.
+
+    python research/code/experiments/exp5_seeds_summary.py
 """
 
 import glob

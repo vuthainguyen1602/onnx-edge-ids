@@ -1,12 +1,7 @@
 #!/usr/bin/env python3
-# -*- coding: utf-8 -*-
-"""
-ZeroMQ Zero-Copy Streaming Benchmark for ONNX-EdgeIDS.
+"""Benchmark ZeroMQ transport of float32 flow batches (copy vs zero-copy), with ONNX Runtime and NumPy inference.
 
-Evaluates high-speed inter-node flow transmission between Gate and Classifier:
-- Direct transmission of contiguous float32 NumPy memory buffers.
-- Compares naive copy vs zero-copy (copy=False).
-- End-to-end integration with ONNX Runtime and Lockstep NumPy inference engines.
+    python scripts/benchmark_zeromq.py --num-batches 1000
 """
 
 import argparse

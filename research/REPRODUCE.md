@@ -4,6 +4,43 @@ Everything in this guide runs on an ordinary laptop or server (x86-64 or ARM64, 
 
 The steps go from a bare clone to regenerated result files and a compiled PDF. Steps 1 and 2 need no dataset. Steps 3 onward need the CICIDS2017 test split (and, for `exp4`, the CSE-CIC-IDS2018 test split).
 
+## The EASE 2027 paper: which scripts back which result
+
+This package serves more than one paper, so it holds more experiments than the EASE 2027 paper reports. The paper's tables and numbers come from the scripts below (all under `research/code/experiments/`, results under `research/code/results/` unless marked `results_jetson/`). Every other script backs material outside this paper (the board pipeline in depth, fault localization, gradual and temporal drift, extended split modes, compiled Treelite) or is an earlier version of a listed one (`exp30` → `exp37` and `exp59`; `exp52` → `exp58`; `exp2c` → `exp11b`; `exp33` → `exp49`); they still run, but no number in this paper depends on them.
+
+| Paper item | Scripts | Result files |
+|---|---|---|
+| Table 2, datasets | Step 3, `exp10`, `exp61` | `exp10_cross_dataset.json`, `exp61_defect_prediction.json` |
+| Table 4, six injected faults | `exp2`, `exp11b` | `exp2_boundary_parity.json`, `exp11b_fault_confidence_gate.json` |
+| Table 5, label flips (seed 0 and seeds 1--4) | `exp2`, `exp5`, `exp10`, `seeds_table.py` | `exp5_generalization.json`, `exp10_cross_dataset.json`, `exp5_seeds_summary.json`, `exp10_seeds_summary.json` |
+| Fig. 3 and Table 6, replay pass rates and the traffic-free gate | `exp16`, `exp17`, `exp19` (also `--crossing`), `exp58` (rerouted probes) | `exp16_confidence_replay.json`, `exp17_converter_confidence.json`, `exp19_datafree_probes.json`, `exp19_datafree_probes_crossing.json`, `exp58_unreached_feasibility.json` |
+| Table 7, generators at equal budget | `exp37` (generators of `exp30`) | `exp37_generator_coverage.json` |
+| Table 8, one-node faults over ten seeds and four sizes, McNemar/Holm | `exp59` | `exp59_baselines_seeds_distance.json` |
+| Table 9, faults by class | `exp40`, `exp44` (folds in `exp25`, `exp39`, `exp41`, `exp47`, `exp57`) | `exp40_fault_class_ablation.json`, `exp44_fault_benchmark.json` |
+| Table 10 and Section 5.5, defect prediction (ApacheJIT) | `exp61` (`--faults-only` for the one-node faults) | `exp61_defect_prediction.json` |
+| Table 12, gate time and reach | `exp32`, `exp58` | `exp32_gate_timing.json`, `exp58_unreached_feasibility.json` |
+| Section 4: A3/A5 checked by outcome on three architectures, ties | `exp27`, `exp5c` | `exp27_cross_arch_ties.json`, `exp10c_float32_ties_unsw.json` |
+| Section 4: unreached nodes, float32-order rerouting, release policy | `exp58` | `exp58_unreached_feasibility.json` |
+| Section 4: probes without routing reach 27% of nodes | `exp2b` | `exp2b_probe_ablation.json` |
+| RQ1: equal-row replay, stratified draws, tolerance sweep | `exp60`, `exp36` | `exp60_replay_equal_rows.json`, `exp36_replay_sampling.json` |
+| RQ1/RQ3: margins vs probabilities, contiguous windows, saturation | `exp51` | `exp51_margin_contiguous_saturation.json` |
+| RQ2: fleet divergence on real attack flows | `exp14` | `exp14_fleet_divergence.json` |
+| RQ2: base-row draws (287--338 flips) | `exp11` | `exp11_probe_seeds_and_faults.json` |
+| RQ2: training seeds, both gates | `exp38` | `exp38_seed_gates.json` |
+| RQ2: other runtimes (Treelite, Hummingbird CPU/GPU) | `exp22`, `exp39`, `exp42` | `exp22_treelite_runtime.json`, `exp39_hummingbird.json`, `exp42_hummingbird_cuda.json` |
+| RQ2: Leafparity | `exp21`, `exp43` | `exp21_leafparity.json`, `exp43_converter_faults_leafparity.json` |
+| RQ2: measured completeness, label flips per node | `exp31`, `exp24` | `exp31_probe_completeness.json`, `exp24_probe_straddle.json` |
+| RQ2: structure check cost, exporter faults | `exp57`, `exp25` | `exp57_structure_check.json`, `exp25_exporter_mutations.json` |
+| RQ3: ONNX Runtime 1.26/1.27 regression, release sweep | `exp5b`, `exp41`, `exp53` | `exp5b_ort_label_regression.json`, `exp41_ort_release_gate_<version>.json`, `exp53_ort_regression_minimal.json` |
+| RQ3/Discussion: skl2onnx HistGradientBoosting threshold rounding | `exp12`, `exp12b` | `exp12_hgb_threshold_rounding_skl2onnx_1.20.0.json`, `exp12b_cicids_hgb_frontend_skl2onnx_1.20.0.json` |
+| RQ4: lockstep speed, early exit | `exp1`, `exp3`, `exp26` | `exp1_lockstep_benchmark.json`, `results_jetson/exp3_exact_early_exit.json`, `exp26_early_exit_all_models.json` |
+| RQ4: board throughput, memory, energy, end-to-end latency | `exp8`, `exp46`, `exp18`, `exp20`, `exp7` | `results_jetson/exp8_summary.json`, `results_jetson/exp46_board_batch_sweep.json`, `results_jetson/exp18_repeats/exp18_summary.json`, `results_jetson/exp7_e2e.json` |
+| Discussion: parity is not accuracy (CSE-CIC-IDS2018) | `exp4` | `exp4_drift.json` |
+| Discussion: tie band | `exp54` | `exp54_tie_band_tradeoff.json` |
+| Discussion: gate on forests up to 3.0 million nodes | `exp55`, `exp56` | `exp55_gate_scaling.json`, `exp56_scaling_float64.json` |
+
+Table 1 (prior work), Table 3 (comparisons) and Table 11 (which check to run) summarize the above and have no script of their own.
+
 ## What you need
 
 | Item | Notes |

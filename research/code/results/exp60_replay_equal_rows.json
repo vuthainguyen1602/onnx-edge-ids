@@ -1,0 +1,347 @@
+{
+ "models": [
+  {
+   "dataset": "CICIDS2017",
+   "model": "deployed_rf",
+   "crossing_probes": 191482,
+   "gate_seconds": {
+    "build": 2.62,
+    "onnxruntime": 0.65,
+    "numpy_engine": 17.42,
+    "total": 20.69
+   },
+   "runtime": {
+    "q_labels": 3.353641495724107e-05,
+    "q_confidence": 0.015574311106142753,
+    "pass_labels@2000": 0.935126041878245,
+    "pass_labels@N": 0.0016258451756574373,
+    "pass_confidence@2000": 2.3220761392180735e-14,
+    "pass_confidence@N": 0.0
+   }
+  },
+  {
+   "dataset": "CICIDS2017",
+   "model": "sklearn_rf",
+   "crossing_probes": 256630,
+   "gate_seconds": {
+    "build": 4.01,
+    "onnxruntime": 0.87,
+    "numpy_engine": 20.65,
+    "total": 25.53
+   },
+   "runtime": {
+    "q_labels": 1.788608797719524e-05,
+    "q_confidence": 0.002700799284556481,
+    "pass_labels@2000": 0.9648597780994915,
+    "pass_labels@N": 0.010151357814725039,
+    "pass_confidence@2000": 0.004476534655780397,
+    "pass_confidence@N": 3.8072942460558543e-302
+   },
+   "converter": {
+    "q_labels": 8.94304398859762e-06,
+    "q_confidence": 0.002191045777206417,
+    "pass_labels@2000": 0.9822728401200168,
+    "pass_labels@N": 0.10075498089328681,
+    "pass_confidence@2000": 0.012439240334475226,
+    "pass_confidence@N": 3.415654912713207e-245
+   }
+  },
+  {
+   "dataset": "CICIDS2017",
+   "model": "sklearn_hgb",
+   "crossing_probes": 12000,
+   "gate_seconds": {
+    "build": 0.11,
+    "onnxruntime": 0.1,
+    "numpy_engine": 0.99,
+    "total": 1.2
+   },
+   "runtime": {
+    "q_labels": 0.002001006092448717,
+    "q_confidence": 0.2648393046783299,
+    "pass_labels@2000": 0.01820568156536312,
+    "pass_labels@N": 3.641175848432504e-11,
+    "pass_confidence@2000": 5.815133663879758e-268,
+    "pass_confidence@N": 0.0
+   },
+   "converter": {
+    "q_labels": 0.0030451064781174893,
+    "q_confidence": 0.16845117656922476,
+    "pass_labels@2000": 0.0022439793425985456,
+    "pass_labels@N": 1.2767713467758602e-16,
+    "pass_confidence@2000": 5.96357668554652e-161,
+    "pass_confidence@N": 0.0
+   }
+  },
+  {
+   "dataset": "CICIDS2017",
+   "model": "lightgbm",
+   "crossing_probes": 12000,
+   "gate_seconds": {
+    "build": 0.09,
+    "onnxruntime": 0.03,
+    "numpy_engine": 0.75,
+    "total": 0.87
+   },
+   "runtime": {
+    "q_labels": 6.930859091163155e-05,
+    "q_confidence": 0.06212061930579621,
+    "pass_labels@2000": 0.8705570492580761,
+    "pass_labels@N": 0.43529473989634493,
+    "pass_confidence@2000": 1.967777429821726e-56,
+    "pass_confidence@N": 0.0
+   },
+   "converter": {
+    "q_labels": 2.459337096864345e-05,
+    "q_confidence": 0.007905650885920296,
+    "pass_labels@2000": 0.9520027583380748,
+    "pass_labels@N": 0.7444392112068491,
+    "pass_confidence@2000": 1.2762973608054204e-07,
+    "pass_confidence@N": 4.3222633771019434e-42
+   }
+  },
+  {
+   "dataset": "CICIDS2017",
+   "model": "xgboost_hist",
+   "crossing_probes": 18140,
+   "gate_seconds": {
+    "build": 0.17,
+    "onnxruntime": 0.05,
+    "numpy_engine": 1.19,
+    "total": 1.41
+   },
+   "runtime": {
+    "q_labels": 0.0023833212229612656,
+    "q_confidence": 0.21472919344922028,
+    "pass_labels@2000": 0.00846062943077937,
+    "pass_labels@N": 1.5905314114037338e-19,
+    "pass_confidence@2000": 1.0937160776498341e-210,
+    "pass_confidence@N": 0.0
+   },
+   "converter": {
+    "q_labels": 0.001535967805041641,
+    "q_confidence": 0.0903627522217875,
+    "pass_labels@2000": 0.0462221006728311,
+    "pass_labels@N": 7.76580694117564e-13,
+    "pass_confidence@2000": 5.45093524503705e-83,
+    "pass_confidence@N": 0.0
+   }
+  },
+  {
+   "dataset": "UNSW-NB15",
+   "model": "sklearn_rf",
+   "crossing_probes": 484174,
+   "gate_seconds": {
+    "build": 10.05,
+    "onnxruntime": 4.35,
+    "numpy_engine": 44.48,
+    "total": 58.88
+   },
+   "runtime": {
+    "q_labels": 0.00046154593596657437,
+    "q_confidence": 0.04580236117184084,
+    "pass_labels@2000": 0.3972041248072281,
+    "pass_labels@N": 8.441928184908295e-98,
+    "pass_confidence@2000": 1.8909285375017743e-41,
+    "pass_confidence@N": 0.0
+   },
+   "converter": {
+    "q_labels": 0.0002915026963999417,
+    "q_confidence": 0.050685031336539864,
+    "pass_labels@2000": 0.5581707369874445,
+    "pass_labels@N": 4.961331650661501e-62,
+    "pass_confidence@2000": 6.616946787703501e-46,
+    "pass_confidence@N": 0.0
+   }
+  },
+  {
+   "dataset": "UNSW-NB15",
+   "model": "sklearn_hgb",
+   "crossing_probes": 12000,
+   "gate_seconds": {
+    "build": 0.1,
+    "onnxruntime": 0.06,
+    "numpy_engine": 0.69,
+    "total": 0.85
+   },
+   "runtime": {
+    "q_labels": 0.012862556478647428,
+    "q_confidence": 0.3227906524802021,
+    "pass_labels@2000": 5.6918212205894655e-12,
+    "pass_labels@N": 3.400223800324582e-68,
+    "pass_confidence@2000": 0.0,
+    "pass_confidence@N": 0.0
+   },
+   "converter": {
+    "q_labels": 0.025300004858378272,
+    "q_confidence": 0.3969902346596706,
+    "pass_labels@2000": 5.519856656608236e-23,
+    "pass_labels@N": 2.8285691404139004e-134,
+    "pass_confidence@2000": 0.0,
+    "pass_confidence@N": 0.0
+   }
+  },
+  {
+   "dataset": "UNSW-NB15",
+   "model": "lightgbm",
+   "crossing_probes": 12000,
+   "gate_seconds": {
+    "build": 0.1,
+    "onnxruntime": 0.02,
+    "numpy_engine": 0.73,
+    "total": 0.85
+   },
+   "runtime": {
+    "q_labels": 0.0,
+    "q_confidence": 0.0005708594471165525,
+    "pass_labels@2000": 1.0,
+    "pass_labels@N": 1.0,
+    "pass_confidence@2000": 0.3191656925011292,
+    "pass_confidence@N": 0.0010570540977973704
+   },
+   "converter": {
+    "q_labels": 0.0,
+    "q_confidence": 0.0006923189039498615,
+    "pass_labels@2000": 1.0,
+    "pass_labels@N": 1.0,
+    "pass_confidence@2000": 0.2502944298466239,
+    "pass_confidence@N": 0.000245870887295562
+   }
+  },
+  {
+   "dataset": "UNSW-NB15",
+   "model": "xgboost_hist",
+   "crossing_probes": 35944,
+   "gate_seconds": {
+    "build": 0.28,
+    "onnxruntime": 0.11,
+    "numpy_engine": 2.57,
+    "total": 2.96
+   },
+   "runtime": {
+    "q_labels": 0.020089394160229316,
+    "q_confidence": 0.419946072001166,
+    "pass_labels@2000": 2.3600236869607485e-18,
+    "pass_labels@N": 1.6071368e-317,
+    "pass_confidence@2000": 0.0,
+    "pass_confidence@N": 0.0
+   },
+   "converter": {
+    "q_labels": 0.11752417043190982,
+    "q_confidence": 0.6089855706165282,
+    "pass_labels@2000": 2.5447104057360885e-109,
+    "pass_labels@N": 0.0,
+    "pass_confidence@2000": 0.0,
+    "pass_confidence@N": 0.0
+   }
+  },
+  {
+   "dataset": "ToN-IoT",
+   "model": "sklearn_rf",
+   "crossing_probes": 152038,
+   "gate_seconds": {
+    "build": 2.0,
+    "onnxruntime": 1.12,
+    "numpy_engine": 13.95,
+    "total": 17.07
+   },
+   "runtime": {
+    "q_labels": 0.0,
+    "q_confidence": 0.0033168543585045725,
+    "pass_labels@2000": 1.0,
+    "pass_labels@N": 1.0,
+    "pass_confidence@2000": 0.0013008535832438565,
+    "pass_confidence@N": 4.231848146238899e-220
+   },
+   "converter": {
+    "q_labels": 0.0,
+    "q_confidence": 0.001974318070538436,
+    "pass_labels@2000": 1.0,
+    "pass_labels@N": 1.0,
+    "pass_confidence@2000": 0.0192058720449095,
+    "pass_confidence@N": 3.223826147149742e-131
+   }
+  },
+  {
+   "dataset": "ToN-IoT",
+   "model": "sklearn_hgb",
+   "crossing_probes": 10980,
+   "gate_seconds": {
+    "build": 0.09,
+    "onnxruntime": 0.02,
+    "numpy_engine": 0.56,
+    "total": 0.67
+   },
+   "runtime": {
+    "q_labels": 0.0001421509010787674,
+    "q_confidence": 0.3552824854295326,
+    "pass_labels@2000": 0.7525242846262437,
+    "pass_labels@N": 0.20994118894649344,
+    "pass_confidence@2000": 0.0,
+    "pass_confidence@N": 0.0
+   },
+   "converter": {
+    "q_labels": 0.0021796471498744334,
+    "q_confidence": 0.3574937216685357,
+    "pass_labels@2000": 0.012726713413488407,
+    "pass_labels@N": 3.934524848390675e-11,
+    "pass_confidence@2000": 0.0,
+    "pass_confidence@N": 0.0
+   }
+  },
+  {
+   "dataset": "ToN-IoT",
+   "model": "lightgbm",
+   "crossing_probes": 12000,
+   "gate_seconds": {
+    "build": 0.08,
+    "onnxruntime": 0.03,
+    "numpy_engine": 0.78,
+    "total": 0.89
+   },
+   "runtime": {
+    "q_labels": 0.0003000963467218423,
+    "q_confidence": 0.28406488398907015,
+    "pass_labels@2000": 0.548656470960571,
+    "pass_labels@N": 0.027277403894477997,
+    "pass_confidence@2000": 5.588939821132278e-291,
+    "pass_confidence@N": 0.0
+   },
+   "converter": {
+    "q_labels": 0.0,
+    "q_confidence": 4.738363369292247e-05,
+    "pass_labels@2000": 1.0,
+    "pass_labels@N": 1.0,
+    "pass_confidence@2000": 0.9095825575687199,
+    "pass_confidence@N": 0.5663080584321756
+   }
+  },
+  {
+   "dataset": "ToN-IoT",
+   "model": "xgboost_hist",
+   "crossing_probes": 13870,
+   "gate_seconds": {
+    "build": 0.09,
+    "onnxruntime": 0.04,
+    "numpy_engine": 0.91,
+    "total": 1.04
+   },
+   "runtime": {
+    "q_labels": 0.3898093598471088,
+    "q_confidence": 0.5922638320724022,
+    "pass_labels@2000": 0.0,
+    "pass_labels@N": 0.0,
+    "pass_confidence@2000": 0.0,
+    "pass_confidence@N": 0.0
+   },
+   "converter": {
+    "q_labels": 0.0026692780313679657,
+    "q_confidence": 0.17051790311626364,
+    "pass_labels@2000": 0.004768641514070825,
+    "pass_labels@N": 7.937195418267797e-17,
+    "pass_confidence@2000": 4.1118166826462487e-163,
+    "pass_confidence@N": 0.0
+   }
+  }
+ ]
+}

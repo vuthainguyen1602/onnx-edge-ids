@@ -16,6 +16,10 @@ builds one probe per internal node of the forest, without any dataset:
    successor.
 
 Features the path does not constrain take the scaler offset (scaled value 0).
+Where a path interval is narrower than float32 resolves after inverse scaling,
+the midpoint of step 1 can miss the node; with ``reroute=True`` such a node is
+routed again in the float32 order (a value between its ancestors' crossings),
+and a node that no finite float32 row reaches is reported as unreachable.
 The release gate builds the probes from the ONNX graph itself (``.onnx``), the
 reference runtime's own thresholds, so an exporter that mis-reads the graph
 cannot move the probes with it; a ``.npz`` artifact is also accepted.
@@ -194,10 +198,55 @@ def crossing_values(forest, internal, start):
     return ok, np.where(ok, _unordered(lo), start)
 
 
-def build_probes(model_path, variants=VARIANTS):
+def float32_routes(forest, nodes):
+    """Per node, whether some finite float32 row reaches it under float32 scaling, and such a row.
+
+    For a positive scale each ancestor's decision is monotone in its raw feature, so a left
+    turn at ancestor p bounds the feature above by p's crossing c_A(p) and a right turn bounds
+    it below by c_A(p)'s successor: the raw values that follow the path form one float32
+    interval per feature. The node is reachable iff every interval is non-empty; the row takes
+    a value inside each interval and the scaler offset elsewhere. A node with a non-positive
+    scale or no crossing on its path is reported as not routable here.
+    """
+    parent, went_left = _parents(forest)
+    internal = np.flatnonzero(~forest.is_leaf)
+    g_all = forest.feature[internal]
+    with np.errstate(divide="ignore", invalid="ignore"):
+        start = (forest.threshold[internal] / forest.scale[g_all] + forest.offset[g_all]).astype(np.float32)
+    found, last_true = crossing_values(forest, internal, start)
+    crossing = dict(zip(internal.tolist(), _ordered(last_true).tolist()))
+    has = dict(zip(internal.tolist(), found.tolist()))
+    kmax = int(_ordered(np.float32(np.finfo(np.float32).max)))
+    ok = np.ones(len(nodes), dtype=bool)
+    rows = np.tile(forest.offset.astype(np.float32), (len(nodes), 1))
+    for i, v in enumerate(np.asarray(nodes, dtype=np.int64)):
+        lo, hi = {}, {}
+        cur = int(v)
+        while parent[cur] >= 0 and ok[i]:
+            p = int(parent[cur])
+            g = int(forest.feature[p])
+            if not has[p]:
+                ok[i] = False
+            elif went_left[cur]:
+                hi[g] = min(hi.get(g, kmax), crossing[p])
+            else:
+                lo[g] = max(lo.get(g, -kmax), crossing[p] + 1)
+            cur = p
+        for g in set(lo) | set(hi):
+            a, b = lo.get(g, -kmax), hi.get(g, kmax)
+            if a > b:
+                ok[i] = False
+                break
+            rows[i, g] = _unordered(np.int64((a + b) // 2))
+    return ok, rows
+
+
+def build_probes(model_path, variants=VARIANTS, reroute=False):
     """Build the boundary probe set for the forest at ``model_path`` (``.onnx`` graph or ``.npz`` artifact).
 
-    ``variants`` selects from ALL_VARIANTS; the default is the three-probe set.
+    ``variants`` selects from ALL_VARIANTS; the default is the three-probe set. With
+    ``reroute``, a node that its midpoint row does not reach under float32 gets a row routed
+    in the float32 order instead (see ``float32_routes``), where one exists.
     """
     forest = load_forest_arrays(model_path, np.float64)
     internal = np.flatnonzero(~forest.is_leaf)
@@ -219,15 +268,29 @@ def build_probes(model_path, variants=VARIANTS):
         values["crossing_true_side"] = last_true
         fmax = np.finfo(np.float32).max   # a fallback at the largest float32 has no finite successor
         values["crossing_false_side"] = np.minimum(np.nextafter(last_true, np.float32(np.inf)), fmax)
-    rows, node, variant = [], [], []
-    for k, name in enumerate(ALL_VARIANTS):
-        if name not in variants:
-            continue
-        block = base.copy()
-        block[np.arange(len(internal)), feat] = values[name]
-        rows.append(block)
-        node.append(internal)
-        variant.append(np.full(len(internal), k, dtype=np.int64))
+    def assemble(base):
+        rows, node, variant = [], [], []
+        for k, name in enumerate(ALL_VARIANTS):
+            if name not in variants:
+                continue
+            block = base.copy()
+            block[np.arange(len(internal)), feat] = values[name]
+            rows.append(block)
+            node.append(internal)
+            variant.append(np.full(len(internal), k, dtype=np.int64))
+        return rows, node, variant
+
+    rows, node, variant = assemble(base)
+    if reroute:
+        trace = ProbeSet(rows=np.concatenate(rows), node=np.concatenate(node), variant=np.concatenate(variant),
+                         internal_nodes=int(len(internal)), distinct_pairs=0)
+        hit = _probe_hits(load_forest_arrays(model_path, np.float32), trace, np.float32)
+        missed = np.flatnonzero(~hit.reshape(len(rows), len(internal)).any(axis=0))
+        if len(missed):
+            ok, routed = float32_routes(forest, internal[missed])
+            if ok.any():
+                base[missed[ok]] = routed[ok]
+                rows, node, variant = assemble(base)
     return ProbeSet(
         rows=np.concatenate(rows),
         node=np.concatenate(node),
@@ -270,7 +333,9 @@ def reach_report(model_path, probes, dtype=np.float32):
     A node is unreached when none of its probes passes through it under ``dtype``
     arithmetic (a path interval narrower than float32 resolves after inverse scaling).
     Its (feature, float32 threshold) pair is still exercised if some reached node splits
-    on the same pair; a fault confined to an unreached node escapes the probes either way.
+    on the same pair. An unreached node that no finite float32 row reaches at all is listed
+    in ``unreachable_in_float32``; a fault confined to it changes no output. A fault confined
+    to an unreached node that some row does reach escapes the probes.
     """
     forest = load_forest_arrays(model_path, dtype)
     hit = _probe_hits(forest, probes, dtype)
@@ -284,10 +349,15 @@ def reach_report(model_path, probes, dtype=np.float32):
 
     covered = set(pair(reached))
     elsewhere = np.array([p in covered for p in pair(unreached)], dtype=bool)
+    routable = float32_routes(load_forest_arrays(model_path, np.float64), unreached)[0] if len(unreached) \
+        else np.zeros(0, dtype=bool)
     return {
         "fraction_of_probes_reaching": float(hit.mean()) if len(hit) else 0.0,
         "nodes_targeted": int(len(targeted)),
         "unreached_nodes": unreached.tolist(),
         "unreached_pair_exercised_elsewhere": int(elsewhere.sum()),
         "unreached_pair_not_exercised": unreached[~elsewhere].tolist(),
+        # no finite float32 row follows the path: a fault confined to such a node changes no output
+        "unreachable_in_float32": unreached[~routable].tolist(),
+        "unreached_but_reachable": unreached[routable].tolist(),
     }

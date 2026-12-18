@@ -118,9 +118,12 @@ def main():
                          "threshold and one float32 step either side (the gate up to v0.6); both: all five.")
     ap.add_argument("--crossing-probes", action="store_true",
                     help="Deprecated alias for --probe-set both.")
-    ap.add_argument("--require-reach", action="store_true",
-                    help="Fail if any node is unreached by its probes or has no float32 crossing "
-                         "(the completeness guarantee does not cover such nodes)")
+    ap.add_argument("--require-reach", dest="require_reach", action="store_true", default=True,
+                    help="Fail if any node that some float32 row reaches is unreached by its probes, or a node "
+                         "has no float32 crossing (the completeness guarantee does not cover such nodes). Nodes "
+                         "that no finite float32 row reaches are reported but do not fail. On by default.")
+    ap.add_argument("--allow-unreached", dest="require_reach", action="store_false",
+                    help="Report such nodes without failing the release.")
     ap.add_argument("--tie-band", type=float, default=0.0,
                     help="Report a label difference as indeterminate, not as a failure, when both runtimes put "
                          "P(class 1) within this distance of 0.5 (an exact score tie; e.g. 1e-6). Default 0: off.")
@@ -176,10 +179,12 @@ def main():
         t0 = time.perf_counter()
         probe_set = "both" if args.crossing_probes else args.probe_set
         chosen = {"crossing": CROSSING_VARIANTS, "three": VARIANTS, "both": VARIANTS + CROSSING_VARIANTS}[probe_set]
-        probes = build_probes(args.onnx, chosen)
+        probes = build_probes(args.onnx, chosen, reroute=True)
         reach_info = reach_report(args.onnx, probes)
         reach = reach_info["fraction_of_probes_reaching"]
         unreached = reach_info["unreached_nodes"]
+        dead = reach_info["unreachable_in_float32"]
+        missed = reach_info["unreached_but_reachable"]
         no_crossing = probes.no_crossing_nodes.tolist() if any(v in chosen for v in CROSSING_VARIANTS) else []
         b_onnx_pred, b_onnx_conf, _ = run_engine("onnx", args.onnx, probes.rows, max(args.probe_batch, 20000))
         b_numpy_pred, b_numpy_conf, _ = run_engine("numpy", args.numpy, probes.rows, args.probe_batch)
@@ -199,12 +204,15 @@ def main():
               f"{len(unreached)} of {reach_info['nodes_targeted']:,} nodes unreached"
               + (f" ({reach_info['unreached_pair_exercised_elsewhere']} with their feature/threshold pair "
                  f"exercised at a reached node)" if unreached else ""))
+        if unreached:
+            print(f"[BOUNDARY] of those unreached  : {len(dead)} unreachable by any finite float32 row "
+                  f"(no output depends on them), {len(missed)} reachable but missed")
         if no_crossing:
             print(f"[BOUNDARY] no float32 crossing : {len(no_crossing)} nodes (non-positive scale or a decision "
                   f"constant over finite inputs); their crossing probes fall back to float32(x*)")
-        if args.require_reach and (unreached or no_crossing):
-            failures.append(f"boundary probes: {len(unreached)} unreached nodes, {len(no_crossing)} without a "
-                            f"float32 crossing (--require-reach)")
+        if args.require_reach and (missed or no_crossing):
+            failures.append(f"boundary probes: {len(missed)} reachable nodes unreached, {len(no_crossing)} without "
+                            f"a float32 crossing (pass --allow-unreached to report only)")
         print(f"[BOUNDARY] label disagreements : {b_disagree} {per_variant}"
               + (f", {b_ties} more at a tie (indeterminate)" if b_ties else ""))
         print(f"[BOUNDARY] max confidence delta: {b_delta:.3e}  ({time.perf_counter() - t0:.1f} s)")
@@ -245,6 +253,8 @@ def main():
             "unreached_nodes": unreached,
             "unreached_pair_exercised_elsewhere": reach_info["unreached_pair_exercised_elsewhere"],
             "unreached_pair_not_exercised": reach_info["unreached_pair_not_exercised"],
+            "unreachable_in_float32": dead,
+            "unreached_but_reachable": missed,
             "no_crossing_nodes": no_crossing,
             "label_disagreements": b_disagree,
             "label_disagreements_by_variant": per_variant,

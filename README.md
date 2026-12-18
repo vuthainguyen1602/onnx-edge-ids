@@ -80,12 +80,14 @@ command rather than only printing a warning, and it runs three checks:
   reports a label difference as indeterminate rather than a failure when both
   runtimes put P(class 1) within 1e-6 of 0.5: at such an exact tie the label
   depends on summation order, which ONNX Runtime varies with its thread count.
-  The gate also lists the nodes that none of their probes reaches (a path
-  interval narrower than float32 resolves) and says whether each one's
-  feature/threshold pair is exercised at a reached node, and any node without a
-  float32 crossing (a non-positive scale, or a decision that is the same for
-  every finite input); the guarantee does not cover either, and
-  `--require-reach` fails the gate if any exist.
+  Where the midpoint routing row misses a node (a path interval narrower than
+  float32 resolves), the gate routes it again in the float32 order, between its
+  ancestors' crossings. It lists the nodes that remain unreached, split into
+  those no finite float32 row reaches (no output depends on them) and those it
+  missed, and any node without a float32 crossing (a non-positive scale, or a
+  decision that is the same for every finite input). By default the gate fails
+  on a missed reachable node or a node without a crossing, which the guarantee
+  does not cover; `--allow-unreached` only reports them.
   When the probes fail, the gate also says where: the failing probes' own
   target nodes give a scope (one threshold, one or two features, or global),
   and walking the NumPy artifact and the graph side by side on those probes

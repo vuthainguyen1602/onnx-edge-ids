@@ -240,6 +240,12 @@ python research/code/experiments/exp55_gate_scaling.py
 python research/code/experiments/exp56_scaling_float64.py
 # structure check: cost and false alarms on the thirteen correct artifacts (~1 min; needs the exp5 and exp10 models)
 python research/code/experiments/exp57_structure_check.py
+# unreached nodes: float32 feasibility, rerouting, release policy and verdicts on rerouted probes (~1 min; needs the exp5 and exp10 models, no data)
+python research/code/experiments/exp58_unreached_feasibility.py
+# one-node faults over seeds 0-9 and four fault sizes, all six generators at equal rows, timing, paired McNemar tests (~25 min on an M3)
+python research/code/experiments/exp59_baselines_seeds_distance.py --data $DATA
+# replay pass probability at the crossing pair's row count, from exp16/exp17/exp32 (seconds, no runs)
+python research/code/experiments/exp60_replay_equal_rows.py
 # Hummingbird on a CUDA GPU (Jetson Orin, JetPack 6.2 with cuda-libraries-12-6 installed): venv with NVIDIA's JetPack 6.1
 # PyTorch wheel (torch-2.5.0a0+872d972e41.nv24.08), numpy<2, hummingbird-ml, onnxruntime==1.23.2; cusparseLt 0.6.2.3 from
 # NVIDIA's redistributable archive on LD_LIBRARY_PATH (~25 min on the board)
@@ -461,6 +467,9 @@ Paths are relative to `research/code/`.
 | Gate cost and reach on synthetic forests up to millions of split nodes | `results/exp55_gate_scaling.json` |
 | The float64 fault still caught on those forests | `results/exp56_scaling_float64.json` |
 | Structure check cost and false alarms | `results/exp57_structure_check.json` |
+| Unreached nodes: which no float32 row reaches (27 of 57), float32-order rerouting, `--require-reach` before and after, verdicts on rerouted probes | `results/exp58_unreached_feasibility.json` |
+| One-node faults over ten seeds and four fault sizes, equal rows, timing, McNemar/Holm (`tab:seeds10`) | `results/exp59_baselines_seeds_distance.json` |
+| Replay at the crossing pair's row count (RQ1, equal rows) | `results/exp60_replay_equal_rows.json` |
 | Leafparity vs the data-free probes on the same converter faults, incl. multi-node faults | `results/exp43_converter_faults_leafparity.json` |
 | Fault benchmark: class, provenance, Theorem 1 coverage and outcomes of every fault | `results/exp44_fault_benchmark.json` |
 | Temporal evaluation on CSE-CIC-IDS2018, day by day: parity vs detection | `results/exp45_temporal_drift.json` |

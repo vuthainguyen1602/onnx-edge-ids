@@ -80,3 +80,19 @@ def test_node_without_float32_crossing_is_reported(tmp_path):
     probes = build_probes(path, CROSSING_VARIANTS)
     assert probes.no_crossing_nodes.tolist() == [node]
     assert np.isfinite(probes.rows[probes.node == node]).all()   # the fallback stays a finite float32
+
+
+def test_reroute_reaches_every_float32_reachable_node():
+    from onnx_edge_ids.boundary_probe import CROSSING_VARIANTS, float32_routes, load_forest_arrays, reach_report
+    plain = reach_report(ONNX, build_probes(ONNX, CROSSING_VARIANTS))
+    assert plain["unreached_but_reachable"]           # the midpoint misses some reachable nodes
+    rerouted = build_probes(ONNX, CROSSING_VARIANTS, reroute=True)
+    rep = reach_report(ONNX, rerouted)
+    assert rep["unreached_but_reachable"] == []
+    assert rep["unreached_nodes"] == rep["unreachable_in_float32"] == plain["unreachable_in_float32"]
+    # nodes the midpoint already reached keep their probes
+    kept = ~np.isin(rerouted.node, plain["unreached_nodes"])
+    assert np.array_equal(rerouted.rows[kept], build_probes(ONNX, CROSSING_VARIANTS).rows[kept])
+    # an unreachable node really has an empty float32 interval on its path
+    ok, _ = float32_routes(load_forest_arrays(ONNX, np.float64), np.asarray(rep["unreachable_in_float32"]))
+    assert not ok.any()

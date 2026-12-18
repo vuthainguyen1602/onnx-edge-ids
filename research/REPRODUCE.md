@@ -151,7 +151,10 @@ The anomaly gate (autoencoder, scaler, threshold) is not redistributed. Copy `an
 
 ## Step 5: run the experiments
 
-Each script writes one JSON under `research/code/results/`, overwriting the committed file of the same name, so `git diff research/code/results/` afterwards shows exactly what changed against the paper. Run them from the repository root:
+Each script writes one JSON under `research/code/results/`, overwriting the committed file of the same name, so `git diff research/code/results/` afterwards shows exactly what changed against the paper. 
+`research/code/experiments/rerun_local.sh` runs the first experiments in one go: `exp1`, `exp2`, `exp2b`, `exp2c`, `exp3`, `exp4`, `exp5`, `exp5b` and `exp9`. Set `DATA` (required), and `SHIFTED`, `TRAIN` and `REPLAY_CSV` to run the steps that need them; a step whose input is unset is skipped. `exp3`, `exp4` and `exp9` also need the gate artifacts of Step 4. Every later experiment is run on its own, as listed below. For a check that needs no dataset, use `research/code/run_ease_checks.sh` (Step 2).
+
+Run them from the repository root:
 
 ```bash
 DATA=/path/to/data/test_data.parquet

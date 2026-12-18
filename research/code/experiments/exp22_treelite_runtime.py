@@ -1,7 +1,7 @@
 """Treelite as a third runtime of the same ONNX graphs: replay and data-free probes.
 
-The runtimes of the paper so far are ONNX Runtime and the NumPy engine written
-for it. This adds Treelite (GTIL, its reference C++ interpreter), built from the
+The paper's two runtimes are ONNX Runtime and the NumPy engine written for it.
+This adds Treelite (GTIL, its reference C++ interpreter), built from the
 node table of each exported ONNX graph (edgeids.treelite_forest), so that it
 serves the same graph rather than the training framework's model. Two builds:
 

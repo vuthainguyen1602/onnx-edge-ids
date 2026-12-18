@@ -1,0 +1,18 @@
+# Exact versions behind the EASE 2027 paper's numbers (Python 3.12.4, Apple M3; see research/REPRODUCE.md).
+# research/code/requirements.txt gives the lower bounds that the code accepts; install this file to
+# regenerate the committed result files exactly:  pip install -r research/code/requirements-lock.txt
+# Separate environments are still needed for the ONNX Runtime release sweep (exp5b, exp41, exp53),
+# Leafparity (exp21, exp43), Treelite (exp22) and Hummingbird (exp39, exp42), as REPRODUCE.md describes.
+numpy==2.5.3
+onnxruntime==1.30.0
+onnx==1.22.0
+scikit-learn==1.9.1
+scipy==1.18.1
+lightgbm==4.7.0
+xgboost==3.4.1
+skl2onnx==1.20.0
+onnxmltools==1.16.0
+pyarrow==25.0.1
+pandas==3.0.6
+joblib==1.6.0
+pytest==9.1.1

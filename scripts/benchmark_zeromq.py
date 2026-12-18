@@ -11,7 +11,6 @@ Evaluates high-speed inter-node flow transmission between Gate and Classifier:
 
 import argparse
 import multiprocessing as mp
-import os
 import sys
 import time
 from pathlib import Path

@@ -17,7 +17,6 @@ Writes research/code/results/exp51_margin_contiguous_saturation.json and prints 
 usage: python research/code/experiments/exp51_analyze.py results/exp51
 """
 import json
-import os
 import sys
 from pathlib import Path
 

@@ -5,7 +5,7 @@ import argparse
 import time
 
 from kafka.admin import KafkaAdminClient, NewTopic
-from kafka.errors import NoBrokersAvailable, TopicAlreadyExistsError, TopicAlreadyExistsError
+from kafka.errors import NoBrokersAvailable, TopicAlreadyExistsError
 
 
 def create_topics(bootstrap, topics, partitions, replication_factor=1, retries=30):

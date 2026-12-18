@@ -87,7 +87,6 @@ def evaluate(name, path, model, tmp):
     internal = ~f.is_leaf
     row = {"split_modes": {str(k): int(v) for k, v in collections.Counter(f.mode[internal].tolist()).items()},
            "nodes_with_missing_true": int(f.missing_true[internal].sum()), "internal_nodes": int(internal.sum())}
-    from edgeids.onnx_forest import parents
     kids = np.concatenate([f.left[internal], f.right[internal]])
     row["shared_children"] = int((np.bincount(kids, minlength=len(f.left)) > 1).sum())
     from onnx_edge_ids.boundary_probe import CROSSING_VARIANTS, build_probes

@@ -28,8 +28,6 @@ sys.path.insert(0, str(REPO_ROOT / "research" / "code"))
 from onnx_edge_ids.boundary_probe import (
     VARIANTS,
     build_probes,
-    load_forest_arrays,
-    probes_reaching_node,
 )
 from edgeids.forest import load_forest, predict_lockstep
 

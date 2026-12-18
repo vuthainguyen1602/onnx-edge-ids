@@ -2,7 +2,7 @@
 
 Full systems-paper treatment of the software in this repository: a framework-agnostic ONNX/NumPy serving toolkit for a two-stage Kafka edge intrusion detection pipeline on Jetson Orin Nano Super.
 
-The manuscript is kept outside this repository. This directory was called `lncs/` up to release v0.4.0; archived releases still use that name, and their paths are those of the old layout.
+The manuscript is kept outside this repository.
 
 ## Research question
 

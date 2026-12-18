@@ -65,7 +65,7 @@ def main():
 
     metadata = {
         "producer": "ONNX-EdgeIDS/scripts/export_numpy.py",
-        "source_model": os.path.abspath(args.model),
+        "source_model": os.path.basename(args.model),
         "feature_columns": list(feature_columns),
         "n_features": int(n_features),
         "n_classes": int(len(g["class_labels"])),

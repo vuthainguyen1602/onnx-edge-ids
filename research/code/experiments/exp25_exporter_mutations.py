@@ -1,8 +1,8 @@
 """Which gate catches an exporter that mis-reads the ONNX graph?
 
 The shipped gate compares ONNX Runtime with the NumPy engine serving the
-exported ``.npz``. Up to v0.4 it built its boundary probes from that same
-``.npz``, so an exporter bug that moves a threshold moves the probe with it.
+exported ``.npz``. Probes built from that same ``.npz`` would move with an
+exporter bug that moves a threshold, so the gate builds them from the graph.
 This injects exporter mutants into the ``.npz`` of two CICIDS2017 models (the
 deployed forest, BRANCH_LEQ with two score columns, and XGBoost, BRANCH_LT with
 one logistic column and a base value) and runs every gate on each:
@@ -12,7 +12,7 @@ one logistic column and a base value) and runs every gate on each:
     comparing labels only or also confidences at 1e-5;
   * probes built from the ``.npz`` (the old gate) and from the ONNX graph (the
     new gate), and the two exact-crossing probes per node built from the graph
-    (the gate's --crossing-probes): label flips and probes over 1e-5 against
+    (the gate's --probe-set both): label flips and probes over 1e-5 against
     ONNX Runtime.
 
 Mutants (one exporter defect each):

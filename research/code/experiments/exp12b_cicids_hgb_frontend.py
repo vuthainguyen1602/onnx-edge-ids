@@ -1,11 +1,11 @@
 """The skl2onnx HistGradientBoosting threshold-rounding defect on CICIDS2017.
 
-exp12 shows the defect on a toy dataset; exp5's Table 3 reports a 1,362-flow
+exp12 shows the defect on a toy dataset; exp5 reports a 1,362-flow
 framework-vs-export gap for the CICIDS2017 HistGradientBoosting. This splits
 that gap into its two causes, under the released converter and under main:
 
   native_float64_scaler_vs_ort : framework (fed the float64 scikit-learn scaler)
-                                 vs ONNX Runtime -- the Table 3 number.
+                                 vs ONNX Runtime -- the number exp5 reports.
   native_float32_scaled_vs_ort : framework fed the graph's own float32 Scaler
                                  output -- isolates the trees from the front end.
 

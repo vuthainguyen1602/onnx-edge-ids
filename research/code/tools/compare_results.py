@@ -12,7 +12,7 @@ import math
 import re
 import sys
 
-SKIP = re.compile(r"(sec|seconds|time|timing|_s$|_ms$|per_s|rows_s|throughput|speed|elapsed|date|stamp|"
+SKIP = re.compile(r"(sec|seconds|time|timing|_s$|_ms$|_ms_|per_s|rows_s|throughput|speed|elapsed|date|stamp|generated|"
                   r"host|platform|machine|cpu|version|python|path|dir)", re.I)
 
 

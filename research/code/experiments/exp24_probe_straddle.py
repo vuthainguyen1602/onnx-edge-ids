@@ -1,7 +1,7 @@
 """Do the three boundary probes straddle the threshold after float32 scaling?
 
-The probes of Section 4 place feature g(v) on float32(x*(v)), x*(v) = theta/s + o
-(Eq. 1, evaluated in float64), and on its float32 predecessor and successor, in
+The three-probe set places feature g(v) on float32(x*(v)), x*(v) = theta/s + o
+(evaluated in float64), and on its float32 predecessor and successor, in
 RAW space. The served graph compares the float32 SCALED value
 z = (x - o) * s against theta. This asks, on the data-free probe set of all
 thirteen models (exp19):

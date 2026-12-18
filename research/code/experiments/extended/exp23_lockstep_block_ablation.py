@@ -7,8 +7,8 @@ flows. This sweeps the budget from 1,024 pairs to whole-forest at the batch
 sizes of exp1, on the same real flows and with the same best-of-five timer, and
 checks that every budget returns the same labels.
 
-    python research/code/experiments/exp23_lockstep_block_ablation.py --data test_data.parquet
-    PYTHONPATH=research/code python research/code/experiments/exp23_lockstep_block_ablation.py --npy rows.npy   # on a board without pandas or the installed library
+    python research/code/experiments/extended/exp23_lockstep_block_ablation.py --data test_data.parquet
+    PYTHONPATH=research/code python research/code/experiments/extended/exp23_lockstep_block_ablation.py --npy rows.npy   # on a board without pandas or the installed library
 
 --export-npy writes the 20,000 rows used here, so a board can run the same rows.
 """

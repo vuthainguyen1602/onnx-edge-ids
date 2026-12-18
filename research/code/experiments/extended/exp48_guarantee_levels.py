@@ -22,7 +22,7 @@ exp43 (no Scaler). Both sides are the float32 traversal of the graph (onnx_fores
 reference graph against the faulty one, on the gate's data-free crossing-pair probes built
 from the reference graph.
 
-    python research/code/experiments/exp48_guarantee_levels.py
+    python research/code/experiments/extended/exp48_guarantee_levels.py
 """
 
 import argparse
@@ -38,7 +38,7 @@ from edgeids.graph_faults import Graph, graph_mutants
 from edgeids.onnx_forest import _go_true, _leaf_of_tree, load_onnx_forest, raw_scores, scale_input
 from edgeids.runtime import probabilities
 
-REPO = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", ".."))
+REPO = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", "..", ".."))
 sys.path.insert(0, os.path.join(REPO, "src"))
 from onnx_edge_ids.boundary_probe import CROSSING_VARIANTS, build_probes  # noqa: E402
 

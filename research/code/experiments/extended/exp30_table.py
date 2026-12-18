@@ -6,7 +6,7 @@ Engine mutants count only those that some generator detects (the rest change
 no output beyond the tolerance and are treated as equivalent). Single-node faults
 are shown twice, comparing probabilities and comparing margins.
 
-    python research/code/experiments/exp30_table.py
+    python research/code/experiments/extended/exp30_table.py
 """
 
 import json

@@ -7,7 +7,7 @@ divergence, artifact vs. graph): the kind it reports, top-1 (its most frequent
 first-divergence node, or the base value, is a faulty element) and precision
 (share of reported first divergences, weighted by probes, on faulty elements).
 
-    python research/code/experiments/exp29_table.py
+    python research/code/experiments/extended/exp29_table.py
 """
 
 import json

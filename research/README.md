@@ -8,7 +8,7 @@ this repository.
 | Path | What it is |
 |---|---|
 | [`REPRODUCE.md`](REPRODUCE.md) | Step-by-step guide from a bare clone; maps every table and number of the paper to its script and result file |
-| [`code/experiments/`](code/experiments/) | One script per experiment (`expN_*.py`), board runners (`*.sh`) |
+| [`code/experiments/`](code/experiments/) | Scripts behind the EASE 2027 paper (`expN_*.py`), board runners (`*.sh`); `extended/` holds the rest |
 | [`code/results/`](code/results/), [`code/results_jetson/`](code/results_jetson/) | Result files behind every number (workstation and on-board) |
 | [`code/edgeids/`](code/edgeids/) | Shared experiment library: traversals, probes, fault injection |
 | [`code/tests/`](code/tests/) | Tests that run without any dataset |

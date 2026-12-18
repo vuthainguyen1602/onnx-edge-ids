@@ -17,7 +17,7 @@ them: the NumPy float32 traversal (onnx_forest, which reads equality modes and m
 flags) against ONNX Runtime, the training framework against ONNX Runtime, and the shipped
 NumPy engine (src/, via the exporter) against ONNX Runtime, each as failing probes by kind.
 
-    .lpvenv/bin/python research/code/experiments/exp50_split_modes.py --cicids-train $TRAIN --cicids-test $DATA --unsw $UNSW \\
+    .lpvenv/bin/python research/code/experiments/extended/exp50_split_modes.py --cicids-train $TRAIN --cicids-test $DATA --unsw $UNSW \\
         --fixed-python .e3venv/bin/python      # .e3venv with onnxmltools@b9f9169bfb, as left by exp47
 """
 
@@ -38,7 +38,7 @@ from edgeids.onnx_forest import load_onnx_forest, reaches
 from edgeids.probes_ext import KINDS, build
 from edgeids.runtime import numpy_probs, ort_probs
 
-REPO = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", ".."))
+REPO = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", "..", ".."))
 sys.path.insert(0, os.path.join(REPO, "src"))
 TOL = 1e-5
 

@@ -1,6 +1,6 @@
 """Print the exporter-fault table (LaTeX rows) from exp25_exporter_mutations.json.
 
-    python research/code/experiments/exp25_table.py
+    python research/code/experiments/extended/exp25_table.py
 """
 
 import json

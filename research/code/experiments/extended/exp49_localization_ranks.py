@@ -20,7 +20,7 @@ tree level; Leafparity names leaves. Tree level: the same for both.
 Probes fail on margins for XGBoost (logistic) and on probabilities for the random forest,
 as in exp43, against the training model. Models and faults are those of exp43.
 
-    .lpvenv/bin/python research/code/experiments/exp49_localization_ranks.py --cicids-train $TRAIN --cicids-test $DATA
+    .lpvenv/bin/python research/code/experiments/extended/exp49_localization_ranks.py --cicids-train $TRAIN --cicids-test $DATA
 """
 
 import argparse
@@ -38,9 +38,9 @@ from edgeids.graph_faults import Graph, graph_mutants
 from edgeids.models import build_models
 from edgeids.runtime import ort_probs
 
-REPO = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", ".."))
+REPO = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", "..", ".."))
 sys.path.insert(0, os.path.join(REPO, "src"))
-sys.path.insert(0, os.path.dirname(__file__))
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from onnx_edge_ids.boundary_probe import CROSSING_VARIANTS, build_probes  # noqa: E402
 from exp43_converter_faults_leafparity import export, margin_graph  # noqa: E402
 

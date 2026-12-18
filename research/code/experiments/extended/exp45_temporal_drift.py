@@ -26,7 +26,7 @@ Per test day (at most --day-rows rows) and model, kept apart:
   4. drift: population stability index of each feature against the training days, and
      the attack rate and share of attacks of unseen types.
 
-    python research/code/experiments/exp45_temporal_drift.py --data2018 $DATA2018
+    python research/code/experiments/extended/exp45_temporal_drift.py --data2018 $DATA2018
 """
 
 import argparse
@@ -44,7 +44,7 @@ from edgeids.models import build_models, export_pipeline
 from edgeids.onnx_forest import load_onnx_forest
 from edgeids.runtime import numpy_probs, ort_probs
 
-REPO = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", ".."))
+REPO = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", "..", ".."))
 sys.path.insert(0, os.path.join(REPO, "src"))
 from onnx_edge_ids.boundary_probe import CROSSING_VARIANTS, build_probes  # noqa: E402
 

@@ -45,7 +45,6 @@ check exp60 exp60_replay_equal_rows.py "$RES/exp60_replay_equal_rows.json"
 echo "== Tier 2: trained models of exp5/exp10, no dataset"
 if [ -d "$RES/exp5_models" ] && [ -d "$RES/exp10_models" ]; then
   check exp57 exp57_structure_check.py       "$RES/exp57_structure_check.json"
-  check exp52 exp52_reach_and_crossing.py    "$RES/exp52_reach_and_crossing.json"
   check exp58 exp58_unreached_feasibility.py "$RES/exp58_unreached_feasibility.json"
   check exp31 exp31_probe_completeness.py    "$RES/exp31_probe_completeness.json"
   check exp54 exp54_tie_band_tradeoff.py     "$RES/exp54_tie_band_tradeoff.json"

@@ -25,7 +25,7 @@ import numpy as np
 from edgeids.data import ARTIFACTS, RESULTS
 from edgeids.models import MODEL_KEYS
 
-REPO = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", ".."))
+REPO = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", "..", ".."))
 sys.path.insert(0, os.path.join(REPO, "src"))
 from onnx_edge_ids import create_inference_engine  # noqa: E402
 from onnx_edge_ids.boundary_probe import build_probes, load_forest_arrays  # noqa: E402

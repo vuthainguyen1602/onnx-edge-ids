@@ -28,7 +28,7 @@ from edgeids.onnx_forest import load_onnx_forest
 from edgeids.runtime import ort_probs, probabilities
 from edgeids.treelite_forest import to_treelite, treelite_scores
 
-REPO = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", ".."))
+REPO = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", "..", ".."))
 sys.path.insert(0, os.path.join(REPO, "src"))
 from onnx_edge_ids.boundary_probe import CROSSING_VARIANTS, VARIANTS, build_probes  # noqa: E402
 

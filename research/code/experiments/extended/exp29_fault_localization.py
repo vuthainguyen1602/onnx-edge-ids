@@ -34,7 +34,7 @@ from edgeids.data import ARTIFACTS, RESULTS
 from edgeids.faults import exporter_mutants, fault_scorers
 from edgeids.forest import load_forest
 
-REPO = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", ".."))
+REPO = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", "..", ".."))
 sys.path.insert(0, os.path.join(REPO, "src"))
 from onnx_edge_ids import create_inference_engine  # noqa: E402
 from onnx_edge_ids.boundary_probe import build_probes  # noqa: E402

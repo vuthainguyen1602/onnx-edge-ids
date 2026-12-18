@@ -1,21 +1,10 @@
-"""A converter defect the parity gate catches: HistGradientBoosting thresholds in skl2onnx 1.20.0.
+"""skl2onnx HistGradientBoosting thresholds rounded to float32, on a toy dataset.
 
-scikit-learn compares a float32 input, widened to float64, with a float64
-threshold. skl2onnx 1.20.0 (the latest release on PyPI when this was run)
-writes that threshold rounded to the nearest float32 for HistGradientBoosting,
-although it adjusts it for decision trees and forests. When the float32 lands
-above the float64 threshold, the float32 input equal to it goes right in
-scikit-learn and left in ONNX Runtime. Upstream fixed this on main
-(onnx/sklearn-onnx pull request 1227, merged 2026-02-25).
+Trains on scikit-learn's breast-cancer data and compares scikit-learn with ONNX Runtime on the
+training rows and on probes at every split. Run once per skl2onnx version; writes
+results/exp12_hgb_threshold_rounding_skl2onnx_<version>.json.
 
-No dataset is needed. A classifier is trained on scikit-learn's breast-cancer
-data in its native float64, exported with default settings, and both sides are
-given the same float32 inputs: the training rows, and for every split the
-largest float32 not above its threshold and that value's two neighbours,
-written into the mean row. Run it once per skl2onnx version:
-
-    python exp12_hgb_threshold_rounding.py                       # installed release
-    pip install git+https://github.com/onnx/sklearn-onnx.git@main && python exp12_hgb_threshold_rounding.py
+    python research/code/experiments/exp12_hgb_threshold_rounding.py
 """
 
 import argparse

@@ -1,19 +1,10 @@
-"""The skl2onnx HistGradientBoosting threshold-rounding defect on CICIDS2017.
+"""The skl2onnx HistGradientBoosting rounding on CICIDS2017, separated from the scaler difference.
 
-exp12 shows the defect on a toy dataset; exp5 reports a 1,362-flow
-framework-vs-export gap for the CICIDS2017 HistGradientBoosting. This splits
-that gap into its two causes, under the released converter and under main:
+Compares the framework with ONNX Runtime twice: fed the float64 scikit-learn scaler, and fed the
+graph's own float32 Scaler output. Run once per skl2onnx version; writes
+results/exp12b_cicids_hgb_frontend_skl2onnx_<version>.json.
 
-  native_float64_scaler_vs_ort : framework (fed the float64 scikit-learn scaler)
-                                 vs ONNX Runtime -- the number exp5 reports.
-  native_float32_scaled_vs_ort : framework fed the graph's own float32 Scaler
-                                 output -- isolates the trees from the front end.
-
-Under skl2onnx 1.20.0 the second number is the threshold rounding; onnx/sklearn-onnx
-PR 1227 (on main) takes it to 0. Run once per installed converter version:
-
-    python exp12b_cicids_hgb_frontend.py --train train_data.parquet --test test_data.parquet
-    pip install git+https://github.com/onnx/sklearn-onnx.git@main && python exp12b_cicids_hgb_frontend.py ...
+    python research/code/experiments/exp12b_cicids_hgb_frontend.py --train $TRAIN --test $DATA
 """
 
 import argparse

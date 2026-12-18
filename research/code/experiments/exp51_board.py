@@ -1,15 +1,9 @@
-"""exp51, board side: runtime outputs on the staged inputs of exp51_prepare.py.
+"""exp51, board: NumPy traversals and ONNX Runtime (probabilities and margins) on the staged inputs.
 
-  --numpy        NumPy traversal of the graph in float32 and float64 (edgeids.onnx_forest.raw_scores),
-                 written as np32_score_<set>.npy / np64_score_<set>.npy (the margin, before any transform)
-  --ort TAG      ONNX Runtime on model.onnx (probability of class 1) and model_margin.onnx (margin),
-                 written as <TAG>_prob_<set>.npy / <TAG>_margin_<set>.npy
-  --providers    comma list, e.g. CUDAExecutionProvider,CPUExecutionProvider; with CUDA the op placement
-                 read from ORT's profiler goes to <TAG>_placement.json, so it shows what ran on the GPU
+Needs numpy and onnxruntime only; existing outputs are skipped, so a rerun resumes.
 
-Sets: test (the dataset's x_test.npy), crossing, three. Existing outputs are skipped, so a rerun resumes.
-Needs numpy and onnxruntime only (the `onnx` package is stubbed: only the graph loader uses it).
-usage: python exp51_board.py <root> --numpy | --ort cpu123 | --ort cuda124 --providers CUDAExecutionProvider,CPUExecutionProvider
+    python research/code/experiments/exp51_board.py <root> --numpy
+    python research/code/experiments/exp51_board.py <root> --ort cpu123
 """
 import argparse
 import json

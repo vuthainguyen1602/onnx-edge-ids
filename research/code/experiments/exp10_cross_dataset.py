@@ -1,23 +1,12 @@
-"""Does boundary-directed parity testing carry over to other intrusion datasets?
+"""The exp5 study on another labelled flow dataset (UNSW-NB15, ToN-IoT, ...).
 
-exp5 trains several tree-ensemble families on CICIDS2017 only. This trains the
-same families, with the same StandardScaler front end and the same exporters,
-on another labelled flow dataset (UNSW-NB15, ToN-IoT, CSE-CIC-IDS2018, ...),
-then runs exp5's probe on each export: threshold sharing, float32/float64
-NumPy traversal vs ONNX Runtime, framework vs ONNX Runtime, on boundary probes
-and on the dataset's own held-out rows. One run handles one dataset and adds
-it to the results file under --name.
+Trains the same four families with the same front end and exporters and runs exp5's probe on each
+export. Identifier columns (addresses, ports, timestamps, row ids) are dropped; the features used are
+written to the report. One run adds one dataset to results/exp10_cross_dataset.json.
 
-Each dataset has its own feature space. Features are the numeric columns of
-the input minus the label columns and minus identifier columns (addresses,
-ports, timestamps, row ids), which let a model learn the capture rather than
-the traffic; the columns actually used are written to the report so the
-choice can be audited, and --drop / --keep override it.
-
-    python research/code/experiments/exp10_cross_dataset.py --name UNSW-NB15 \
-        --train UNSW_NB15_training-set.csv --test UNSW_NB15_testing-set.csv --label-col label
-    python research/code/experiments/exp10_cross_dataset.py --name ToN-IoT \
-        --train train_test_network.csv --label-col label          # no --test: 70/30 split
+    python research/code/experiments/exp10_cross_dataset.py --name UNSW-NB15 --train UNSW_NB15_training-set.csv \\
+        --test UNSW_NB15_testing-set.csv --label-col label
+    python research/code/experiments/exp10_cross_dataset.py --name ToN-IoT --train train_test_network.csv --label-col label
 """
 
 import argparse

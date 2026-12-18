@@ -1,13 +1,8 @@
-"""Replay at the probes' row count: how often does it pass each runtime and converter divergence?
+"""Chance that a uniform replay of N rows passes each divergence, for N = 2,000 and the crossing pair's size.
 
-The paper's replay gate draws 2,000 rows; the traffic-free crossing pair runs 10,980 to 484,174
-rows per model. Both run through the same two runtimes, so equal rows cost equal execution time
-(the probes add at most 10 s of building, exp32; replay needs a recording of that size). From
-the fraction q of the test split that trips each check (exp16, exp17) and the crossing-pair size
-(exp32), this reports the probability (1 - q)^N that a uniform replay of N rows passes, for N =
-2,000 and N = the crossing pair's size, comparing labels or also confidences at 1e-5.
+From exp16, exp17 and exp32; no new runs. Writes results/exp60_replay_equal_rows.json.
 
-    python exp60_replay_equal_rows.py
+    python research/code/experiments/exp60_replay_equal_rows.py
 """
 
 import json

@@ -1,8 +1,5 @@
 """Print the cross-dataset parity table (LaTeX rows) from exp10_cross_dataset.json.
 
-Every number comes from the results file; a dataset or model that has not been
-run does not appear.
-
     python research/code/experiments/extended/exp10_table.py
 """
 

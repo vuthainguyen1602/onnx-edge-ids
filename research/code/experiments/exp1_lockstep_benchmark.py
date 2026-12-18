@@ -1,4 +1,9 @@
-"""Per-tree loop vs lockstep traversal on real flows: throughput by batch size, plus label check."""
+"""Per-tree loop vs lockstep traversal on real flows: throughput by batch size, plus a label check.
+
+Writes results/exp1_lockstep_benchmark.json.
+
+    python research/code/experiments/exp1_lockstep_benchmark.py --data $DATA
+"""
 
 import argparse
 import json

@@ -1,29 +1,9 @@
-"""Latency, throughput, energy, memory and CPU of each classifier backend across batch sizes (run ON a Jetson).
+"""Latency, throughput, energy, memory and CPU per classifier backend over batch sizes (run on a Jetson).
 
-exp8 measured the backends at one batch size (20) and exp20 measured energy at that
-batch size only; exp1/exp23 swept batch sizes for throughput alone. This sweeps
-batch sizes 1 to 2,000 for three backends, all on the deployed forest:
+Backends onnx, numpy and pertree on the deployed forest, batch 1 to 2,000, each window in its own
+child process; also times the release gate on the board. Writes results_jetson/exp46_board_batch_sweep.json.
 
-  * onnx     ONNX Runtime (CPU provider, default thread pool), as served;
-  * numpy    the shipped NumPy engine (block-lockstep traversal);
-  * pertree  the per-tree NumPy traversal of earlier releases (research/code/edgeids/forest.py).
-
-Each (backend, batch, repeat) window runs in its own child process, so peak memory is
-that of a process serving one backend. The child loads the model, warms up and reports
-READY; only then does the parent start tegrastats and let the child call predict back
-to back for --seconds on the replay rows. Idle windows (tegrastats with nothing running)
-separate the measured windows. Per window:
-
-  * per-call latency p50 / p95 / p99 and rows/s;
-  * CPU utilization: process CPU time over wall time (1.0 = one core busy);
-  * peak resident memory of the child (ru_maxrss);
-  * mean VDD_IN, and energy per row idle-subtracted as in exp20:
-    (P_window - P_idle) * seconds / rows, P_idle the mean of the idle windows either side.
-
-It also times the release gate on the board: building the crossing-pair probes from the
-ONNX graph and running them through both runtimes (test-generation overhead).
-
-    python exp46_board_batch_sweep.py --csv replay.csv --out exp46_board_batch_sweep.json
+    python research/code/experiments/exp46_board_batch_sweep.py --csv replay.csv --out exp46_board_batch_sweep.json
 """
 
 import argparse

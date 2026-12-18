@@ -1,20 +1,10 @@
 #!/usr/bin/env python
-# -*- coding: utf-8 -*-
 """Read a Scaler + TreeEnsembleClassifier ONNX graph into flat arrays.
 
-This is the single parser shared by the NumPy exporter, the boundary probes and
-the release gate's structure check, so the probes are built from the graph
-ONNX Runtime serves, not from the exporter's output.
-
-Supported: an optional ``ai.onnx.ml.Scaler`` in front of one
-``TreeEnsembleClassifier`` with ``BRANCH_LEQ`` or ``BRANCH_LT`` splits (the
-modes scikit-learn, LightGBM and XGBoost exports use), one or two score
-columns, ``base_values``, ``nodes_missing_value_tracks_true`` (a NaN input goes
-to the true branch where the flag is set, as ONNX Runtime routes it), and the
-NONE / LOGISTIC / SOFTMAX post-transforms. Any other split mode raises, and so
-does any other operator in the graph, except value-preserving output wrappers
-(Identity, a widening Cast, Mul by 1, an ArgMax label), so an unsupported graph
-fails loudly instead of being half-read.
+The one parser behind the NumPy exporter, the boundary probes and the gate's structure check.
+Supported: an optional ai.onnx.ml.Scaler, BRANCH_LEQ and BRANCH_LT splits, one or two score columns,
+base values, missing-value routing and the NONE / LOGISTIC / SOFTMAX post-transforms. Any other split
+mode or value-changing operator raises, so an unsupported graph is never half-read.
 """
 
 import json

@@ -1,15 +1,8 @@
-"""The release gate against the ONNX Runtime releases whose decision rule changed (1.26.0, 1.27.0).
+"""The float32 traversal against the installed ONNX Runtime, on probes and replay, for the thirteen models.
 
-exp5b found that ONNX Runtime 1.26.0 and 1.27.0 label single-column binary tree graphs as attack whenever
-the score is positive instead of above one half, relabelling 85% of the replayed flows of the scikit-learn
-random forest. That sweep ran replay only. The gate compares the NumPy engine's float32 traversal with
-whatever ONNX Runtime is installed, so the question here is whether the data-free probes see the change too.
+Run once per release, each in its own venv; writes results/exp41_ort_release_gate_<version>.json.
 
-For all thirteen models, against the installed ONNX Runtime: the float32 traversal on the data-free
-three-probe set and crossing pair (label flips, probes over 1e-5, verdict) and on replay of the whole test
-split (label flips, chance a 2,000-row replay passes). Run once per release, each in its own venv:
-
-    PYTHONPATH=research/code <venv>/bin/python research/code/experiments/exp41_ort_release_gate.py \
+    PYTHONPATH=research/code <venv>/bin/python research/code/experiments/exp41_ort_release_gate.py \\
         --cicids $DATA --unsw $UNSW --ton-iot $TON/train_test_network.csv
 """
 

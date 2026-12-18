@@ -1,21 +1,6 @@
-"""Leafparity on the twelve converter-parity pairs (training framework vs its ONNX export).
+"""Leafparity on the twelve converter pairs (training framework vs its ONNX export).
 
-Leafparity (github.com/Leafparity/leafparity) checks whether an exported ONNX
-tree ensemble is equivalent to the model it came from, by walking both over the
-whole input space with each runtime's arithmetic, and returns a proof or witness
-inputs. It answers the converter question of exp17/exp19, not the runtime
-question (two serving runtimes of one graph), so this compares it with replay
-and the boundary probes on the converter pairs only.
-
-The twelve pipelines (StandardScaler + model) are retrained exactly as exp17
-retrains them (seed 0, same library versions) and analysed against the ONNX
-files exp5/exp10 saved. Inputs are what the pipeline serves: float32 features
-without NaN (the feature builder maps non-finite values to 0), so the analysis
-runs with input_dtype=float32 and allow_missing=False. A test-split sample is
-passed as background so witnesses look like real flows.
-
-Run it from a venv that has leafparity and the training libraries at the versions
-of exp5 (scikit-learn 1.9.1, LightGBM 4.7.0, XGBoost 3.4.1, ONNX Runtime 1.30):
+Run from a venv with leafparity and the exp5 library versions. Writes results/exp21_leafparity.json.
 
     python research/code/experiments/exp21_leafparity.py --cicids-train $TRAIN --cicids-test $DATA \\
         --unsw $UNSW --ton-iot $TON/train_test_network.csv

@@ -1,7 +1,7 @@
-"""Boundary-directed probes: rows routed to a split node, placed on its threshold and one float32 step either side.
+"""Boundary probes: rows routed to a split node, placed on its threshold and one float32 step either side.
 
-Two forest representations are probed: the deployed NumPy artifact (edgeids.forest, BRANCH_LEQ only) and
-any ONNX TreeEnsemble graph (edgeids.onnx_forest). probe_model is the per-model study of exp5/exp10.
+Works on the deployed .npz artifact (edgeids.forest) and on any ONNX graph (edgeids.onnx_forest);
+probe_model is the per-model study of exp5 and exp10.
 """
 
 import numpy as np

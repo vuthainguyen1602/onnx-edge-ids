@@ -1,17 +1,9 @@
-"""Ablation: does the path-satisfying probe construction of exp2 earn its keep?
+"""Ablation: boundary values written into unrouted random rows instead of routed probes.
 
-exp2 builds one probe per internal node and routes it to that node by
-construction (walk to the root, satisfy every ancestor split). A cheaper gate
-skips the routing: for each of the forest's distinct (feature, threshold)
-pairs, write the boundary value (on threshold and one float32 step either
-side) into random replay rows and let the row's own path cross a node
-carrying that pair, or not. This script runs that unrouted baseline at the
-same probe budget and measures what routing buys: label-flip density against
-ONNX Runtime and the share of internal nodes actually exercised.
+Same probe budget as exp2; reports label flips against ONNX Runtime and the share of internal nodes
+whose comparison is actually evaluated on the probed value. Writes results/exp2b_probe_ablation.json.
 
-A probe "exercises" a node when its traversal visits that node and the node
-carries the probed (feature, threshold) pair, i.e. the comparison the probe
-was built to stress is actually evaluated on the probe's value.
+    python research/code/experiments/exp2b_probe_ablation.py --data $DATA
 """
 
 import argparse

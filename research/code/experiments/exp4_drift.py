@@ -1,10 +1,9 @@
-"""What survives distribution shift and what does not.
+"""The deployed detector, frozen, on CICIDS2017 and on shifted CSE-CIC-IDS2018 traffic.
 
-The model, gate and threshold are frozen as deployed (trained on CICIDS2017).
-They are run unchanged on the CICIDS2017 test split (in-distribution) and on the
-CSE-CIC-IDS2018 test split (shifted: different network, year and attack tools,
-same 29 features). Detection quality is expected to move; the serving
-guarantees (runtime parity, exact early exit) should not.
+Reports detection quality and serving parity (float32 traversal vs ONNX Runtime, exact early exit)
+on both test splits. Writes results/exp4_drift.json.
+
+    python research/code/experiments/exp4_drift.py --in-dist $DATA --shifted $DATA2018
 """
 
 import argparse

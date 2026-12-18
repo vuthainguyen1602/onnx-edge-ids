@@ -1,16 +1,8 @@
-"""How the shipped gate's probe check scales with forest size: more trees, deeper trees, more features.
+"""Time, memory and reach of the gate's crossing-pair check on synthetic forests up to millions of nodes.
 
-The thirteen models of the paper have 200 trees, depth at most 15 and 14 to 39 features (at most
-242,087 split nodes). This trains scikit-learn random forests behind a StandardScaler on synthetic
-data (make_classification), writes each as a Scaler + TreeEnsembleClassifier graph directly from the
-fitted tree arrays (skl2onnx's per-node Python conversion takes tens of minutes at millions of nodes;
-the graph has the same form as a skl2onnx random-forest export with two class columns), converts it
-with the shipped exporter, and times the gate's
-default crossing-pair check: probe construction, ONNX Runtime and the NumPy engine on the probes. It
-also records reach, the probe matrix size (probes x features x 4 bytes, the gate's memory floor) and
-whether the float32 NumPy engine agrees with ONNX Runtime.
+Writes results/exp55_gate_scaling.json.
 
-    python exp55_gate_scaling.py
+    python research/code/experiments/exp55_gate_scaling.py
 """
 
 import json

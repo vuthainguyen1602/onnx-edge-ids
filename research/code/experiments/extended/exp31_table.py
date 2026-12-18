@@ -1,10 +1,5 @@
 """Print the probe-completeness table (LaTeX rows) from exp31_probe_completeness.json.
 
-One row per arithmetic fault, over the thirteen models: the nodes at which the
-fault can be told apart from ONNX Runtime at all, the share of them the
-three-probe set and the crossing pair hit (lowest and highest model), and the
-median and largest number of float32 values in a node's disagreement set.
-
     python research/code/experiments/extended/exp31_table.py
 """
 

@@ -1,4 +1,7 @@
-"""Whole-forest lockstep (commit 59f2723) vs per-tree loop and block-lockstep on real flows."""
+"""Whole-forest lockstep vs per-tree loop and block-lockstep on real flows.
+
+    python research/code/experiments/extended/exp1b_whole_forest_lockstep.py --data $DATA
+"""
 
 import argparse
 import glob

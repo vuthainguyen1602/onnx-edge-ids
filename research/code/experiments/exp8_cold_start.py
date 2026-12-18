@@ -1,12 +1,4 @@
-"""Cold start per backend, page cache dropped before every repeat (run ON a board).
-
-For each repeat: sync and drop the page cache (needs passwordless sudo), then
-launch a fresh Python process that imports the package, builds the engine
-(model load) and predicts one row (first prediction). "To first verdict" is the
-wall time from launching that process to the first prediction returning, so it
-includes interpreter start-up and imports. The row is all zeros in the deployed
-feature order; its value does not change the work a forest traversal does by
-more than path length.
+"""Cold start per backend with the page cache dropped before every repeat (run on a board).
 
     python research/code/experiments/exp8_cold_start.py --reps 5 --out cold_start_<board>.json
 """

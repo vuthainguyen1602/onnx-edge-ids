@@ -1,12 +1,7 @@
-"""Faults injected into an exported ONNX tree-ensemble graph itself (converter faults, exp43).
+"""Faults written into an exported ONNX tree-ensemble graph, as a faulty converter would (exp43).
 
-``faults.py`` mutates the NumPy artifact exported from a correct graph, i.e. a second
-runtime. Here the graph is what is wrong, as a faulty converter would write it, so a
-checker that compares the training model with its export (Leafparity) and the
-data-free probes run against the training model can be compared on the same faults.
-
-Node ids are the global ids of ``onnx_forest.load_onnx_forest`` (sorted by tree, then
-node); ``Graph.order[i]`` is the attribute index of global node ``i``.
+Node ids are the global ids of onnx_forest.load_onnx_forest; Graph.order[i] is the attribute index
+of global node i.
 """
 
 import copy

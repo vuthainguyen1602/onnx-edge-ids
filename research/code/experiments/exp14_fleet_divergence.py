@@ -1,21 +1,10 @@
-"""A real attack flow given two verdicts by a mixed fleet.
+"""Attack flows that a mixed float32/float64 fleet labels differently after one feature change.
 
-The paper's fleet claim: when some boards serve the
-primary runtime (float32, the deployed one) and others the fallback, a flow
-whose features sit on shared thresholds can receive different verdicts depending
-on which board sees it. Here we construct such a flow from a real attack record
-and only features a flow's own sender shapes, and measure how far it has to move.
+Snaps one attacker-controllable feature of each attack flow onto the float32 values around a split
+threshold and counts variants that ONNX Runtime labels Attack and the float64 traversal Benign.
+Writes results/exp14_fleet_divergence.json.
 
-For each attack flow in the test split that ONNX Runtime labels Attack, and each
-attacker-controllable feature, we snap that one feature to the raw float32 values
-that bracket each distinct split threshold on it, leaving every other feature at
-its recorded value. A hit is a single-feature variant that ONNX Runtime (and the
-deployed float32 traversal) still labels Attack while a float64 traversal of the
-same graph labels Benign: an evasion against the fallback-running boards only.
-We report how many attack flows admit one, the size of the feature change, and
-how often the change is within the feature's own recorded range.
-
-    python exp14_fleet_divergence.py --data test_data.parquet [--attack-rows 4000]
+    python research/code/experiments/exp14_fleet_divergence.py --data $DATA [--attack-rows 4000]
 """
 
 import argparse

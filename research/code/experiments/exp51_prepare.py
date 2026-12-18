@@ -1,19 +1,7 @@
-"""exp51, Mac side: stage the inputs of the margin / contiguous-replay / saturation study.
+"""exp51, development machine: stage models, probes and framework outputs for the board.
 
-For the thirteen models (seed 0) this retrains each framework model exactly as exp5/exp10
-do, checks that its export matches the saved graph, and writes per model:
-
-  model.onnx           the saved graph (probabilities, ONNX Runtime's post-transform)
-  model_margin.onnx    the same graph with post_transform NONE (ONNX Runtime returns the margin)
-  forest.pkl           the graph read by edgeids.onnx_forest, for the NumPy traversals on the board
-  probes_crossing.npy  data-free crossing pair (the gate default), float32
-  probes_three.npy     data-free three-probe set, float32
-  fw_{prob,margin,label}_{test,crossing,three}.npy   the training framework's own outputs
-and per dataset x_test.npy (file order). The board script (exp51_board.py) adds the runtime outputs.
-
-usage: python research/code/experiments/exp51_prepare.py --out results/exp51 \
-           --cicids-train .../data/train_data.parquet --cicids-test .../data/test_data.parquet \
-           --unsw .../unsw_nb15 --ton .../train_test_network.csv
+    python research/code/experiments/exp51_prepare.py --out results/exp51 --cicids-train $TRAIN --cicids-test $DATA \\
+        --unsw $UNSW --ton $TON/train_test_network.csv
 """
 import argparse
 import json

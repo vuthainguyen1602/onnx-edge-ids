@@ -1,17 +1,9 @@
 """Dataset-free reproduction of the ONNX Runtime 1.26.0/1.27.0 label regression.
 
-skl2onnx exports a binary RandomForestClassifier as a TreeEnsembleClassifier with a
-single weight column (P(class 1) per leaf, summed over trees) and post_transform NONE.
-ONNX Runtime 1.26.0 and 1.27.0 return a negative first probability column for that
-graph and label a row as class 1 whenever P(class 1) > 0, not > 0.5. This script
-trains a small forest on synthetic data, exports it, and runs the same graph and
-inputs under each Python interpreter given (one per ONNX Runtime release), recording
-the release, platform and how many labels differ from P(class 1) > 0.5.
+Trains a small forest on synthetic data, exports it with skl2onnx and runs it under each given
+interpreter (one per release). Writes results/exp53_ort_regression_minimal.json.
 
-    python exp53_ort_regression_minimal.py /path/to/ort1.26.0/bin/python /path/to/ort1.27.0/bin/python
-    (each interpreter needs only onnxruntime and numpy; the current interpreter is run as control)
-
-Needs scikit-learn and skl2onnx in the current interpreter (as for exp5).
+    python research/code/experiments/exp53_ort_regression_minimal.py /path/to/ort1.26.0/bin/python /path/to/ort1.27.0/bin/python
 """
 
 import json

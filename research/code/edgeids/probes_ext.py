@@ -1,20 +1,8 @@
-"""Data-free probes for every split mode of TreeEnsemble and for missing-value routing (exp50).
+"""Data-free probes for every TreeEnsemble split mode and for missing values (exp50).
 
-The release gate's probe builder handles BRANCH_LEQ and BRANCH_LT, the modes that the tree
-converters in the paper emit for numeric splits. Converters also emit BRANCH_EQ (LightGBM's
-zero-as-missing splits, categorical splits written as equality chains) and attach a
-missing-value flag to each node. This builds, from the graph alone:
-
-  * monotone splits (LEQ, LT, GTE, GT): the crossing pair, the last raw float32 value on one
-    side of the node's float32 decision and the first on the other (Theorem 1 applies);
-  * equality splits (EQ, NEQ): the decision changes twice, so the probes are the raw values
-    whose float32-scaled value equals the threshold (the first and the last of them, if any),
-    and the last raw value below and the first above them;
-  * missing values: one probe with NaN in the node's feature, which a runtime routes by the
-    node's missing-value flag.
-
-Every probe is routed to its node by ``onnx_forest.path_rows`` with the unconstrained
-features at the scaler offset, as the gate does.
+Monotone splits get the crossing pair; equality splits the raw values whose scaled value equals the
+threshold and the values just outside them; every node one NaN probe. Probes are routed as the gate
+routes them.
 """
 
 from dataclasses import dataclass

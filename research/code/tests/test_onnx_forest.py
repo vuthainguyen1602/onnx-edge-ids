@@ -1,5 +1,4 @@
-"""The generic ONNX tree-ensemble traversal must agree with ONNX Runtime and, on the
-deployed artifact, reproduce the threshold-sharing numbers quoted in the paper."""
+"""The generic ONNX traversal agrees with ONNX Runtime and reproduces the deployed forest's threshold sharing."""
 
 import os
 

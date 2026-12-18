@@ -1,9 +1,4 @@
-"""Print the five-seed appendix table (LaTeX rows) from exp5_seeds_summary.json and exp10_seeds_summary.json.
-
-One row per trained model: the min-max over seeds 0-4 of probe flips, replay flips
-and the probability that a 2,000-row label-comparing replay passes, for the float64
-traversal and for the training framework, and float32 flips summed over the seeds.
-Every number comes from the two summary files.
+"""Print the five-seed table (LaTeX rows) from exp5_seeds_summary.json and exp10_seeds_summary.json.
 
     python research/code/experiments/seeds_table.py
 """

@@ -1,17 +1,8 @@
-"""The shipped exporter, engine and gate on all thirteen models.
+"""The shipped exporter, engine and gate on the thirteen models: structure check, flips, reach.
 
-This exports each of the thirteen graphs with the shipped
-``scripts/export_numpy.py`` and, on the gate's data-free probes built from the
-graph, reports:
+Writes results/exp28_shipped_toolkit_all_models.json.
 
-  * the structure check of the gate (NumPy artifact vs. graph at float32);
-  * label flips and the largest confidence difference of the shipped NumPy
-    engine against ONNX Runtime;
-  * which probes reach their node, and for nodes whose probes do not, whether
-    their (feature, threshold) pair is still exercised at another node that a
-    probe does reach.
-
-    python exp28_shipped_toolkit_all_models.py
+    python research/code/experiments/extended/exp28_shipped_toolkit_all_models.py
 """
 
 import json

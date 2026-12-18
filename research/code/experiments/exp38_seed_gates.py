@@ -1,24 +1,8 @@
-"""The gate measurements of exp16, exp17 and exp19 over training seeds 1-4 (seed 0 is in those files).
+"""The exp16, exp17 and exp19 gate measurements over training seeds 1-4.
 
-exp5/exp10 already give five-seed ranges for probe and replay label flips. The
-confidence-checking replay (exp16 runtime, exp17 converter) and the data-free
-gate (exp19, three-probe set and crossing pair) were single training runs. This
-retrains the twelve trained models per seed exactly as exp5 (CICIDS2017) and
-exp10 (UNSW-NB15, ToN-IoT) train them, exports each to ONNX, and records:
+Writes results/exp38_seed_gates.json.
 
-  * runtime parity (float64 traversal vs ONNX Runtime) and converter parity
-    (framework vs ONNX Runtime) on the replayed test split: label flips and the
-    chance that a 2,000-row replay passes, comparing labels only or also
-    confidences at 1e-5;
-  * float32 traversal on replay: label flips and largest probability deviation;
-  * the data-free gate with the three-probe set and with the crossing pair:
-    float32, float64 and framework verdicts (label flips, probes over 1e-5).
-
-Seeds change the CICIDS2017 training sample, the ToN-IoT 70/30 split and every
-model's own randomness, as in exp5/exp10; UNSW-NB15's training file is smaller
-than the 600,000-row sample, so there only the model's randomness changes.
-
-    python exp38_seed_gates.py --cicids-train $TRAIN --cicids-test $DATA --unsw $UNSW \
+    python research/code/experiments/exp38_seed_gates.py --cicids-train $TRAIN --cicids-test $DATA --unsw $UNSW \\
         --ton-iot $TON/train_test_network.csv --seeds 1,2,3,4
 """
 

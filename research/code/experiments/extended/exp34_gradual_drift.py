@@ -1,24 +1,8 @@
-"""Gradual drift: the frozen detector on traffic that moves from CICIDS2017 to CSE-CIC-IDS2018 step by step.
+"""The frozen detector on windows mixing CICIDS2017 and CSE-CIC-IDS2018 rows in growing shares.
 
-exp4 froze the detector and ran it on the whole 2018 test split, one abrupt
-shift. Here the same frozen gate, forest and threshold see windows of 10,000
-flows in which a share p of the rows comes from 2018 and the rest from 2017,
-for p from 0 to 1. Each window takes a run of consecutive rows from each split
-(the splits keep their captures' label phases) at a random offset, and the two
-runs are interleaved at random. Per window:
+Per window: detection, serving parity and the exp9 drift alarm. Writes results/exp34_gradual_drift.json.
 
-  * detection: classifier attack F1 and recall (ONNX Runtime labels), gate
-    attack recall, two-stage F1;
-  * serving parity: label differences of the float32 NumPy traversal (the
-    fallback) against ONNX Runtime, and of exact early exit against the full
-    forest;
-  * the label-free signal of exp9: the share of flows the early-exit rule cannot
-    settle at its first check, and whether exp9's alarm threshold for 10,000-row
-    windows (the largest rate over its calibration windows) fires.
-
-Five windows per share, seed 0.
-
-    python exp34_gradual_drift.py --in-dist $DATA --shifted $DATA2018
+    python research/code/experiments/extended/exp34_gradual_drift.py --in-dist $DATA --shifted $DATA2018
 """
 
 import argparse

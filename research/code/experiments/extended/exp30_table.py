@@ -1,11 +1,5 @@
 """Print the testing-baselines table (LaTeX rows) from exp30_testing_baselines.json.
 
-One row per model and fault group: how many faults each input generator
-detects at a 2,000-input budget and at the model's probe budget ("a / b").
-Engine mutants count only those that some generator detects (the rest change
-no output beyond the tolerance and are treated as equivalent). Single-node faults
-are shown twice, comparing probabilities and comparing margins.
-
     python research/code/experiments/extended/exp30_table.py
 """
 

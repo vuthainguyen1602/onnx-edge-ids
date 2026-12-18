@@ -1,11 +1,4 @@
-"""Aggregate exp8 classifier runs (and cold-start files) into exp8_summary.json.
-
-Per run (one directory from exp8_classifier_repeat.sh):
-  ms/row     engine_ms / batch_size of each batch in metrics.csv; mean, p95, p99
-  capacity   rows served / sum of engine_ms (inference-only rows/s)
-  RSS        max VmRSS of the classifier process while batches were arriving
-  power      mean tegrastats VDD_IN over that window (total board, not idle-subtracted)
-Across the repeats of a backend: mean and sample SD of each per-run figure.
+"""Aggregate exp8 classifier runs and cold-start files: ms/row, capacity, RSS and power per backend.
 
     python research/code/experiments/exp8_summary.py --series DIR [DIR ...] --cold A.json [B.json ...] --out exp8_summary.json
 """

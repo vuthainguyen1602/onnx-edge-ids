@@ -1,8 +1,4 @@
-"""Discard every batch a ZeroMQ gate forwards (run on the coordinator for exp6).
-
-exp6 measures the gate alone, but a ZeroMQ PUSH socket with no peer queues and
-then blocks, so something has to drain the gate's output. This binds a PULL
-socket, counts rows and batches, and prints the totals on Ctrl-C or SIGTERM.
+"""Drain the batches a ZeroMQ gate forwards and print the totals (run on the coordinator for exp6).
 
     python research/code/experiments/zmq_sink.py --bind tcp://*:5556
 """

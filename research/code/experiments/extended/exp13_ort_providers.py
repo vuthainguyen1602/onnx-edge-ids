@@ -1,18 +1,9 @@
-"""Do ONNX Runtime's GPU execution providers change the forest's verdicts on the board?
+"""ONNX Runtime's CPU, CUDA and TensorRT providers on the board: node placement and label flips.
 
-Runs one tree-ensemble graph under the CPU, CUDA and TensorRT execution
-providers of a GPU build of ONNX Runtime, on the boundary probes and the
-replayed test split, and reports (a) which provider each graph node was
-assigned to, read from ONNX Runtime's verbose log at session creation and
-from its profile when the run completes, and (b) label
-flips and the largest probability difference against the CPU provider, and
-against reference labels computed elsewhere (the development machine).
+Needs numpy and onnxruntime only; inputs are .npy files written on the development machine.
 
-Needs only numpy and onnxruntime, so it runs in a bare environment on the
-board. Inputs are .npy files written on the development machine:
-
-    python exp13_ort_providers.py --model ids_rf.onnx --probes probes.npy --replay replay.npy \
-        --ref-probe-labels m3_probe_labels.npy --ref-replay-labels m3_replay_labels.npy --out exp13.json
+    python research/code/experiments/extended/exp13_ort_providers.py --model ids_rf.onnx --probes probes.npy \\
+        --replay replay.npy --ref-probe-labels m3_probe_labels.npy --ref-replay-labels m3_replay_labels.npy --out exp13.json
 """
 
 import argparse

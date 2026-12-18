@@ -1,11 +1,8 @@
-"""How often does a 2,000-row replay gate pass a float64 traversal once it also checks confidences?
+"""Chance that a 2,000-row replay passes a float64 traversal when it also checks confidences.
 
-exp2 counts label flips only. The shipped gate (scripts/validate_parity.py) also
-fails when any confidence differs from ONNX Runtime by more than 1e-5, and one
-tree changing leaf already moves a 200-tree confidence by about 0.005. This
-replays the whole test split through ONNX Runtime and both NumPy traversals and
-reports, per traversal, the rows that would trip either check and the
-probability that a 2,000-row replay sees none of them.
+Writes results/exp2c_confidence_gate.json.
+
+    python research/code/experiments/extended/exp2c_confidence_gate.py --data $DATA
 """
 
 import argparse

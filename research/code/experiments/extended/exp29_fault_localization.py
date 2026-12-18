@@ -1,25 +1,8 @@
-"""From detection to localization: does a failing gate point at the fault?
+"""Does a failing gate point at the fault? Both localization levels on exporter and arithmetic faults.
 
-The gate's localization (onnx_edge_ids.localize) has two levels:
-  L1, from the probes' own target nodes (any two runtimes): a scope (threshold,
-      feature or global) and suspects;
-  L2, artifact vs. graph walked tree by tree on the failing probes: the first
-      divergent node of each probe and its kind (threshold, scaler, split
-      feature, split mode, leaf weight, base value).
+Writes results/exp29_fault_localization.json.
 
-Faults, with ground truth:
-  * the fourteen exporter faults of exp25 (deployed forest and CICIDS2017
-    XGBoost), truth = the array elements that differ from the exported artifact;
-  * the six arithmetic faults of exp11 in the float32 traversal of the deployed
-    forest (truth: global, artifact unchanged), detected against the deployed
-    float32 traversal, which equals ONNX Runtime on every probe.
-
-Per fault: does L1 name the right scope and suspects (and, for feature
-faults, do the faulty features rank first in its list), are all of L2's
-divergences consistent with the truth (precision), and is L2's top node one of
-the faulty elements.
-
-    python exp29_fault_localization.py
+    python research/code/experiments/extended/exp29_fault_localization.py
 """
 
 import json

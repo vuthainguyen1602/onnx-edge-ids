@@ -1,12 +1,6 @@
-"""Run the shipped NumPy engine over every probe set of an exp27 directory (labels and probabilities).
+"""Run the shipped NumPy engine over every probe set of an exp27 directory.
 
-Needs numpy and a copy of the shipped package in DIR/src (exp27 copies it);
-the .npz artifacts in DIR/npz are exported on the development machine with the
-shipped exporter, so every machine serves byte-identical artifacts. Batches of
-2,000 rows, the gate's probe batch, fix the lockstep block size and hence the
-summation order within a machine.
-
-    python exp27_run_numpy.py --dir DIR --tag m3
+    python research/code/experiments/exp27_run_numpy.py --dir DIR --tag m3
 """
 
 import argparse

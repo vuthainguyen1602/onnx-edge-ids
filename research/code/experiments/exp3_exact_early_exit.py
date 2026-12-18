@@ -1,4 +1,9 @@
-"""Exact early exit on the traffic the gate actually forwards to the classifier."""
+"""Exact early exit on the flows the anomaly gate forwards to the classifier.
+
+Writes results/exp3_exact_early_exit.json.
+
+    python research/code/experiments/exp3_exact_early_exit.py --data $DATA
+"""
 
 import argparse
 import json

@@ -1,18 +1,9 @@
-"""Hummingbird on a CUDA GPU (Jetson Orin): tree tensor programs under full float32, TF32 and bf16 matmul.
+"""Hummingbird on a Jetson's CUDA GPU at full float32, TF32 and bf16 matmul precision.
 
-exp39 ran Hummingbird on CPUs and the Apple GPU. This runs the same conversions on the Jetson's Ampere
-GPU, where PyTorch can compute float32 matrix products in reduced precision: TF32 (10-bit mantissa) under
-torch.set_float32_matmul_precision("high"), and bf16 under "medium". The GEMM implementation compares
-features with thresholds through matrix products, so reduced precision can move a value across a split:
-a GPU-specific divergence of the kind a release gate on a GPU board must catch.
+Each variant against ONNX Runtime 1.30 (CPU) on the data-free probes and on replay; graphs with base
+values are compared with base_values zeroed. Writes results/exp42_hummingbird_cuda.json.
 
-Variants (float32 inputs): cuda gemm at "highest" (full float32), "high" (TF32) and "medium" (bf16);
-cuda tree_trav and perf_tree_trav at "highest"; cpu gemm as a control. Each against ONNX Runtime 1.30
-(CPU) on the data-free three-probe set and crossing pair and on replay of the whole test split. Hummingbird
-0.4.12 drops a graph's base values (exp39), so for the six graphs that have them the reference is ONNX
-Runtime on a copy with base_values zeroed, isolating GPU arithmetic from that known defect.
-
-    PYTHONPATH=research/code ~/hbvenv/bin/python research/code/experiments/exp42_hummingbird_cuda.py \
+    PYTHONPATH=research/code ~/hbvenv/bin/python research/code/experiments/exp42_hummingbird_cuda.py \\
         --cicids $DATA --unsw $UNSW --ton-iot $TON/train_test_network.csv
 """
 

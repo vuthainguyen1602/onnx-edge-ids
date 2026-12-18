@@ -1,21 +1,7 @@
-"""Write the probe sets and models of the cross-architecture tie check (exp27) to one directory.
+"""Write the models and probe sets of the cross-architecture tie check (exp27) to one directory.
 
-Routing is fixed by IEEE 754 on any machine; a label is a sum of leaf weights,
-and a build that sums in another order can flip a row whose class scores tie.
-exp27 runs ONNX Runtime on the same inputs on three machines and compares. This
-script writes, for each model, its ONNX graph and its probe sets as .npy:
-
-  datafree   the release gate's probes (all nodes, scaler-offset base rows)
-  testrows   the probes of exp5/exp10 (test-split base rows, the run's seed)
-
-for the thirteen seed-0 models, plus the two models where exp5c found float32
-ties: the CICIDS2017 scikit-learn random forest of seed 4 (retrain it with
-exp5_generalization.py --seed 4 --models sklearn_rf --model-dir DIR) and the
-UNSW-NB15 one of seed 2 (exp10_cross_dataset.py --seed 2).
-
-    python exp27_make_probe_sets.py --out DIR --cicids $DATA --unsw $UNSW --ton-iot $TON/train_test_network.csv \
-        --extra CICIDS2017:4:/tmp/exp5_models_seed4/sklearn_rf.onnx \
-        --extra UNSW-NB15:2:/tmp/exp10_models_seed2/unsw_nb15/sklearn_rf.onnx
+    python research/code/experiments/exp27_make_probe_sets.py --out DIR --cicids $DATA --unsw $UNSW \\
+        --ton-iot $TON/train_test_network.csv --extra CICIDS2017:4:/tmp/exp5_models_seed4/sklearn_rf.onnx
 """
 
 import argparse

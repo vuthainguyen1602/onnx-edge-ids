@@ -1,5 +1,4 @@
 #!/usr/bin/env python
-# -*- coding: utf-8 -*-
 
 """Replay CSV flow rows to the gate, as JSON records on Kafka or float32 batches over ZeroMQ."""
 

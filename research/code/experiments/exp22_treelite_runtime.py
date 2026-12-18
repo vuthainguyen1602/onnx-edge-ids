@@ -1,19 +1,9 @@
-"""Treelite as a third runtime of the same ONNX graphs: replay and data-free probes.
+"""Treelite (GTIL) as a third runtime of the same ONNX graphs, in float32 and float64.
 
-The paper's two runtimes are ONNX Runtime and the NumPy engine written for it.
-This adds Treelite (GTIL, its reference C++ interpreter), built from the
-node table of each exported ONNX graph (edgeids.treelite_forest), so that it
-serves the same graph rather than the training framework's model. Two builds:
+Each build against ONNX Runtime on replay and on the gate's data-free probes, plus throughput at
+batch 2,000. Writes results/exp22_treelite_runtime.json.
 
-  float32  thresholds and leaf weights in float32, Scaler applied in float32:
-           the graph's own arithmetic;
-  float64  thresholds and leaf weights in float64, Scaler in float64: the
-           default-dtype mistake of the paper's float64 NumPy traversal.
-
-Each is compared with ONNX Runtime on the whole test split (labels, and
-probabilities at 1e-5) and on the release gate's data-free probes (exp19), for
-the deployed forest and the twelve trained models. Also reported: Treelite's
-throughput at batch size 2,000 on this machine next to ONNX Runtime's.
+    python research/code/experiments/exp22_treelite_runtime.py --cicids $DATA --unsw $UNSW --ton-iot $TON/train_test_network.csv
 """
 
 import argparse

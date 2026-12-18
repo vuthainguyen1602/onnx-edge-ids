@@ -1,24 +1,9 @@
-"""Probes for equality splits, categorical splits and missing values (the gate's builder handles LEQ/LT only).
+"""Extended probes (edgeids.probes_ext) for equality splits, categorical splits and missing values.
 
-exp47 met a graph the release gate cannot probe: onnxmltools's fix for LightGBM zero-as-missing
-writes BRANCH_EQ nodes in front of the splits, and shares the split's default child between
-the two (the tree becomes a DAG). This runs the extended builder of ``edgeids/probes_ext.py``
-(crossing pair for monotone splits, the values on and around the threshold for equality
-splits, a NaN probe per node) on three kinds of graph:
+Writes results/exp50_split_modes.json.
 
-  zero_as_missing  LightGBM zero_as_missing=True on CICIDS2017, the released and the fixed
-                   converter output of exp47;
-  categorical      LightGBM on UNSW-NB15 with proto, service and state as categorical features;
-  missing          XGBoost and LightGBM trained on CICIDS2017 with 5% of three features set to NaN.
-
-Per graph: the split modes and missing-value flags it carries, whether the gate's own builder
-accepts it, the extended probes (count, share reaching their node), and three comparisons on
-them: the NumPy float32 traversal (onnx_forest, which reads equality modes and missing-value
-flags) against ONNX Runtime, the training framework against ONNX Runtime, and the shipped
-NumPy engine (src/, via the exporter) against ONNX Runtime, each as failing probes by kind.
-
-    .lpvenv/bin/python research/code/experiments/extended/exp50_split_modes.py --cicids-train $TRAIN --cicids-test $DATA --unsw $UNSW \\
-        --fixed-python .e3venv/bin/python      # .e3venv with onnxmltools@b9f9169bfb, as left by exp47
+    .lpvenv/bin/python research/code/experiments/extended/exp50_split_modes.py --cicids-train $TRAIN --cicids-test $DATA \\
+        --unsw $UNSW --fixed-python .e3venv/bin/python
 """
 
 import argparse

@@ -1,11 +1,6 @@
-"""Summarise exp7_e2e_run.sh output dirs into exp7_e2e.json.
+"""Summarize exp7_e2e_run.sh directories: gate, classify and end-to-end latency per forwarded flow.
 
-Each board's timestamps are moved onto the coordinator's clock with the mean of
-its before/after offsets (exp7_clock_offset.py). Per forwarded flow:
-  gate     = forwarded_at - sent_at   (transport hop + gate batching + gate inference)
-  classify = verdict_at - forwarded_at (transport hop + classifier batching + inference)
-  e2e      = verdict_at - sent_at
-Only flows the gate forwards reach a verdict, so these are their latencies.
+Board timestamps are moved onto the coordinator's clock with exp7_clock_offset.py.
 
     python research/code/experiments/exp7_e2e_summary.py out.json run_dir [run_dir ...]
 """

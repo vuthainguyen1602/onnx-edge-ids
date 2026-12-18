@@ -1,26 +1,10 @@
-"""Case study outside intrusion detection: just-in-time defect prediction on ApacheJIT.
+"""Case study: just-in-time defect prediction on ApacheJIT (published split, 13 change metrics).
 
-ApacheJIT (Keshavarz and Nagappan, MSR 2022) labels 106,674 commits of 15 Apache projects as
-bug-inducing or not, with 13 of the 14 change metrics of Kamei et al. (fix, la, ld, nf, nd,
-ns, ent, ndev, age, nuc, aexp, arexp, asexp; ApacheJIT has no lt). We use its published split: apachejit_train.csv (44,834
-commits, balanced) for training and apachejit_test_large.csv (30,111 later commits, 19.3%
-buggy) for testing; commit id, project, year and date are left out.
+Trains the four families as exp5 does and runs runtime and converter replay, the crossing-pair gate
+and test-row probes; --faults adds the exp59 one-node comparison for LightGBM and XGBoost, and
+--faults-only reuses the saved models. Writes results/exp61_defect_prediction.json.
 
-The four families of exp5/exp10 are trained with the same StandardScaler front end, seed and
-exporters, and every gate of the paper is run on them:
-
-  * runtime parity on the test commits: the float32 and float64 traversals of each graph against
-    ONNX Runtime, and the probability that a 2,000-row replay passes, comparing labels or also
-    confidences (exp16);
-  * converter parity: the training framework against ONNX Runtime on the same commits (exp17);
-  * the traffic-free crossing pair (the shipped gate's default, with float32 rerouting): reach,
-    and the gate verdict of the float32 traversal, the float64 traversal and the framework (exp19);
-  * label flips on test-row-based three-probe sets, as exp5 and exp10 count them (exp10's probe_model);
-  * with --faults, the ten-seed one-node fault comparison of exp59 on the LightGBM and XGBoost
-    models, with the test commits as the replay and fuzzing corpus (the random forest, 551,047
-    split nodes, would take hours); --faults-only reuses the saved models and results.
-
-    python exp61_defect_prediction.py --data /path/to/apachejit [--faults | --faults-only]
+    python research/code/experiments/exp61_defect_prediction.py --data /path/to/apachejit [--faults | --faults-only]
 """
 
 import argparse

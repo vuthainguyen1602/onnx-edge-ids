@@ -1,12 +1,5 @@
 """Print the fault-localization table (LaTeX rows) from exp29_fault_localization.json.
 
-Columns: what the fault changed; L1 (scope from the failing probes' target
-nodes): the scope it reports and whether it is right, and for feature faults
-whether the faulty features rank first among its suspects; L2 (first
-divergence, artifact vs. graph): the kind it reports, top-1 (its most frequent
-first-divergence node, or the base value, is a faulty element) and precision
-(share of reported first divergences, weighted by probes, on faulty elements).
-
     python research/code/experiments/extended/exp29_table.py
 """
 

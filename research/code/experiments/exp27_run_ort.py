@@ -1,14 +1,8 @@
-"""Run ONNX Runtime over every probe set of an exp27 directory and save labels and probabilities.
+"""Run ONNX Runtime over every probe set of an exp27 directory (needs numpy and onnxruntime only).
 
-Needs only numpy and onnxruntime, so the same file runs on the development
-machine, in an x86-64 container and on a Jetson board:
+--threads fixes the intra-op thread count, and with it the summation order of tied scores.
 
-    python exp27_run_ort.py --dir DIR --tag m3
-    python exp27_run_ort.py --dir DIR --tag m3_1t --threads 1   # one intra-op thread
-
-ONNX Runtime may split a tree ensemble's sum over trees across intra-op
-threads, so the summation order, and hence the label of an exact tie, can
-depend on the thread count; --threads fixes it.
+    python research/code/experiments/exp27_run_ort.py --dir DIR --tag m3 [--threads 1]
 """
 
 import argparse

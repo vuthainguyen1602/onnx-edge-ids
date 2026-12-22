@@ -5,10 +5,10 @@
    "model": "deployed_rf",
    "crossing_probes": 191482,
    "gate_seconds": {
-    "build": 2.62,
-    "onnxruntime": 0.65,
-    "numpy_engine": 17.42,
-    "total": 20.69
+    "build": 1.25,
+    "onnxruntime": 0.23,
+    "numpy_engine": 6.85,
+    "total": 8.33
    },
    "runtime": {
     "q_labels": 3.353641495724107e-05,
@@ -24,10 +24,10 @@
    "model": "sklearn_rf",
    "crossing_probes": 256630,
    "gate_seconds": {
-    "build": 4.01,
-    "onnxruntime": 0.87,
-    "numpy_engine": 20.65,
-    "total": 25.53
+    "build": 1.73,
+    "onnxruntime": 0.29,
+    "numpy_engine": 9.93,
+    "total": 11.95
    },
    "runtime": {
     "q_labels": 1.788608797719524e-05,
@@ -51,10 +51,10 @@
    "model": "sklearn_hgb",
    "crossing_probes": 12000,
    "gate_seconds": {
-    "build": 0.11,
-    "onnxruntime": 0.1,
-    "numpy_engine": 0.99,
-    "total": 1.2
+    "build": 0.05,
+    "onnxruntime": 0.01,
+    "numpy_engine": 0.26,
+    "total": 0.32
    },
    "runtime": {
     "q_labels": 0.002001006092448717,
@@ -78,10 +78,10 @@
    "model": "lightgbm",
    "crossing_probes": 12000,
    "gate_seconds": {
-    "build": 0.09,
-    "onnxruntime": 0.03,
-    "numpy_engine": 0.75,
-    "total": 0.87
+    "build": 0.05,
+    "onnxruntime": 0.01,
+    "numpy_engine": 0.26,
+    "total": 0.32
    },
    "runtime": {
     "q_labels": 6.930859091163155e-05,
@@ -105,10 +105,10 @@
    "model": "xgboost_hist",
    "crossing_probes": 18140,
    "gate_seconds": {
-    "build": 0.17,
-    "onnxruntime": 0.05,
-    "numpy_engine": 1.19,
-    "total": 1.41
+    "build": 0.07,
+    "onnxruntime": 0.01,
+    "numpy_engine": 0.42,
+    "total": 0.5
    },
    "runtime": {
     "q_labels": 0.0023833212229612656,
@@ -132,10 +132,10 @@
    "model": "sklearn_rf",
    "crossing_probes": 484174,
    "gate_seconds": {
-    "build": 10.05,
-    "onnxruntime": 4.35,
-    "numpy_engine": 44.48,
-    "total": 58.88
+    "build": 3.58,
+    "onnxruntime": 0.56,
+    "numpy_engine": 17.69,
+    "total": 21.83
    },
    "runtime": {
     "q_labels": 0.00046154593596657437,
@@ -159,10 +159,10 @@
    "model": "sklearn_hgb",
    "crossing_probes": 12000,
    "gate_seconds": {
-    "build": 0.1,
-    "onnxruntime": 0.06,
-    "numpy_engine": 0.69,
-    "total": 0.85
+    "build": 0.05,
+    "onnxruntime": 0.01,
+    "numpy_engine": 0.26,
+    "total": 0.32
    },
    "runtime": {
     "q_labels": 0.012862556478647428,
@@ -186,10 +186,10 @@
    "model": "lightgbm",
    "crossing_probes": 12000,
    "gate_seconds": {
-    "build": 0.1,
-    "onnxruntime": 0.02,
-    "numpy_engine": 0.73,
-    "total": 0.85
+    "build": 0.05,
+    "onnxruntime": 0.01,
+    "numpy_engine": 0.28,
+    "total": 0.34
    },
    "runtime": {
     "q_labels": 0.0,
@@ -213,10 +213,10 @@
    "model": "xgboost_hist",
    "crossing_probes": 35944,
    "gate_seconds": {
-    "build": 0.28,
-    "onnxruntime": 0.11,
-    "numpy_engine": 2.57,
-    "total": 2.96
+    "build": 0.15,
+    "onnxruntime": 0.03,
+    "numpy_engine": 0.93,
+    "total": 1.11
    },
    "runtime": {
     "q_labels": 0.020089394160229316,
@@ -240,10 +240,10 @@
    "model": "sklearn_rf",
    "crossing_probes": 152038,
    "gate_seconds": {
-    "build": 2.0,
-    "onnxruntime": 1.12,
-    "numpy_engine": 13.95,
-    "total": 17.07
+    "build": 0.81,
+    "onnxruntime": 0.2,
+    "numpy_engine": 5.1,
+    "total": 6.11
    },
    "runtime": {
     "q_labels": 0.0,
@@ -267,10 +267,10 @@
    "model": "sklearn_hgb",
    "crossing_probes": 10980,
    "gate_seconds": {
-    "build": 0.09,
-    "onnxruntime": 0.02,
-    "numpy_engine": 0.56,
-    "total": 0.67
+    "build": 0.04,
+    "onnxruntime": 0.01,
+    "numpy_engine": 0.23,
+    "total": 0.28
    },
    "runtime": {
     "q_labels": 0.0001421509010787674,
@@ -294,10 +294,10 @@
    "model": "lightgbm",
    "crossing_probes": 12000,
    "gate_seconds": {
-    "build": 0.08,
-    "onnxruntime": 0.03,
-    "numpy_engine": 0.78,
-    "total": 0.89
+    "build": 0.05,
+    "onnxruntime": 0.01,
+    "numpy_engine": 0.29,
+    "total": 0.35
    },
    "runtime": {
     "q_labels": 0.0003000963467218423,
@@ -321,10 +321,10 @@
    "model": "xgboost_hist",
    "crossing_probes": 13870,
    "gate_seconds": {
-    "build": 0.09,
-    "onnxruntime": 0.04,
-    "numpy_engine": 0.91,
-    "total": 1.04
+    "build": 0.05,
+    "onnxruntime": 0.01,
+    "numpy_engine": 0.3,
+    "total": 0.36
    },
    "runtime": {
     "q_labels": 0.3898093598471088,

@@ -14,11 +14,11 @@ This package serves more than one paper. The EASE 2027 paper's tables and number
 | Table 4, six injected faults | `exp2`, `exp11b` | `exp2_boundary_parity.json`, `exp11b_fault_confidence_gate.json` |
 | Table 5, label flips (seed 0 and seeds 1--4) | `exp2`, `exp5`, `exp10`, `seeds_table.py` | `exp5_generalization.json`, `exp10_cross_dataset.json`, `exp5_seeds_summary.json`, `exp10_seeds_summary.json` |
 | Fig. 3 and Table 6, replay pass rates and the traffic-free gate | `exp16`, `exp17`, `exp19` (also `--crossing`), `exp58` (rerouted probes) | `exp16_confidence_replay.json`, `exp17_converter_confidence.json`, `exp19_datafree_probes.json`, `exp19_datafree_probes_crossing.json`, `exp58_unreached_feasibility.json` |
-| Table 7, generators at equal budget | `exp37` (generators of `exp30`) | `exp37_generator_coverage.json` |
-| Table 8, one-node faults over ten seeds and four sizes, McNemar/Holm | `exp59` | `exp59_baselines_seeds_distance.json` |
-| Table 9, faults by class | `exp40`, `exp44` (folds in `exp25`, `exp39`, `exp41`, `exp47`, `exp57`) | `exp40_fault_class_ablation.json`, `exp44_fault_benchmark.json` |
-| Table 10 and Section 5.5, defect prediction (ApacheJIT) | `exp61` (`--faults-only` for the one-node faults) | `exp61_defect_prediction.json` |
-| Table 12, gate time and reach | `exp32`, `exp58` | `exp32_gate_timing.json`, `exp58_unreached_feasibility.json` |
+| RQ2: generators at equal budget, coverage and label flips | `exp37` (generators of `exp30`) | `exp37_generator_coverage.json` |
+| Table 7, one-node faults over ten seeds and four sizes, McNemar/Holm | `exp59` | `exp59_baselines_seeds_distance.json` |
+| Table 8, faults by class | `exp40`, `exp44` (folds in `exp25`, `exp39`, `exp41`, `exp47`, `exp57`) | `exp40_fault_class_ablation.json`, `exp44_fault_benchmark.json` |
+| Table 9 and Section 5.5, defect prediction (ApacheJIT) | `exp61` (`--faults-only` for the one-node faults) | `exp61_defect_prediction.json` |
+| Table 11, gate time and reach | `exp32`, `exp58` | `exp32_gate_timing.json`, `exp58_unreached_feasibility.json` |
 | Section 4: A3/A5 checked by outcome on three architectures, ties | `exp27`, `exp5c` | `exp27_cross_arch_ties.json`, `exp10c_float32_ties_unsw.json` |
 | Section 4: unreached nodes, float32-order rerouting, release policy | `exp58` | `exp58_unreached_feasibility.json` |
 | Section 4: probes without routing reach 27% of nodes | `exp2b` | `exp2b_probe_ablation.json` |
@@ -39,7 +39,7 @@ This package serves more than one paper. The EASE 2027 paper's tables and number
 | Discussion: tie band | `exp54` | `exp54_tie_band_tradeoff.json` |
 | Discussion: gate on forests up to 3.0 million nodes | `exp55`, `exp56` | `exp55_gate_scaling.json`, `exp56_scaling_float64.json` |
 
-Table 1 (prior work), Table 3 (comparisons) and Table 11 (which check to run) summarize the above and have no script of their own.
+Table 1 (prior work), Table 3 (comparisons) and Table 10 (which check to run) summarize the above and have no script of their own.
 
 ## What you need
 

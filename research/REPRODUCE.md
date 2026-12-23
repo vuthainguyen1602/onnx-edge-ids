@@ -25,7 +25,6 @@ This package serves more than one paper. The EASE 2027 paper's tables and number
 | RQ1: equal-row replay, stratified draws, tolerance sweep | `exp60`, `exp36` | `exp60_replay_equal_rows.json`, `exp36_replay_sampling.json` |
 | RQ1/RQ3: margins vs probabilities, contiguous windows, saturation | `exp51` | `exp51_margin_contiguous_saturation.json` |
 | RQ2: fleet divergence on real attack flows | `exp14` | `exp14_fleet_divergence.json` |
-| RQ2: base-row draws (287--338 flips) | `exp11` | `exp11_probe_seeds_and_faults.json` |
 | RQ2: training seeds, both gates | `exp38` | `exp38_seed_gates.json` |
 | RQ2: other runtimes (Treelite, Hummingbird CPU/GPU) | `exp22`, `exp39`, `exp42` | `exp22_treelite_runtime.json`, `exp39_hummingbird.json`, `exp42_hummingbird_cuda.json` |
 | RQ2: Leafparity | `exp21`, `exp43` | `exp21_leafparity.json`, `exp43_converter_faults_leafparity.json` |
@@ -39,7 +38,7 @@ This package serves more than one paper. The EASE 2027 paper's tables and number
 | RQ2: exact score ties, tie band | `exp54` | `exp54_tie_band_tradeoff.json` |
 | Discussion: gate on forests up to 3.0 million nodes | `exp55`, `exp56` | `exp55_gate_scaling.json`, `exp56_scaling_float64.json` |
 
-Table 1 (prior work) and Table 8 (which check to run) summarize the above and have no script of their own. Two board-related experiments are in the package but not reported in the paper: early exit on the twelve trained models (`exp26`, `exp26_early_exit_all_models.json`) and end-to-end latency (`exp7`, `results_jetson/exp7_e2e.json`).
+Table 1 (prior work) and Table 8 (which check to run) summarize the above and have no script of their own. Three experiments are in the package but not reported in the paper: ten draws of base rows (`exp11`, `exp11_probe_seeds_and_faults.json`), early exit on the twelve trained models (`exp26`, `exp26_early_exit_all_models.json`) and end-to-end latency (`exp7`, `results_jetson/exp7_e2e.json`).
 
 ## What you need
 

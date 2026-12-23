@@ -18,7 +18,7 @@ This package serves more than one paper. The EASE 2027 paper's tables and number
 | Table 4, one-node faults over ten seeds and four sizes, McNemar/Holm | `exp59` | `exp59_baselines_seeds_distance.json` |
 | Table 5, one-node faults drawn without reference to the crossing, seventeen models | `exp62` (four `--only` groups, then `--merge`) | `exp62_random_faults.json` |
 | Section 6: shared probe rows, sharding | `exp63` (then `--shards`) | `exp63_shared_probe_rows.json` |
-| Table 6, faults by class | `exp40`, `exp44` (folds in `exp25`, `exp39`, `exp41`, `exp47`, `exp57`) | `exp40_fault_class_ablation.json`, `exp44_fault_benchmark.json` |
+| Table 6, faults by class | `exp40`, `exp44` (folds in `exp25`, `exp39`, `exp41`, `exp47`); `exp57` for the structure check on moved thresholds | `exp40_fault_class_ablation.json`, `exp44_fault_benchmark.json`, `exp57_structure_check.json` |
 | Table 7 and Section 5.5, defect prediction (ApacheJIT) | `exp61` (`--faults-only` for the one-node faults) | `exp61_defect_prediction.json` |
 | Sections 4 and 6: gate time and reach | `exp32`, `exp58` | `exp32_gate_timing.json`, `exp58_unreached_feasibility.json` |
 | Section 4: A3/A5 checked by outcome on three architectures, ties | `exp27`, `exp5c` | `exp27_cross_arch_ties.json`, `exp10c_float32_ties_unsw.json` |
@@ -283,7 +283,7 @@ python research/code/experiments/exp54_tie_band_tradeoff.py
 python research/code/experiments/exp55_gate_scaling.py
 # the same forests against a faulty float64 traversal and a float32 control, on 200,000 sampled crossing-pair probes each (~30 min; no data)
 python research/code/experiments/exp56_scaling_float64.py
-# structure check: cost and false alarms on the thirteen correct artifacts (~1 min; needs the exp5 and exp10 models)
+# structure check: cost and false alarms on the thirteen correct artifacts, and exp30's forty moved thresholds (~1 min; needs the exp5 and exp10 models)
 python research/code/experiments/exp57_structure_check.py
 # unreached nodes: float32 feasibility, rerouting, release policy and verdicts on rerouted probes (~1 min; needs the exp5 and exp10 models, no data)
 python research/code/experiments/exp58_unreached_feasibility.py

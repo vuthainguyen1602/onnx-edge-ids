@@ -9,8 +9,8 @@
    "skl2onnx": "1.20.0"
   },
   "fixed": {
-   "onnxmltools": "1.17.0 @b9f9169bfb",
-   "skl2onnx": "1.21.0 @360404cc56"
+   "onnxmltools": "1.17.0",
+   "skl2onnx": "1.21.0"
   }
  },
  "defects": {
@@ -46,7 +46,7 @@
       "failing_margin": 2465,
       "detected": true,
       "margin_detected": true,
-      "seconds": 0.11
+      "seconds": 0.27
      },
      "leafparity": {
       "verdict": "NOT EQUIVALENT",
@@ -57,7 +57,7 @@
       },
       "max_raw_difference_found": 34.11386146414232,
       "rounding_allowance": 0.002550981442082445,
-      "seconds": 36.2
+      "seconds": 39.7
      }
     },
     "fixed": {
@@ -76,7 +76,7 @@
       "failing_margin": 5,
       "detected": true,
       "margin_detected": true,
-      "seconds": 0.11
+      "seconds": 0.19
      },
      "leafparity": {
       "verdict": "NOT EQUIVALENT",
@@ -87,7 +87,7 @@
       },
       "max_raw_difference_found": 1.726235054428918,
       "rounding_allowance": 0.002550981442082445,
-      "seconds": 6.5
+      "seconds": 8.8
      }
     }
    }
@@ -111,7 +111,7 @@
       "failing_margin": 12000,
       "detected": true,
       "margin_detected": true,
-      "seconds": 0.11
+      "seconds": 0.23
      },
      "leafparity": {
       "verdict": "NOT EQUIVALENT",
@@ -123,7 +123,7 @@
       },
       "max_raw_difference_found": 2012.5331364450046,
       "rounding_allowance": 0.039059369221681,
-      "seconds": 68.4
+      "seconds": 62.1
      }
     },
     "after810": {
@@ -142,7 +142,7 @@
       "failing_margin": 12000,
       "detected": true,
       "margin_detected": true,
-      "seconds": 0.3
+      "seconds": 0.31
      },
      "leafparity": {
       "verdict": "NOT EQUIVALENT",
@@ -154,7 +154,7 @@
       },
       "max_raw_difference_found": 2005.171140287435,
       "rounding_allowance": 0.039059369221681,
-      "seconds": 66.1
+      "seconds": 83.0
      }
     },
     "fixed": {
@@ -201,12 +201,12 @@
       "failing_margin": 29486,
       "detected": true,
       "margin_detected": true,
-      "seconds": 0.27
+      "seconds": 0.4
      },
      "leafparity": {
       "error": "SelfCheckError: self-check failed for the original model: leaf values reproduced by leafparity differ from the real runtime's raw output by 21.2, more than the proven floating-point allowance (0.00127). The analysis was stopped.",
       "detected": false,
-      "seconds": 8.6
+      "seconds": 18.0
      }
     },
     "fixed": {
@@ -225,12 +225,12 @@
       "failing_margin": 0,
       "detected": false,
       "margin_detected": false,
-      "seconds": 0.21
+      "seconds": 0.64
      },
      "leafparity": {
       "error": "SelfCheckError: self-check failed for the original model: leaf values reproduced by leafparity differ from the real runtime's raw output by 21.2, more than the proven floating-point allowance (0.00127). The analysis was stopped.",
       "detected": false,
-      "seconds": 8.3
+      "seconds": 22.6
      }
     }
    }
@@ -254,7 +254,7 @@
       "failing_margin": 1,
       "detected": true,
       "margin_detected": true,
-      "seconds": 0.14
+      "seconds": 0.31
      },
      "leafparity": {
       "not_applicable": "HistGradientBoosting is not supported by Leafparity 0.1.2"
@@ -276,7 +276,7 @@
       "failing_margin": 0,
       "detected": false,
       "margin_detected": false,
-      "seconds": 0.13
+      "seconds": 0.44
      },
      "leafparity": {
       "not_applicable": "HistGradientBoosting is not supported by Leafparity 0.1.2"

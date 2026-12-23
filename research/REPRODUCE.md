@@ -35,7 +35,7 @@ This package serves more than one paper. The EASE 2027 paper's tables and number
 | Section 3, cost of the fallback: lockstep speed, early exit | `exp1`, `exp3` | `exp1_lockstep_benchmark.json`, `results_jetson/exp3_exact_early_exit.json` |
 | Section 3, cost of the fallback: board throughput, memory, energy | `exp8`, `exp46`, `exp18`, `exp20` | `results_jetson/exp8_summary.json`, `results_jetson/exp46_board_batch_sweep.json`, `results_jetson/exp18_repeats/exp18_summary.json` |
 | Discussion: parity is not accuracy (CSE-CIC-IDS2018) | `exp4` | `exp4_drift.json` |
-| RQ2: exact score ties, tie band | `exp54` | `exp54_tie_band_tradeoff.json` |
+| RQ2: exact score ties, tie band | `exp5c` (also `--unsw`, `--jit`), `exp38`, `exp54` | `exp5c_float32_ties.json`, `exp10c_float32_ties_unsw.json`, `exp61c_float32_ties_jit.json`, `exp38_seed_gates.json`, `exp54_tie_band_tradeoff.json` |
 | Discussion: gate on forests up to 3.0 million nodes | `exp55`, `exp56` | `exp55_gate_scaling.json`, `exp56_scaling_float64.json` |
 
 Table 1 (prior work) and Table 8 (which check to run) summarize the above and have no script of their own. Three experiments are in the package but not reported in the paper: ten draws of base rows (`exp11`, `exp11_probe_seeds_and_faults.json`), early exit on the twelve trained models (`exp26`, `exp26_early_exit_all_models.json`) and end-to-end latency (`exp7`, `results_jetson/exp7_e2e.json`).
@@ -288,6 +288,8 @@ python research/code/experiments/exp60_replay_equal_rows.py
 # (~35 min on an M3, mostly the 551k-node random forest); --faults-only then adds the ten-seed one-node faults (~25 min)
 python research/code/experiments/exp61_defect_prediction.py --data $APACHEJIT
 python research/code/experiments/exp61_defect_prediction.py --data $APACHEJIT --faults-only
+python research/code/experiments/exp5c_float32_ties.py --jit $APACHEJIT --run 0:research/code/results/exp61_models \
+    --out research/code/results/exp61c_float32_ties_jit.json                   # its one float32 flip is a tie (~30 s)
 # Hummingbird on a CUDA GPU (Jetson Orin, JetPack 6.2 with cuda-libraries-12-6 installed): venv with NVIDIA's JetPack 6.1
 # PyTorch wheel (torch-2.5.0a0+872d972e41.nv24.08), numpy<2, hummingbird-ml, onnxruntime==1.23.2; cusparseLt 0.6.2.3 from
 # NVIDIA's redistributable archive on LD_LIBRARY_PATH (~25 min on the board)

@@ -6,6 +6,8 @@ Writes results/exp5c_float32_ties.json (or --out).
     python research/code/experiments/exp5c_float32_ties.py --test $DATA --model sklearn_rf --run 4:/tmp/exp5_models_seed4
     python research/code/experiments/exp5c_float32_ties.py --unsw $UNSW --run 2:/tmp/exp10_models_seed2/unsw_nb15 \\
         --out results/exp10c_float32_ties_unsw.json
+    python research/code/experiments/exp5c_float32_ties.py --jit $APACHEJIT --run 0:research/code/results/exp61_models \\
+        --out research/code/results/exp61c_float32_ties_jit.json
 """
 
 import argparse
@@ -22,6 +24,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--test", default="", help="CICIDS2017 test_data.parquet directory")
     ap.add_argument("--unsw", default="", help="UNSW-NB15 directory instead of --test (models from exp10 --seed N)")
+    ap.add_argument("--jit", default="", help="ApacheJIT directory instead of --test (models from exp61)")
     ap.add_argument("--model", default="sklearn_rf")
     ap.add_argument("--run", action="append", required=True, help="seed:model_dir, as passed to exp5")
     ap.add_argument("--max-nodes", type=int, default=100000)
@@ -30,12 +33,16 @@ def main():
 
     import onnxruntime as ort
 
-    if args.unsw:
+    dataset = "CICIDS2017"
+    if args.jit:
+        from exp61_defect_prediction import load
+        dataset, x = "ApacheJIT", load(os.path.join(args.jit, "apachejit_test_large.csv"))[0].astype(np.float32)
+    elif args.unsw:
         from edgeids.datasets import unsw_test
-        x, _ = unsw_test(args.unsw)
+        dataset, (x, _) = "UNSW-NB15", unsw_test(args.unsw)
     else:
         x, _, _ = load_test_split(args.test)
-    report = {"dataset": "UNSW-NB15" if args.unsw else "CICIDS2017", "model": args.model, "onnxruntime": ort.__version__, "numpy": np.__version__, "runs": []}
+    report = {"dataset": dataset, "model": args.model, "onnxruntime": ort.__version__, "numpy": np.__version__, "runs": []}
     for spec in args.run:
         seed, model_dir = spec.split(":", 1)
         seed, path = int(seed), os.path.join(model_dir, f"{args.model}.onnx")

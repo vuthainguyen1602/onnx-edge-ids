@@ -1,0 +1,24 @@
+{
+  "dataset": "ApacheJIT",
+  "model": "sklearn_rf",
+  "onnxruntime": "1.30.0",
+  "numpy": "2.5.3",
+  "runs": [
+    {
+      "seed": 0,
+      "probes": 300000,
+      "float32_flips": 1,
+      "max_distance_from_one_half": 1.1920928955078125e-07,
+      "flips": [
+        {
+          "variant": "one_ulp_above",
+          "ort_p_attack": 0.5000001192092896,
+          "float32_score": 0.5,
+          "abs_difference": 1.1920928955078125e-07
+        }
+      ]
+    }
+  ],
+  "float32_flips_total": 1,
+  "max_distance_from_one_half": 1.1920928955078125e-07
+}

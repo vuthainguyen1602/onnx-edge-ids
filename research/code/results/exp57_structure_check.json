@@ -93,5 +93,139 @@
   }
  ],
  "false_alarms": 0,
- "max_seconds": 0.457
+ "max_seconds": 0.457,
+ "moved_thresholds": {
+  "deployed_rf": {
+   "faults": 20,
+   "detected": 20,
+   "mismatches": {
+    "single_node/node_3161": [
+     "threshold: 1 value(s) differ from the graph"
+    ],
+    "single_node/node_7846": [
+     "threshold: 1 value(s) differ from the graph"
+    ],
+    "single_node/node_14418": [
+     "threshold: 1 value(s) differ from the graph"
+    ],
+    "single_node/node_33585": [
+     "threshold: 1 value(s) differ from the graph"
+    ],
+    "single_node/node_51699": [
+     "threshold: 1 value(s) differ from the graph"
+    ],
+    "single_node/node_58993": [
+     "threshold: 1 value(s) differ from the graph"
+    ],
+    "single_node/node_96520": [
+     "threshold: 1 value(s) differ from the graph"
+    ],
+    "single_node/node_97951": [
+     "threshold: 1 value(s) differ from the graph"
+    ],
+    "single_node/node_104196": [
+     "threshold: 1 value(s) differ from the graph"
+    ],
+    "single_node/node_107318": [
+     "threshold: 1 value(s) differ from the graph"
+    ],
+    "single_node/node_116265": [
+     "threshold: 1 value(s) differ from the graph"
+    ],
+    "single_node/node_121185": [
+     "threshold: 1 value(s) differ from the graph"
+    ],
+    "single_node/node_122064": [
+     "threshold: 1 value(s) differ from the graph"
+    ],
+    "single_node/node_124461": [
+     "threshold: 1 value(s) differ from the graph"
+    ],
+    "single_node/node_139821": [
+     "threshold: 1 value(s) differ from the graph"
+    ],
+    "single_node/node_155871": [
+     "threshold: 1 value(s) differ from the graph"
+    ],
+    "single_node/node_163011": [
+     "threshold: 1 value(s) differ from the graph"
+    ],
+    "single_node/node_174939": [
+     "threshold: 1 value(s) differ from the graph"
+    ],
+    "single_node/node_179228": [
+     "threshold: 1 value(s) differ from the graph"
+    ],
+    "single_node/node_186056": [
+     "threshold: 1 value(s) differ from the graph"
+    ]
+   }
+  },
+  "xgboost_hist": {
+   "faults": 20,
+   "detected": 20,
+   "mismatches": {
+    "single_node/node_296": [
+     "threshold: 1 value(s) differ from the graph"
+    ],
+    "single_node/node_742": [
+     "threshold: 1 value(s) differ from the graph"
+    ],
+    "single_node/node_1365": [
+     "threshold: 1 value(s) differ from the graph"
+    ],
+    "single_node/node_3187": [
+     "threshold: 1 value(s) differ from the graph"
+    ],
+    "single_node/node_4916": [
+     "threshold: 1 value(s) differ from the graph"
+    ],
+    "single_node/node_5611": [
+     "threshold: 1 value(s) differ from the graph"
+    ],
+    "single_node/node_9199": [
+     "threshold: 1 value(s) differ from the graph"
+    ],
+    "single_node/node_9325": [
+     "threshold: 1 value(s) differ from the graph"
+    ],
+    "single_node/node_9937": [
+     "threshold: 1 value(s) differ from the graph"
+    ],
+    "single_node/node_10236": [
+     "threshold: 1 value(s) differ from the graph"
+    ],
+    "single_node/node_11090": [
+     "threshold: 1 value(s) differ from the graph"
+    ],
+    "single_node/node_11563": [
+     "threshold: 1 value(s) differ from the graph"
+    ],
+    "single_node/node_11627": [
+     "threshold: 1 value(s) differ from the graph"
+    ],
+    "single_node/node_11871": [
+     "threshold: 1 value(s) differ from the graph"
+    ],
+    "single_node/node_13353": [
+     "threshold: 1 value(s) differ from the graph"
+    ],
+    "single_node/node_14883": [
+     "threshold: 1 value(s) differ from the graph"
+    ],
+    "single_node/node_15554": [
+     "threshold: 1 value(s) differ from the graph"
+    ],
+    "single_node/node_16715": [
+     "threshold: 1 value(s) differ from the graph"
+    ],
+    "single_node/node_17143": [
+     "threshold: 1 value(s) differ from the graph"
+    ],
+    "single_node/node_17785": [
+     "threshold: 1 value(s) differ from the graph"
+    ]
+   }
+  }
+ }
 }

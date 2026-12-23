@@ -16,8 +16,10 @@ This package serves more than one paper. The EASE 2027 paper's tables and number
 | Fig. 3, replay pass rates; Table 3, the traffic-free gate | `exp16`, `exp17`, `exp19` (also `--crossing`), `exp58` (rerouted probes) | `exp16_confidence_replay.json`, `exp17_converter_confidence.json`, `exp19_datafree_probes.json`, `exp19_datafree_probes_crossing.json`, `exp58_unreached_feasibility.json` |
 | RQ2: generators at equal budget, coverage and label flips | `exp37` (generators of `exp30`) | `exp37_generator_coverage.json` |
 | Table 4, one-node faults over ten seeds and four sizes, McNemar/Holm | `exp59` | `exp59_baselines_seeds_distance.json` |
-| Table 5, faults by class | `exp40`, `exp44` (folds in `exp25`, `exp39`, `exp41`, `exp47`, `exp57`) | `exp40_fault_class_ablation.json`, `exp44_fault_benchmark.json` |
-| Table 6 and Section 5.5, defect prediction (ApacheJIT) | `exp61` (`--faults-only` for the one-node faults) | `exp61_defect_prediction.json` |
+| Table 5, one-node faults drawn without reference to the crossing, seventeen models | `exp62` (four `--only` groups, then `--merge`) | `exp62_random_faults.json` |
+| Section 6: shared probe rows, sharding | `exp63` (then `--shards`) | `exp63_shared_probe_rows.json` |
+| Table 6, faults by class | `exp40`, `exp44` (folds in `exp25`, `exp39`, `exp41`, `exp47`, `exp57`) | `exp40_fault_class_ablation.json`, `exp44_fault_benchmark.json` |
+| Table 7 and Section 5.5, defect prediction (ApacheJIT) | `exp61` (`--faults-only` for the one-node faults) | `exp61_defect_prediction.json` |
 | Sections 4 and 6: gate time and reach | `exp32`, `exp58` | `exp32_gate_timing.json`, `exp58_unreached_feasibility.json` |
 | Section 4: A3/A5 checked by outcome on three architectures, ties | `exp27`, `exp5c` | `exp27_cross_arch_ties.json`, `exp10c_float32_ties_unsw.json` |
 | Section 4: unreached nodes, float32-order rerouting, release policy | `exp58` | `exp58_unreached_feasibility.json` |
@@ -37,7 +39,7 @@ This package serves more than one paper. The EASE 2027 paper's tables and number
 | RQ2: exact score ties, tie band | `exp5c` (also `--unsw`, `--jit`), `exp38`, `exp54` | `exp5c_float32_ties.json`, `exp10c_float32_ties_unsw.json`, `exp61c_float32_ties_jit.json`, `exp38_seed_gates.json`, `exp54_tie_band_tradeoff.json` |
 | Discussion: gate on forests up to 3.0 million nodes | `exp55`, `exp56` | `exp55_gate_scaling.json`, `exp56_scaling_float64.json` |
 
-Table 1 (prior work) and Table 7 (which check to run) summarize the above and have no script of their own. Six experiments are in the package but not reported in the paper:
+Table 1 (prior work) and Table 8 (which check to run) summarize the above and have no script of their own. Six experiments are in the package but not reported in the paper:
 
 - `exp4`: distribution shift, the frozen detector on CSE-CIC-IDS2018 (`exp4_drift.json`)
 - `exp7`: end-to-end latency (`results_jetson/exp7_e2e.json`)
@@ -294,6 +296,17 @@ python research/code/experiments/exp60_replay_equal_rows.py
 # (~35 min on an M3, mostly the 551k-node random forest); --faults-only then adds the ten-seed one-node faults (~25 min)
 python research/code/experiments/exp61_defect_prediction.py --data $APACHEJIT
 python research/code/experiments/exp61_defect_prediction.py --data $APACHEJIT --faults-only
+# one-node faults drawn without reference to the crossing, seventeen models (needs the exp5, exp10 and exp61 models; the groups can run
+# side by side, ~30 min on an M3, mostly the two largest forests); --check first reproduces 96 exp59 cells (~15 s)
+python research/code/experiments/exp62_random_faults.py --check --cicids $DATA
+python research/code/experiments/exp62_random_faults.py --only cicids --cicids $DATA
+python research/code/experiments/exp62_random_faults.py --only unsw --unsw $UNSW
+python research/code/experiments/exp62_random_faults.py --only ton --ton-iot $TON/train_test_network.csv
+python research/code/experiments/exp62_random_faults.py --only jit --jit $APACHEJIT
+python research/code/experiments/exp62_random_faults.py --merge
+# shared probe rows on the same models (~12 min), then the gate split over 1, 2 and 4 processes (~12 min); no data needed
+python research/code/experiments/exp63_shared_probe_rows.py
+python research/code/experiments/exp63_shared_probe_rows.py --shards --only cicids/deployed_rf unsw/sklearn_rf jit/sklearn_rf
 python research/code/experiments/exp5c_float32_ties.py --jit $APACHEJIT --run 0:research/code/results/exp61_models \
     --out research/code/results/exp61c_float32_ties_jit.json                   # its one float32 flip is a tie (~30 s)
 # Hummingbird on a CUDA GPU (Jetson Orin, JetPack 6.2 with cuda-libraries-12-6 installed): venv with NVIDIA's JetPack 6.1
@@ -520,6 +533,8 @@ Paths are relative to `research/code/`.
 | Unreached nodes: which no float32 row reaches (27 of 57), float32-order rerouting, `--require-reach` before and after, verdicts on rerouted probes | `results/exp58_unreached_feasibility.json` |
 | One-node faults over ten seeds and four fault sizes, equal rows, timing, McNemar/Holm (`tab:seeds10`) | `results/exp59_baselines_seeds_distance.json` |
 | Replay at the crossing pair's row count (RQ1, equal rows) | `results/exp60_replay_equal_rows.json` |
+| One-node faults drawn without reference to the crossing, seventeen models, McNemar/Holm (`tab:random`) | `results/exp62_random_faults.json` |
+| Shared probe rows and sharding | `results/exp63_shared_probe_rows.json` |
 | Just-in-time defect prediction on ApacheJIT: replay, converter, traffic-free gate, one-node faults (`tab:jit`) | `results/exp61_defect_prediction.json` (models in `results/exp61_models/`) |
 | Leafparity vs the data-free probes on the same converter faults, incl. multi-node faults | `results/exp43_converter_faults_leafparity.json` |
 | Fault benchmark: class, provenance, Theorem 1 coverage and outcomes of every fault | `results/exp44_fault_benchmark.json` |

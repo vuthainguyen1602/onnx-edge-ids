@@ -45,10 +45,10 @@ REAL = {
     "ort_1.26_1.27": "ONNX Runtime 1.26.0/1.27.0 label single-column binary graphs as attack when the score is positive "
                      "(onnxruntime issue 28557; PRs 27552, 28685; fixed in 1.28.0)",
     "skl2onnx_1.20_hgb": "skl2onnx 1.20 rounds HistGradientBoosting thresholds to the nearest float32 "
-                         "(fixed by sklearn-onnx PR 1227, in no release as of Nov 2026)",
-    "onnxmltools_810": "onnxmltools 1.16.0 rounds LightGBM thresholds to the nearest float32 (PR 810, issue 806; unreleased fix)",
-    "onnxmltools_814": "onnxmltools ignores LightGBM zero_as_missing default children (PR 814; unreleased fix)",
-    "onnxmltools_813": "onnxmltools ignores XGBoost DART tree weights (PR 813; unreleased fix)",
+                         "(sklearn-onnx PR 1227; fixed in 1.21.0)",
+    "onnxmltools_810": "onnxmltools 1.16.0 rounds LightGBM thresholds to the nearest float32 (PR 810, issue 806; fixed in 1.17.0)",
+    "onnxmltools_814": "onnxmltools 1.16.0 ignores LightGBM zero_as_missing default children (PR 814; fixed in 1.17.0)",
+    "onnxmltools_813": "onnxmltools 1.16.0 ignores XGBoost DART tree weights (PR 813; fixed in 1.17.0)",
     "hummingbird_base": "Hummingbird 0.4.12 drops the graph's base_values (observed in exp39)",
     "own_float64": "the project's own early exporter traversed in float64 (mirrored by arithmetic/float64)",
 }
@@ -154,8 +154,8 @@ def main():
                 "checks": {"replay_2000": all(r["replay"]["pass_conf"] < 0.5 for r in bad.values()),
                            "crossing": all(r["crossing"]["gate_fails"] for r in bad.values())}})
 
-    # real converter defects in the latest releases (exp47): each graph from the converter build that has
-    # exactly that defect, checked against the training model
+    # real converter defects in onnxmltools 1.16.0 and skl2onnx 1.20.0 (exp47): each graph from the
+    # converter build that has exactly that defect, checked against the training model
     exp47 = load("exp47_converter_releases.json")
     if exp47:
         pick = {"lgbm_threshold": ("released", "single-switch, every node (rounded thresholds)", "proved", "onnxmltools_810"),

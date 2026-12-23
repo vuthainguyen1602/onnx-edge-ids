@@ -184,7 +184,7 @@ for s in 1 2 3 4; do                                                        # fo
       --model-dir /tmp/exp5_models_seed$s --out research/code/results/exp5_seeds/seed$s.json
 done
 python research/code/experiments/exp5_seeds_summary.py                          # ranges over seeds 0 to 4
-python research/code/experiments/exp12_hgb_threshold_rounding.py                # no dataset; rerun after installing skl2onnx main to see the fix
+python research/code/experiments/exp12_hgb_threshold_rounding.py                # no dataset; rerun after installing skl2onnx 1.21.0 to see the fix
 python research/code/experiments/exp12b_cicids_hgb_frontend.py --train $TRAIN --test $DATA
 python research/code/experiments/exp14_fleet_divergence.py --data $DATA         # fleet divergence on real attack flows
 python research/code/experiments/extended/exp15_converter_sweep.py --train $TRAIN --test $DATA --out research/code/results/exp15_converter_sweep_released.json
@@ -327,13 +327,14 @@ python research/code/experiments/extended/exp45_temporal_drift.py --data2018 "$(
 # board (~40 min). Copy src/, artifacts/, research/code/edgeids/ and this script to the board, and a venv with numpy 2.2.6,
 # onnxruntime 1.23.2 and onnx (the gate reads the graph); results go to code/results_jetson/
 python research/code/experiments/exp46_board_batch_sweep.py --csv replay.csv --out exp46_board_batch_sweep.json
-# real converter defects open in the latest releases (onnxmltools 1.16.0, skl2onnx 1.20.0) vs their fixes on main:
+# real converter defects in onnxmltools 1.16.0 and skl2onnx 1.20.0 vs the releases that fix them (1.17.0 and 1.21.0);
+# after810 is the onnxmltools build with only the threshold fix, to separate the two LightGBM defects:
 # train in .lpvenv, convert in a separate venv (.e3venv, same library pins as .lpvenv) once per converter build, evaluate in .lpvenv
 PYTHONPATH=research/code .lpvenv/bin/python research/code/experiments/exp47_converter_releases.py train --cicids-train $TRAIN --cicids-test $DATA
 PYTHONPATH=research/code .e3venv/bin/python research/code/experiments/exp47_converter_releases.py convert --tag released
 .e3venv/bin/pip install --no-deps --force-reinstall git+https://github.com/onnx/onnxmltools@edef44c56a
 PYTHONPATH=research/code .e3venv/bin/python research/code/experiments/exp47_converter_releases.py convert --tag after810 --models lgbm_zero
-.e3venv/bin/pip install --no-deps --force-reinstall git+https://github.com/onnx/onnxmltools@b9f9169bfb git+https://github.com/onnx/sklearn-onnx@360404cc56
+.e3venv/bin/pip install --no-deps --force-reinstall onnxmltools==1.17.0 skl2onnx==1.21.0
 PYTHONPATH=research/code .e3venv/bin/python research/code/experiments/exp47_converter_releases.py convert --tag fixed
 PYTHONPATH=research/code .lpvenv/bin/python research/code/experiments/exp47_converter_releases.py evaluate --cicids-test $DATA   # ~15 min
 python research/code/experiments/exp44_fault_benchmark.py   # rerun to fold exp47 into the benchmark
@@ -341,7 +342,8 @@ python research/code/experiments/exp44_fault_benchmark.py   # rerun to fold exp4
 python research/code/experiments/extended/exp48_guarantee_levels.py
 # localization of complex faults, ranked (top-1/top-3/MRR, entries inspected), probes vs Leafparity on the exp43 faults (~2 h)
 PYTHONPATH=research/code .lpvenv/bin/python research/code/experiments/extended/exp49_localization_ranks.py --cicids-train $TRAIN --cicids-test $DATA
-# extended probes for equality, categorical and missing-value splits (edgeids/probes_ext.py); --fixed-python is exp47's .e3venv
+# extended probes for equality, categorical and missing-value splits (edgeids/probes_ext.py); --fixed-python is exp47's .e3venv,
+# left with onnxmltools 1.17.0 by the last convert step
 PYTHONPATH=research/code .lpvenv/bin/python research/code/experiments/extended/exp50_split_modes.py --cicids-train $TRAIN --cicids-test $DATA \
     --unsw $UNSW --fixed-python .e3venv/bin/python
 # margins as the comparison, contiguous 2,000-row replay windows and probe saturation on the thirteen models (exp51):
@@ -540,7 +542,7 @@ Paths are relative to `research/code/`.
 | Fault benchmark: class, provenance, Theorem 1 coverage and outcomes of every fault | `results/exp44_fault_benchmark.json` |
 | Temporal evaluation on CSE-CIC-IDS2018, day by day: parity vs detection | `results/exp45_temporal_drift.json` |
 | Batch-size sweep on Jetson #2: latency, throughput, CPU, memory and energy per row of each backend (`tab:batchsweep`) | `results_jetson/exp46_board_batch_sweep.json`, `results_jetson/exp46_tegrastats/` |
-| Four real converter defects in the latest releases vs their fixes: replay, data-free probes, Leafparity (`tab:releases`) | `results/exp47_converter_releases.json` |
+| Four real converter defects (onnxmltools 1.16.0, skl2onnx 1.20.0) vs the releases that fix them (1.17.0, 1.21.0): replay, data-free probes, Leafparity (`tab:releases`) | `results/exp47_converter_releases.json` |
 | Routing, output and label levels of the guarantee on single-node faults (`tab:levels`) | `results/exp48_guarantee_levels.json` |
 | Ranked localization of complex faults, probes vs Leafparity (`tab:locrank`) | `results/exp49_localization_ranks.json` |
 | Extended probes on equality, categorical and missing-value splits (`tab:splitmodes`) | `results/exp50_split_modes.json` |

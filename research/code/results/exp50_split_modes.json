@@ -379,5 +379,5 @@
    }
   }
  },
- "note": "shipped_numpy_engine: the toolkit engine after it reads nodes_missing_value_tracks_true (0.12.0); shipped_numpy_engine_0.11.0: the same run with the 0.11.0 engine, which ignored the flags."
+ "note": "shipped_numpy_engine: the toolkit engine after it reads nodes_missing_value_tracks_true (0.12.0); shipped_numpy_engine_0.11.0: the same run with the 0.11.0 engine, which ignored the flags. Fixed converter: onnxmltools 1.17.0."
 }
